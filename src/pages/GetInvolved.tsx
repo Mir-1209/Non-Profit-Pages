@@ -1,107 +1,91 @@
-import { InvolveRows } from '../components/InvolveRows';
+import { Link } from 'wouter';
 import { Accent, PageHero } from '../components/PageHero';
-import { Eyebrow, MaskLines, Pill, Rise } from '../components/primitives';
-import { donateHref, mailto, site } from '../config/site';
+import { Arrow, Check, Pill, Section, Strike } from '../components/primitives';
+import { priorities } from '../config/content';
+import { applyHref, donateHref, mailto, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const GIFTS = [
-  { amount: '$25', what: 'Prints workbooks for a full classroom.' },
-  { amount: '$100', what: 'Funds a complete workshop in a new school — venue, materials, snacks.' },
-  { amount: '$500', what: 'Trains a cohort of young educators to teach in their own communities.' },
-  { amount: '$2,500', what: 'Launches a new chapter: mentoring, first events and a year of materials.' },
-];
-
-const PARTNERS = [
-  ['Schools & universities', 'Host GCL sessions for your students, or start a campus chapter with our support.'],
-  ['NGOs & foundations', 'Co-deliver programs with communities you already serve. We bring curriculum and trained educators.'],
-  ['Companies', 'Sponsor a city, match employee giving, or lend volunteers with finance, design or tech skills.'],
-  ['Governments & institutions', 'Partner on national financial-literacy strategies with a proven youth-led delivery model.'],
+const WAYS = [
+  { verb: 'Donate', line: 'Keep financial education free — including in remote and underserved regions.', href: donateHref },
+  { verb: 'Volunteer', line: 'Teach, research, build curriculum or help run operations and technology.', href: applyHref },
+  { verb: 'Partner', line: 'Educational, charitable, development and financial institutions: collaborate with GCL.', href: mailto('Partnership with Global Capital League') },
+  { verb: 'Found', line: 'Start a chapter and bring GCL to your school, university or city.', href: '/chapters#start' },
 ];
 
 export default function GetInvolved() {
-  usePageMeta('Get involved', `Donate, teach, partner or found a chapter — four ways to help ${site.name} make financial literacy free for every young person.`);
+  usePageMeta('Get involved', `Donate, volunteer, partner or found a chapter with ${site.name}.`);
 
   return (
     <>
       <PageHero
+        n="07"
         label="Get involved"
-        lines={['Compound', <>the <Accent>good.</Accent></>]}
-        intro={<>Money grows when it is invested early and left to compound. So does knowledge. Here is how you can put yours to work.</>}
-        aside={<Pill href={donateHref} variant="signal">Donate now</Pill>}
+        title={
+          <>
+            Help write <Accent>the next line.</Accent>
+          </>
+        }
+        intro="Every achievement on this site was built by young people with the help of supporters, partners and volunteers. Here is how to add yours."
+        aside={<Pill href={donateHref} variant="ink">Support the mission</Pill>}
       />
 
-      <section className="gutter pb-[clamp(80px,10vw,140px)]">
-        <InvolveRows />
+      <section className="gutter pb-[clamp(70px,9vw,120px)]">
+        <ul className="rule-strong border-t">
+          {WAYS.map((w, i) => {
+            const inner = (
+              <>
+                <span className="mono w-10 shrink-0 self-start pt-4 text-pen group-hover:text-signal">0{i + 1}</span>
+                <span className="display text-[clamp(56px,10vw,170px)]">{w.verb}</span>
+                <span className="ml-auto hidden max-w-[360px] text-[16px] leading-relaxed md:block">{w.line}</span>
+                <span className="ml-auto grid h-14 w-14 shrink-0 place-items-center border border-current transition-transform duration-300 group-hover:rotate-45 md:ml-0">
+                  <Arrow className="h-5 w-5" />
+                </span>
+              </>
+            );
+            const cls = 'group flex items-center gap-4 py-4 transition-colors hover:bg-ink hover:text-paper md:gap-10 md:px-4 md:py-6';
+            return (
+              <li key={w.verb} className="rule border-b">
+                {w.href.startsWith('/') ? (
+                  <Link href={w.href} className={cls}>{inner}</Link>
+                ) : (
+                  <a href={w.href} className={cls} {...(w.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {inner}
+                  </a>
+                )}
+                <p className="pb-5 text-[15px] leading-relaxed text-mute md:hidden">{w.line}</p>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <section id="donate" className="on-dark glow-dark py-[clamp(96px,12vw,180px)] text-paper">
-        <div className="gutter">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <div>
-              <Eyebrow index="06.1" className="mb-6 text-paper/70">Donate</Eyebrow>
-              <MaskLines as="h2" className="display text-[clamp(64px,9vw,160px)]" lines={['What your', <>gift <Accent>does.</Accent></>]} />
-            </div>
-            <p className="max-w-[460px] text-[17px] leading-relaxed text-paper/65 lg:justify-self-end">
-              Students never pay. Donors and partners cover materials, venues, training and travel — so a single gift keeps teaching long after the session ends.
-            </p>
+      <Section n="07.1" title="Where support goes" className="grid-paper py-[clamp(70px,9vw,120px)]" margin="GCL's planned priorities — direction, not completed results.">
+        <h2 className="display max-w-[1100px] text-[clamp(40px,5.6vw,96px)] leading-[1.05]">
+          Education for those who <Strike wrong="can afford it." right="need it." />
+        </h2>
+        <ul className="mt-12">
+          {priorities.map((p) => (
+            <li key={p} className="rule flex gap-4 border-b py-4 text-[18px] leading-snug">
+              <Check done={false} />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section n="07.2" title="Contact" dark className="py-[clamp(70px,9vw,120px)]">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <div className="mono mb-4 text-paper/50">One inbox for everything</div>
+            <a href={mailto()} className="display block [overflow-wrap:anywhere] text-[clamp(26px,3.6vw,60px)] text-signal hover:underline">
+              {site.email}
+            </a>
           </div>
-          <div className="mt-16 grid gap-px overflow-hidden rounded-[28px] bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
-            {GIFTS.map((g, i) => (
-              <Rise key={g.amount} delay={i * 0.06} className="h-full">
-                <a href={donateHref} className="group flex h-full flex-col justify-between gap-16 bg-ink p-8 transition-colors duration-500 hover:bg-signal hover:text-ink">
-                  <span className="mono text-paper/50 group-hover:text-ink/70">Give</span>
-                  <span>
-                    <span className="display block text-[clamp(72px,7vw,120px)] leading-[0.8]">{g.amount}</span>
-                    <span className="mt-4 block text-[16px] leading-relaxed text-paper/70 group-hover:text-ink">{g.what}</span>
-                  </span>
-                </a>
-              </Rise>
-            ))}
-          </div>
-          <p className="mono mt-6 text-paper/45">
-            Illustrative costs. Prefer a bank transfer, a recurring gift or giving through your employer? Write to{' '}
-            <a className="link-sweep text-paper" href={mailto(site.email.giving, 'Giving to GCL')}>{site.email.giving}</a>.
+          <p className="text-[17px] leading-relaxed text-paper/70">
+            Donations, partnerships, chapters, volunteering, research collaborations and press — write to us and the right person will reply.
           </p>
         </div>
-      </section>
-
-      <section id="partner" className="gutter py-[clamp(96px,12vw,180px)]">
-        <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow index="06.2" className="mb-6">Partner</Eyebrow>
-            <MaskLines as="h2" className="display text-[clamp(64px,9vw,160px)]" lines={['Build it', <><Accent>with</Accent> us.</>]} />
-          </div>
-          <div className="lg:justify-self-end">
-            <Pill href={mailto(site.email.partnerships, 'Partnership enquiry')} variant="ink">{site.email.partnerships}</Pill>
-          </div>
-        </div>
-        <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {PARTNERS.map(([t, d], i) => (
-            <Rise key={t} delay={(i % 2) * 0.06} className="rule border-t pt-6">
-              <div className="mono mb-4 text-signal">0{i + 1}</div>
-              <h3 className="display text-[clamp(40px,4vw,64px)]">{t}</h3>
-              <p className="mt-3 max-w-[480px] text-[16px] leading-relaxed text-mute">{d}</p>
-            </Rise>
-          ))}
-        </div>
-      </section>
-
-      <section id="volunteer" className="gutter bg-signal py-[clamp(96px,12vw,180px)]">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <h2 className="display text-[clamp(64px,10vw,180px)]">
-            Teach <span className="serif normal-case italic tracking-[-0.03em]">what you</span> wish you’d learned.
-          </h2>
-          <div>
-            <p className="max-w-[460px] text-[18px] leading-relaxed">
-              No finance degree required. If you can hold a room and care about young people, we will train you for the rest.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Pill href="/programs#summer" variant="ink">Educator program</Pill>
-              <Pill href="/chapters#start" variant="ghost">Start a chapter</Pill>
-            </div>
-          </div>
-        </div>
-      </section>
+      </Section>
     </>
   );
 }

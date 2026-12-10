@@ -9,7 +9,7 @@ function setMeta(selector: string, attr: 'content' | 'href', value: string) {
 /** Keeps <title>, description, canonical and social tags in sync with the current route. */
 export function usePageMeta(title: string, description: string = site.description) {
   useEffect(() => {
-    const full = title ? `${title} — ${site.name} (${site.short})` : `${site.name} (${site.short}) — ${site.tagline}`;
+    const full = title ? `${title} — ${site.name} (${site.short})` : `${site.name} (${site.short}) — ${site.philosophy}`;
     document.title = full;
     const url = site.url + window.location.pathname;
     setMeta('meta[name="description"]', 'content', description);

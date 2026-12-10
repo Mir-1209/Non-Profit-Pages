@@ -1,61 +1,82 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import { EASE } from './primitives';
+import { EASE, Sparkle } from './primitives';
 
-/** Shared opener for inner pages: a stacked giant title and a short standfirst. */
+const STARS: [number, number, number, string][] = [
+  [4, 22, 0, 'h-6 w-6 text-white'],
+  [92, 18, 0.7, 'h-8 w-8 text-white'],
+  [80, 64, 1.4, 'h-5 w-5 text-pink'],
+  [14, 78, 2, 'h-5 w-5 text-white'],
+  [60, 12, 1, 'h-4 w-4 text-lime'],
+];
+
+/**
+ * Inner-page opener: a sky-blue desktop with sparkles and a glossy window
+ * holding the page title and its standfirst.
+ */
 export function PageHero({
+  n,
   label,
-  lines,
+  title,
   intro,
   aside,
-  dark = false,
 }: {
+  n: string;
   label: string;
-  lines: ReactNode[];
+  title: ReactNode;
   intro: ReactNode;
   aside?: ReactNode;
-  dark?: boolean;
 }) {
   const reduce = useReducedMotion();
   return (
-    <section className={`gutter relative overflow-hidden pb-16 pt-[128px] md:pb-24 md:pt-[150px] ${dark ? 'on-dark glow-dark text-paper' : 'glow-bg'}`}>
-      <div className="mb-8 inline-flex w-fit items-center gap-2 rounded-full bg-signal/15 px-3.5 py-1.5 text-[13px] font-[620] tracking-[-0.005em]">
-        <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_rgba(58,169,255,0.9)]" />
-        <span>{label}</span>
-      </div>
-      <h1 className="display text-[clamp(60px,11vw,210px)]">
-        {lines.map((line, i) => (
-          <span key={i} className="block overflow-hidden pb-[0.03em]">
-            <motion.span
-              className="block"
-              initial={reduce ? false : { y: '105%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 1.2, ease: EASE, delay: 0.45 + i * 0.08 }}
-            >
-              {line}
-            </motion.span>
-          </span>
-        ))}
-      </h1>
-      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1fr] md:items-end">
+    <section className="sky relative overflow-hidden pb-16 pt-[96px] md:pb-20 md:pt-[112px]">
+      {STARS.map(([l, t, d, c], i) => (
+        <span key={i} className="pointer-events-none absolute" style={{ left: `${l}%`, top: `${t}%` }}>
+          <Sparkle delay={d} className={c} />
+        </span>
+      ))}
+      <div className="gutter relative">
         <motion.div
-          className={`max-w-[620px] text-[clamp(18px,1.6vw,23px)] leading-[1.45] ${dark ? 'text-paper/80' : ''}`}
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.8 }}
+          className="win"
+          initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, ease: EASE }}
         >
-          {intro}
+          <div className="win-title flex items-center justify-between gap-3 px-3 py-1.5">
+            <div className="pixel flex min-w-0 items-center gap-2 text-[14px] normal-case">
+              <Sparkle className="h-4 w-4 shrink-0 text-lime" />
+              <span className="truncate">
+                {label} — Global Capital League
+              </span>
+            </div>
+            <div className="flex shrink-0 gap-1" aria-hidden="true">
+              <span className="win-btn">_</span>
+              <span className="win-btn">□</span>
+              <span className="win-btn close">×</span>
+            </div>
+          </div>
+          <div className="pixel flex gap-5 border-b border-ink/15 bg-[#f3f5fb] px-3 py-1 text-[13px] normal-case text-ink/70" aria-hidden="true">
+            <span>File</span>
+            <span>Edit</span>
+            <span>View</span>
+            <span>Favorites</span>
+            <span>Help</span>
+            <span className="ml-auto text-pen">§ {n}</span>
+          </div>
+          <div className="grid-paper px-5 pb-10 pt-10 sm:px-10 md:pb-14 md:pt-14">
+            <h1 className="display max-w-[1250px] text-[clamp(46px,7.6vw,132px)]">{title}</h1>
+            <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+              <div className="max-w-[660px] text-[clamp(17px,1.5vw,21px)] leading-[1.55]">{intro}</div>
+              {aside && <div>{aside}</div>}
+            </div>
+          </div>
         </motion.div>
-        {aside && (
-          <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="md:justify-self-end">
-            {aside}
-          </motion.div>
-        )}
       </div>
     </section>
   );
 }
 
+/** Accent words inside headings: the pixel font in GCL blue. */
 export function Accent({ children }: { children: ReactNode }) {
-  return <span className="serif normal-case italic tracking-[-0.03em] text-signal">{children}</span>;
+  return <span className="serif text-pen">{children}</span>;
 }

@@ -1,18 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
-import { Preloader } from './components/Preloader';
 import { EASE_IN_OUT } from './components/primitives';
-import { IntroContext } from './lib/intro';
 import { SmoothScroll, useLenis } from './lib/smooth';
 import { Home } from './pages/Home';
 
 const About = lazy(() => import('./pages/About'));
-const Programs = lazy(() => import('./pages/Programs'));
+const Research = lazy(() => import('./pages/Research'));
+const Olympiad = lazy(() => import('./pages/Olympiad'));
+const Press = lazy(() => import('./pages/Press'));
 const Chapters = lazy(() => import('./pages/Chapters'));
-const Events = lazy(() => import('./pages/Events'));
 const Team = lazy(() => import('./pages/Team'));
 const GetInvolved = lazy(() => import('./pages/GetInvolved'));
 const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })));
@@ -22,7 +21,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 /** Old URLs from the previous site → their new homes. */
 const REDIRECTS: Record<string, string> = {
   '/our-team': '/team',
-  '/courses': '/programs',
+  '/courses': '/research',
+  '/programs': '/about',
+  '/events': '/',
   '/news': '/',
   '/signin': '/',
   '/dashboard': '/',
@@ -38,7 +39,7 @@ function Routes() {
   const lenis = useLenis();
 
   useEffect(() => {
-    const target = REDIRECTS[location] ?? (location.startsWith('/apply') ? '/programs' : null);
+    const target = REDIRECTS[location] ?? (location.startsWith('/apply') ? '/get-involved' : null);
     if (target) setLocation(target, { replace: true });
   }, [location, setLocation]);
 
@@ -64,7 +65,7 @@ function Routes() {
         {/* Curtain that wipes across on every route change */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[80] bg-signal"
+          className="pointer-events-none fixed inset-0 z-[80] bg-ink"
           variants={{
             initial: { clipPath: 'inset(0 0 0 0)' },
             enter: { clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.75, ease: EASE_IN_OUT, delay: 0.05 } },
@@ -76,9 +77,10 @@ function Routes() {
             <Switch location={location}>
               <Route path="/" component={Home} />
               <Route path="/about" component={About} />
-              <Route path="/programs" component={Programs} />
+              <Route path="/research" component={Research} />
+              <Route path="/olympiad" component={Olympiad} />
               <Route path="/chapters" component={Chapters} />
-              <Route path="/events" component={Events} />
+              <Route path="/press" component={Press} />
               <Route path="/team" component={Team} />
               <Route path="/get-involved" component={GetInvolved} />
               <Route path="/privacy" component={Privacy} />
@@ -94,16 +96,11 @@ function Routes() {
 }
 
 export default function App() {
-  const [ready, setReady] = useState(false);
-  const done = useCallback(() => setReady(true), []);
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <SmoothScroll>
-        <IntroContext.Provider value={ready}>
-          <Preloader onDone={done} />
-          <Nav />
-          <Routes />
-        </IntroContext.Provider>
+        <Nav />
+        <Routes />
       </SmoothScroll>
     </WouterRouter>
   );

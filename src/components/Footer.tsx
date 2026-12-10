@@ -1,135 +1,113 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
 import { Link } from 'wouter';
-import { donateHref, mailto, nav, site } from '../config/site';
-import { useLenis, scrollToTarget } from '../lib/smooth';
-import logoImg from '../assets/media/gcl-logo.webp';
-import { Magnetic, Marquee } from './primitives';
+import logoImg from '../assets/media/gcl-logo.png';
+import { boilerplate, donateHref, mailto, nav, site, yearsActive } from '../config/site';
+import { scrollToTarget, useLenis } from '../lib/smooth';
+import { Marquee, Pill, Sparkle } from './primitives';
 
 export function Footer() {
-  const ref = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-35%', '0%']);
-  const letter = useTransform(scrollYProgress, [0.3, 1], ['0.2em', '-0.02em']);
   const socials = Object.entries(site.social).filter(([, url]) => url);
 
   return (
-    <footer ref={ref} className="on-dark glow-dark relative overflow-hidden text-paper">
-      <motion.div style={{ y }}>
-        {/* Call to action */}
-        <div className="gutter rule border-b pb-16 pt-24 md:pt-32">
-          <img src={logoImg} alt={site.name} width={640} height={247} loading="lazy" className="mb-12 h-auto w-[220px] md:w-[280px]" />
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-            <h2 className="display text-[clamp(64px,11vw,190px)]">
-              Invest in
-              <br />
-              <span className="serif text-signal normal-case italic tracking-[-0.03em]">the next</span>
-              <br />
-              generation.
-            </h2>
-            <div className="flex flex-col items-start gap-6 md:items-end">
-              <p className="max-w-[380px] text-[17px] leading-relaxed text-paper/70 md:text-right">
-                Every workshop is free for students. Your support keeps it that way — and takes it to the next city.
-              </p>
-              <Magnetic>
-                <a
-                  href={donateHref}
-                  className="grid h-[170px] w-[170px] place-items-center rounded-full bg-signal text-center text-ink shadow-[0_0_60px_rgba(58,169,255,0.55)] transition-transform duration-500 hover:scale-105 md:h-[200px] md:w-[200px]"
-                >
-                  <span className="display text-[34px] leading-[0.9]">
-                    Donate
-                    <br />
-                    now ↗
-                  </span>
-                </a>
-              </Magnetic>
-            </div>
-          </div>
+    <footer className="on-dark relative overflow-hidden bg-ink pb-[48px] text-paper">
+      {[
+        [6, 14, 0], [22, 64, 0.8], [48, 22, 1.6], [71, 58, 0.4], [88, 18, 1.2], [93, 72, 2],
+      ].map(([l, t, d], i) => (
+        <span key={i} className="pointer-events-none absolute" style={{ left: `${l}%`, top: `${t}%` }}>
+          <Sparkle delay={d} className="h-5 w-5 text-signal" />
+        </span>
+      ))}
+      {/* Closing statement */}
+      <div className="gutter grid gap-10 border-b border-paper/15 pb-16 pt-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <div>
+          <div className="pixel mb-6 text-[15px] normal-case text-lime">★ {yearsActive} years of GCL · est. {site.founded} ★</div>
+          <h2 className="display text-[clamp(44px,6.4vw,104px)]">
+            Giving young people the opportunity to <span className="serif text-signal">shape the world.</span>
+          </h2>
         </div>
+        <div className="flex flex-col gap-3 lg:items-end">
+          <Pill href={donateHref} variant="signal" className="w-full max-w-[340px]">
+            Support the mission
+          </Pill>
+          <Pill href="/get-involved" variant="ghost-dark" className="w-full max-w-[340px]">
+            Get involved
+          </Pill>
+        </div>
+      </div>
 
-        {/* Link columns */}
-        <div className="gutter grid grid-cols-2 gap-10 py-14 md:grid-cols-4">
-          <div>
-            <div className="mono mb-4 text-mute-dark">Sitemap</div>
-            <ul className="space-y-1.5 text-[16px]">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} className="link-sweep">
-                    {n.label}
-                  </Link>
+      <Marquee speed={70} className="border-b border-paper/15 py-3 text-paper/55">
+        {[site.positioning, site.philosophy, site.mission, site.legacy].map((t) => (
+          <span key={t} className="mono flex items-center gap-6 pr-6">
+            {t} <span className="text-signal">/</span>
+          </span>
+        ))}
+      </Marquee>
+
+      {/* The logo, the boilerplate and the index */}
+      <div className="gutter grid gap-12 py-16 lg:grid-cols-[1.2fr_1fr_0.6fr_0.6fr]">
+        <div>
+          <img src={logoImg} alt={site.name} width={720} height={278} loading="lazy" className="h-auto w-full max-w-[420px]" />
+          <p className="mt-8 max-w-[520px] text-[14px] leading-relaxed text-paper/60">
+            <span className="text-paper">About Global Capital League. </span>
+            {boilerplate}
+          </p>
+        </div>
+        <div>
+          <div className="mono mb-4 text-paper/45">Contact</div>
+          <a href={mailto()} className="link-u break-all text-[17px]">
+            {site.email}
+          </a>
+          <p className="mt-4 max-w-[320px] text-[14px] leading-relaxed text-paper/55">
+            One inbox for partnerships, press, chapters, volunteering and support.
+          </p>
+          {socials.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] capitalize">
+              {socials.map(([name, url]) => (
+                <li key={name}>
+                  <a className="link-u" href={url} target="_blank" rel="noopener noreferrer">
+                    {name}
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <div className="mono mb-4 text-mute-dark">Contact</div>
-            <ul className="space-y-1.5 text-[16px]">
-              <li><a className="link-sweep" href={mailto(site.email.general)}>General</a></li>
-              <li><a className="link-sweep" href={mailto(site.email.partnerships, 'Partnership enquiry')}>Partnerships</a></li>
-              <li><a className="link-sweep" href={mailto(site.email.chapters, 'Start a chapter')}>Chapters</a></li>
-              <li><a className="link-sweep" href={mailto(site.email.giving, 'Supporting GCL')}>Giving</a></li>
-            </ul>
-          </div>
-          <div>
-            <div className="mono mb-4 text-mute-dark">{socials.length ? 'Follow' : 'Headquarters'}</div>
-            {socials.length ? (
-              <ul className="space-y-1.5 text-[16px] capitalize">
-                {socials.map(([name, url]) => (
-                  <li key={name}>
-                    <a className="link-sweep" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-[16px] leading-relaxed">
-                {site.hq.city}
-                <br />
-                {site.hq.country}
-                <br />
-                <span className="text-mute-dark">Chapters in 14+ countries</span>
-              </p>
-            )}
-          </div>
-          <div>
-            <div className="mono mb-4 text-mute-dark">Legal</div>
-            <ul className="space-y-1.5 text-[16px]">
-              <li><Link className="link-sweep" href="/privacy">Privacy</Link></li>
-              <li><Link className="link-sweep" href="/terms">Terms</Link></li>
-              <li>
-                <button type="button" className="link-sweep" onClick={() => scrollToTarget(lenis, 0)}>
-                  Back to top ↑
-                </button>
-              </li>
-            </ul>
-          </div>
+          )}
         </div>
+        <div>
+          <div className="mono mb-4 text-paper/45">Contents</div>
+          <ul className="space-y-1.5 text-[15px]">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="link-u">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="mono mb-4 text-paper/45">Legal</div>
+          <ul className="space-y-1.5 text-[15px]">
+            <li><Link className="link-u" href="/privacy">Privacy</Link></li>
+            <li><Link className="link-u" href="/terms">Terms</Link></li>
+            <li>
+              <button type="button" className="link-u" onClick={() => scrollToTarget(lenis, 0)}>
+                Back to top ↑
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-        <Marquee speed={60} className="rule border-y py-3 text-paper/50">
-          {['Financial literacy is a human right', 'Free for every student', 'Youth-led since 2021', `Formerly ${site.formerly}`, 'Behavior > arithmetic'].map((t) => (
-            <span key={t} className="mono flex items-center gap-6 pr-6">
-              {t} <span className="text-signal">✦</span>
+      <div className="gutter mono flex flex-wrap justify-between gap-3 border-t border-paper/15 py-5 text-paper/45">
+        <span>© {site.founded}–{new Date().getFullYear()} {site.name}</span>
+        <span className="flex flex-wrap gap-2" aria-hidden="true">
+          {['BEST VIEWED IN ANY BROWSER', '100% FREE EDUCATION', 'YOUTH-LED ★'].map((b) => (
+            <span key={b} className="border border-paper/40 bg-[linear-gradient(180deg,#1d63e6,#0a2a7a)] px-2 py-1 text-[10px] text-white">
+              {b}
             </span>
           ))}
-        </Marquee>
-
-        {/* The wordmark */}
-        <div className="gutter relative pt-6">
-          <motion.div
-            className="display-wide select-none whitespace-nowrap bg-gradient-to-b from-signal-2 to-signal bg-clip-text pb-[0.04em] text-center text-[31vw] leading-[0.8] text-transparent [filter:drop-shadow(0_0_40px_rgba(58,169,255,0.45))]"
-            style={{ letterSpacing: letter }}
-            aria-hidden="true"
-          >
-            GCL
-          </motion.div>
-          <div className="mono flex flex-wrap items-center justify-between gap-4 py-6 text-mute-dark">
-            <span className="flex items-center gap-2">
-              © {new Date().getFullYear()} {site.name}
-            </span>
-            <span>Non-profit · Made by young people, for young people</span>
-          </div>
-        </div>
-      </motion.div>
+        </span>
+      </div>
     </footer>
   );
 }

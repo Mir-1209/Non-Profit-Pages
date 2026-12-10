@@ -62,17 +62,12 @@ export function BiasLab() {
   return (
     <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-signal/15 px-3.5 py-1.5 text-[13px] font-[620] tracking-[-0.005em]">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_rgba(58,169,255,0.9)]" />
-          <span>Bias lab — try it</span>
-        </div>
-        <h2 className="display text-[clamp(64px,8.5vw,150px)]">
-          Your brain
-          <br />
-          <span className="serif normal-case italic tracking-[-0.03em] text-signal">on</span> money.
+        <div className="mono mb-6 text-pen">Exhibit A — Try it yourself</div>
+        <h2 className="display text-[clamp(48px,6vw,104px)]">
+          Your brain <span className="serif italic tracking-[-0.02em] text-pen">on</span> money.
         </h2>
         <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-mute">
-          This is how every GCL workshop begins: not with a formula, but with a choice. Answer honestly — there is no score, only a mirror.
+          Three classic decisions from behavioral economics. Answer honestly — there is no score, only a mirror. This is the kind of reasoning GCL studies and teaches.
         </p>
         <div className="mt-10 flex gap-2" role="tablist" aria-label="Questions">
           {QUESTIONS.map((x, i) => (
@@ -81,7 +76,7 @@ export function BiasLab() {
               role="tab"
               aria-selected={i === idx}
               onClick={() => setIdx(i)}
-              className={`mono rounded-full border px-4 py-2 transition-colors ${i === idx ? 'border-ink bg-ink text-paper' : 'rule hover:border-ink'}`}
+              className={`mono border px-4 py-2 transition-colors ${i === idx ? 'border-ink bg-ink text-paper' : 'rule hover:border-ink'}`}
             >
               {String(i + 1).padStart(2, '0')} {answers[x.id] ? '●' : '○'}
             </button>
@@ -90,13 +85,13 @@ export function BiasLab() {
         <AnimatePresence>
           {done && (
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="serif mt-8 max-w-[440px] text-[26px] leading-tight italic">
-              You answered like most people on {matched} of {QUESTIONS.length}. {matched > 0 ? 'Welcome to being human — that is exactly what we teach.' : 'Rare. Now imagine teaching it.'}
+              You answered like most people on {matched} of {QUESTIONS.length}. {matched > 0 ? 'Welcome to being human — that is exactly what GCL studies.' : 'Rare. Now imagine teaching it.'}
             </motion.p>
           )}
         </AnimatePresence>
       </div>
 
-      <div className="relative min-h-[520px] overflow-hidden rounded-[28px] bg-ink p-6 text-paper sm:p-10" role="tabpanel" aria-live="polite">
+      <div className="relative min-h-[520px] overflow-hidden bg-ink p-6 text-paper sm:p-10" role="tabpanel" aria-live="polite">
         <AnimatePresence mode="wait">
           <motion.div
             key={q.id + (answered ?? '')}
@@ -118,7 +113,7 @@ export function BiasLab() {
                     key={k}
                     type="button"
                     onClick={() => setAnswers((s) => ({ ...s, [q.id]: k }))}
-                    className="group relative overflow-hidden rounded-[24px] border border-paper/20 p-6 text-left transition-colors hover:text-ink"
+                    className="group relative overflow-hidden border border-paper/20 p-6 text-left transition-colors hover:text-ink"
                   >
                     <span className="absolute inset-0 translate-y-full bg-signal transition-transform duration-500 ease-out-expo group-hover:translate-y-0" />
                     <span className="mono relative block opacity-60">Option {k.toUpperCase()}</span>
@@ -136,7 +131,7 @@ export function BiasLab() {
                 <p className="serif mt-6 text-[24px] italic">→ {q.lesson}</p>
                 <div className="mt-auto flex gap-3 pt-8">
                   {idx < QUESTIONS.length - 1 ? (
-                    <button type="button" onClick={() => setIdx(idx + 1)} className="rounded-full bg-paper px-6 py-3 text-[13px] font-[650] uppercase tracking-[0.06em] text-ink transition-colors hover:bg-signal">
+                    <button type="button" onClick={() => setIdx(idx + 1)} className="bg-paper px-6 py-3 text-[14px] font-[650] text-ink transition-colors hover:bg-signal">
                       Next question →
                     </button>
                   ) : (
@@ -146,7 +141,7 @@ export function BiasLab() {
                         setAnswers({});
                         setIdx(0);
                       }}
-                      className="rounded-full border border-paper/30 px-6 py-3 text-[13px] font-[650] uppercase tracking-[0.06em] transition-colors hover:border-signal hover:text-signal"
+                      className="border border-paper/30 px-6 py-3 text-[14px] font-[650] transition-colors hover:border-signal hover:text-signal"
                     >
                       Start again
                     </button>
