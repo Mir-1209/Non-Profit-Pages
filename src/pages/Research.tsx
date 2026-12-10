@@ -1,3 +1,4 @@
+import { FilmStrip } from '../components/Photos';
 import { BiasLab } from '../components/BiasLab';
 import { Accent, PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section, Strike } from '../components/primitives';
@@ -5,7 +6,7 @@ import { influences, researchAreas } from '../config/content';
 import { mailto } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-import imgLaptop from '../assets/media/laptop-student.webp';
+import imgLaptop from '../assets/gallery/laptop-student.webp';
 
 export default function Research() {
   usePageMeta('Research', 'Behavioral finance research at Global Capital League: cognitive biases, logical fallacies, cultural differences and financial decision-making.');
@@ -89,6 +90,7 @@ export default function Research() {
           <Pill href={mailto('Research collaboration with GCL')} variant="signal">Propose a collaboration</Pill>
         </div>
       </Section>
+      <FilmStrip />
     </>
   );
 }

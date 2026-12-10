@@ -8,6 +8,7 @@ export const site = {
   name: 'Global Capital League',
   short: 'GCL',
   founder: 'Mirzo Abdulloev',
+  founded: 2023,
   url: 'https://gcl-tm67.vercel.app',
   positioning: "One of Asia's largest youth-led financial literacy nonprofits.",
   philosophy: 'Money is a behavior. We teach it.',
@@ -45,6 +46,9 @@ export const facts = {
   olympiad: { display: 'First', label: 'Economics Olympiad in Tajikistan', note: 'National academic milestone' },
   free: { display: 'Free', label: 'Financial education', note: 'Including remote and underserved regions' },
 } as const;
+
+/** Years since GCL was founded (2023) — updates itself every year. */
+export const yearsActive = Math.max(1, new Date().getFullYear() - site.founded);
 
 export const boilerplate =
   "Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits. Founded by Mirzo Abdulloev, the organization has provided free financial education to more than 2,400 young people across 14+ countries, organized Tajikistan's first Economics Olympiad, and conducted research into cognitive biases, logical fallacies, and cultural influences on financial behavior. Through culturally adapted education, international chapters, and outreach to underserved communities, GCL works to expand access to financial and economic knowledge while creating opportunities for young people to lead lasting societal change.";

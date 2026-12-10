@@ -1,13 +1,14 @@
+import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Check, Counter, Figure, Pill, RevealImage, Rise, ScrollInk, Section, Strike } from '../components/primitives';
 import { principles, priorities } from '../config/content';
 import { donateHref, facts, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-import imgRoom from '../assets/media/room-wide.webp';
-import imgSession from '../assets/media/session-wide.webp';
-import imgKids1 from '../assets/media/school-kids-1.webp';
-import imgPanorama from '../assets/media/school-panorama-2.webp';
+import imgRoom from '../assets/gallery/room-wide.webp';
+import imgSession from '../assets/gallery/session-wide.webp';
+import imgKids1 from '../assets/gallery/school-kids-1.webp';
+import imgPanorama from '../assets/gallery/school-panorama-2.webp';
 
 export default function About() {
   usePageMeta('About', `Who Global Capital League is: mission, vision, philosophy and the educational legacy it is building.`);
@@ -168,6 +169,7 @@ export default function About() {
           <Pill href="/team" variant="ghost">Meet the leadership</Pill>
         </div>
       </Section>
+      <FilmStrip />
     </>
   );
 }

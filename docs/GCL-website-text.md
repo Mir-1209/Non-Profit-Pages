@@ -3,7 +3,7 @@
 This is every word on the website, in the order visitors see it. Edit anything you like and send the file back, and I'll update the site.
 
 **How to read it**
-- `[~~math.~~ → a behavior.]` is a **struck-through correction**: on the site, the first part ("math.") is crossed out in blue and the second part ("a behavior.") is written above it in the editor's-pen handwriting style. You can change either half, e.g. `[~~old idea~~ → new idea]`.
+- `[~~math.~~ → a behavior.]` is a **struck-through correction**: on the site, the first part ("math.") is crossed out in pink and the second part ("a behavior.") appears above it in the pixel font. You can change either half, e.g. `[~~old idea~~ → new idea]`.
 - Lines in CAPITALS are small labels (section numbers, table headings, figure captions).
 - To delete something, cross it out or write "DELETE". To add something, write "ADD:" and the new text.
 - Single settings that appear in many places (the email, the 2,400+ / 14+ figures, the founder's name, the press boilerplate) live in **one place** in the code — change them once and they update everywhere.
@@ -13,58 +13,160 @@ This is every word on the website, in the order visitors see it. Edit anything y
 
 ---
 
-## Top bar (every page)
-- Logo: the GLOBAL CAPITAL LEAGUE logo
-- Label next to the logo: § [section number] — [page name]
-- Links: About · Research · Olympiad · Chapters · Team · Press · Get involved
-- Button: Donate *(opens an email to globalcapitalleague@gmail.com until you add a donation link)*
-- Phone menu: "Contents", the same links with section numbers, the email, and "Support the mission →"
+## Top toolbar & taskbar (every page)
+- Top toolbar: the GLOBAL CAPITAL LEAGUE logo · "Address gcl://[page]" · "Go" · ♥ Donate *(opens an email to globalcapitalleague@gmail.com until you add a donation link)*
+- Bottom taskbar: "start" button · Home · About · Research · Olympiad · Chapters · Team · Press · Get involved · clock
+- Start menu: the same pages with numbers, the email, and ♥ Donate
+
+## Photo captions
+Photos live in src/assets/gallery/ and captions in src/config/gallery.ts. Current captions: Teaching the types of income · Secondary school session · The team after an event · A full classroom · Volunteers after class · Workshop in progress · First lessons on money · Learning online · At the front of the room · Classroom outreach · From the back row · Every seat taken. New photos without a caption show "GCL in action".
 
 
 ---
 
 ## Home  (/)
 
-INSTITUTIONAL PROFILE
-GLOBAL CAPITAL LEAGUE
-YOUTH-LED NONPROFIT
-FREE FINANCIAL & ECONOMIC EDUCATION
-
-One of Asia's largest youth-led financial literacy nonprofits.
-
+About GCL
+Research.doc
+Olympiad
+Chapters
+Our Team
+Press Kit
+Get Involved
+★ One of Asia's largest youth-led financial literacy nonprofits
+est. 2023 · 3 years
 Money is
 [~~math.~~ → a behavior.]
-We teach it.
-Read the profile
+We teach it.
+
+Free financial and economic education for young people — built on research into how people really make decisions about money. Youth-led, across 14+ countries.
+
+Read our story
 Support the mission
-FIG. 1
-Students celebrating at the end of a GCL session.
-TABLE 1 — DEFINING ACHIEVEMENTS
+Find and Replace
+_
+□
+×
+Find what:
+math
+Replace with:
+a behavior
+✓ 1 replacement made
+Replace All
+speaker.jpg
+×
+Teaching the types of income
+school-kids-3.jpg
+×
+Secondary school session
+selfie.jpg
+×
+The team after an event
+trio.jpg
+×
+Volunteers after class
+✋ drag the photos around
+Impact.exe
+_
+□
+×
 2,400+
-Young people educated
-Direct educational reach — not impressions
-
+young people educated
 14+
-Countries reached
-International educational presence
-
-First
+countries reached
+1st
 Economics Olympiad in Tajikistan
-National academic milestone
+$0
+cost to every student
+2,400+ young people.
+Here are some of them.
 
-Free
-Financial education
-Including remote and underserved regions
-§ 01
-THE PROBLEM
+Every number on this site is a classroom, a workshop or a volunteer team. These are real GCL sessions — open any picture to see it full size.
+
+2,400+ educated
+14+ countries
+1st Olympiad in Tajikistan
+$0 for every student
+12+ photos & counting
+📁
+My Pictures — Impact
+_
+□
+×
+Address
+C:\GCL\My Pictures\Impact
+Large icons
+Thumbnails
+Picture tasks
+▶ View as a slideshow
+✉ Send us your photos
+Details
+12 pictures from GCL sessions
+Every photo is a real classroom, workshop or team moment.
+speaker.jpg
+Teaching the types of income
+school-kids-3.jpg
+Secondary school session
+selfie.jpg
+The team after an event
+school-panorama-1.jpg
+A full classroom
+trio.jpg
+Volunteers after class
+room-wide.jpg
+Workshop in progress
+school-kids-1.jpg
+First lessons on money
+laptop-student.jpg
+Learning online
+session-wide.jpg
+At the front of the room
+school-kids-2.jpg
+Classroom outreach
+classroom-back.jpg
+From the back row
+school-panorama-2.jpg
+Every seat taken
++
+More photos coming soon
+12 objects
+Click any picture to open it
+end_of_session.wmv — Media Player
+_
+□
+×
+▶
+Now playing
+live_workshop.wmv — Media Player
+_
+□
+×
+▶
+Now playing
+every_learner.wmv — Media Player
+_
+□
+×
+▶
+Now playing
+The problem
+— section 01
+_
+□
+×
+Ⓘ NOTE
 Knowing how interest rates, savings or investments work does not necessarily translate into responsible financial behavior.
 Knowing
 ≠
 doing.
 
-Global Capital League treats financial literacy as a behavioral, psychological, cultural and educational challenge — not simply a question of financial knowledge. Decisions about money are shaped by forces no textbook formula captures.
+Global Capital League treats financial literacy as a behavioral, psychological, cultural and educational challenge — not simply a question of financial knowledge.
 
-EQ. 1 — WHAT ACTUALLY DRIVES A FINANCIAL DECISION
+decision.txt — Notepad
+_
+□
+×
+// what actually drives a financial decision
 Decision
 =
 knowledge
@@ -81,89 +183,99 @@ individual experience
 
 Knowledge still counts — but on its own it rarely decides the outcome. GCL connects financial knowledge with critical thinking and an understanding of human behavior.
 
-§ 02 — MISSION
-FINANCIAL EDUCATION WITHOUT BARRIERS
-BARRIERS REMOVED: 4/4
+Setup Wizard — Financial education without barriers
+_
+×
+GCL Mission
+Installer v2026
+Step 2 of 9 — Our mission
 
-A young person's access to financial education should depend on
+A young person's access to financial education should depend on…
 
-01
+✓
 Geography
-
-Remote and rural regions far from specialized instruction
-
-02
+Removed ✓ Remote and rural regions far from specialized instruction
+✓
 Background
-
-Socioeconomic circumstances a young person did not choose
-
-03
+Removed ✓ Socioeconomic circumstances a young person did not choose
+✓
 Fees
-
-Participation costs that keep families out
-
-04
+Removed ✓ Participation costs that keep families out
+✓
 Infrastructure
-
-Places without schools, teachers or resources for economics
-
-‸ nothing.
-Geography, background and the availability of schools should never decide who gets to understand money.
-
-§ 03
-WHAT GCL DOES
-Five interconnected efforts to address gaps in financial and economic education.
+Removed ✓ Places without schools, teachers or resources for economics
+Removing barriers…
+100%
+… nothing.
+Installation complete. Geography, background, fees and missing schools should never decide who gets to understand money.
+What GCL does
+— section 03
+_
+□
+×
+Ⓘ NOTE
+Five connected efforts to close gaps in financial and economic education.
 Not another workshop. An institution.
-01
 Behavioral finance research
 Why people make financial decisions — not just what they know.
-02
+Open ▶
 Free financial education
 2,400+ young people across 14+ countries.
-03
+Open ▶
 Tajikistan's first Economics Olympiad
 A national academic platform that did not exist before.
-04
+Open ▶
 Remote & underserved communities
 Education taken beyond major urban centers.
-05
+Open ▶
 International chapter network
 Locally relevant, youth-led initiatives under one mission.
-§ 04
-NATIONAL MILESTONE
-An expansion of GCL's mission from financial literacy into broader economic education and academic opportunity.
-First.
-Tajikistan's first Economics Olympiad — organized by Global Capital League.
-EXAMINATION PAPER
-QUESTION 1 OF 1
+Open ▶
+Achievement unlocked!
+_
+□
+×
+National milestone
+First Economics Olympiad in Tajikistan.
 
-Q1. Before this Olympiad, where could a student in Tajikistan compete in economics at a national level?
-
-A.[~~Nowhere.~~ → Here.]
-
-The Olympiad addressed a specific gap: limited access to specialized economics competitions and to ways for students to develop and demonstrate their understanding beyond the classroom.
+Before GCL, students in Tajikistan had limited access to specialized economics competitions. GCL organized the country's first Economics Olympiad — an academic platform that had not existed in that form before.
 
 About the Olympiad
-§ 05
-RESEARCH
+OK
+A full classroom
+Classroom outreach
+First lessons on money
+Research
+— section 05
+_
+□
+×
+Ⓘ NOTE
 GCL studies why people make financial decisions — not simply what they know about finance.
-Errata: the mistakes we study.
-TABLE 2 — AREAS OF INVESTIGATION
-REF.	AREA	QUESTION
-R-01	Cognitive biases	How biases shape perceptions of financial risk and opportunity.
-R-02	Logical fallacies	The flawed reasoning that leads to poor financial decisions.
-R-03	Cultural differences	Attitudes toward saving, spending, borrowing and money management across cultures.
-R-04	Social & family expectations	How the people around us influence what we do with money.
-R-05	Knowledge vs. behavior	Why knowing what to do so often fails to change what we actually do.
-R-06	Limits of standard curricula	Where one-size-fits-all financial education breaks down across diverse populations.
+The bugs in our money brains.
+research_areas.xls
+_
+□
+×
+	A	B	C
+1	R-01	Cognitive biases	How biases shape perceptions of financial risk and opportunity.
+2	R-02	Logical fallacies	The flawed reasoning that leads to poor financial decisions.
+3	R-03	Cultural differences	Attitudes toward saving, spending, borrowing and money management across cultures.
+4	R-04	Social & family expectations	How the people around us influence what we do with money.
+5	R-05	Knowledge vs. behavior	Why knowing what to do so often fails to change what we actually do.
+6	R-06	Limits of standard curricula	Where one-size-fits-all financial education breaks down across diverse populations.
 Read about the research
 Try the bias experiment
-§ 06
-YOUTH LEADERSHIP
+Youth leadership
+— section 06
+_
+□
+×
+Ⓘ NOTE
 GCL's youth-led structure is a defining institutional characteristic.
 Young people are [~~beneficiaries.~~ → leaders.]
 
-GCL does not view young people only as recipients of education. It recognizes them as researchers, educators, organizers, leaders and contributors to societal development — and gives them real institutional responsibility.
+GCL sees young people as researchers, educators, organizers, leaders and contributors to society — and gives them real responsibility.
 
 Financial literacy education and community outreach
 Behavioral finance research
@@ -172,61 +284,89 @@ Educational project management
 International collaboration
 Local nonprofit leadership
 New academic initiatives
-FIG. 2
-A GCL educator teaching the types of income.
-FIG. 3
-Volunteers after a session.
-FIG. 4
-Following a session online.
-FIG. 5
-Secondary school students working through GCL materials.
-FIG. 6
-A full classroom during a school session.
-§ 07
-DISTINCTION
+Volunteers after class
+Workshop in progress
+Learning online
+At the front of the room
+From the back row
+Every seat taken
+What makes GCL different
+— section 07
+_
+□
+×
+Ⓘ NOTE
 How GCL differs from organizations that only run financial literacy workshops.
 Seven ways GCL is not generic.
-TABLE 3 — DIMENSION / GCL'S APPROACH
-01	Research	Studies why people make financial decisions, not simply what they know about finance.
-02	Curriculum	Adapts financial education to different cultural understandings of money.
-03	Academic development	Creates educational opportunities that were previously unavailable, including Tajikistan's first Economics Olympiad.
-04	Accessibility	Delivers free education, including in geographically isolated communities.
-05	Scale	Has educated more than 2,400 young people internationally.
-06	Leadership	Gives young people responsibility for research, education, technology, operations and institutional development.
-07	Legacy	Seeks to establish enduring educational opportunities rather than isolated events.
-§ 08
-PARTNERS & ENGAGEMENT
+1
+Research
+Studies why people make financial decisions, not simply what they know about finance.
+2
+Curriculum
+Adapts financial education to different cultural understandings of money.
+3
+Academic development
+Creates educational opportunities that were previously unavailable, including Tajikistan's first Economics Olympiad.
+4
+Accessibility
+Delivers free education, including in geographically isolated communities.
+5
+Scale
+Has educated more than 2,400 young people internationally.
+6
+Leadership
+Gives young people responsibility for research, education, technology, operations and institutional development.
+7
+Legacy
+Seeks to establish enduring educational opportunities rather than isolated events.
+Partners & engagement
+— section 08
+_
+□
+×
+Ⓘ NOTE
 Each relationship is described individually and accurately.
 Across education, philanthropy, development and finance.
-PARTNER
+GCL Buddy List
+_
+□
+×
+▾ Partners (1)
 Peshraft
 British-Tajik charitable organization
-ENGAGEMENT[1]
-UNICEF
+▾ Engagement (4)
+UNICEF[1]
 United Nations Children's Fund
-ENGAGEMENT[1]
-IFC
+IFC[1]
 International Finance Corporation, World Bank Group
-ENGAGEMENT[1]
-Freedom Bank
+Freedom Bank[1]
 Financial sector
-ENGAGEMENT[1]
-IEO
+IEO[1]
 International Economics Olympiad
 [1]
 Engagement, interaction or recognition reported by GCL. These relationships are informal and are not a formal partnership, endorsement, sponsorship or affiliation. Only Peshraft is a formal partner.
-§ 09
-RECORD & DIRECTION
+Record & direction
+— section 09
+_
+□
+×
+Ⓘ NOTE
 Achievements are checked. Planned priorities are left open — they are direction, not results.
-What is done. What comes next.
-THE RECORD
+3 years in. What comes next.
+done.txt
+_
+□
+×
 Free financial education for 2,400+ young people
 Reach across 14+ countries
 Organized Tajikistan's first Economics Olympiad
 Research into the behavioral and cultural dimensions of financial literacy
 Built an international, youth-led chapter network
 Extended free education to remote and underserved regions
-THE PLAN
+next.txt
+_
+□
+×
 Expand free financial education into more remote and underserved regions.
 Establish or support economics olympiads in countries with limited academic opportunities in economics and finance.
 Advance research into cognitive biases, logical fallacies, cultural differences and financial behavior.
@@ -235,17 +375,21 @@ Strengthen the international chapter network and youth leadership opportunities.
 Expand collaboration with educational, charitable and development institutions.
 Help write the next line
 Meet the team
-FIG. 7
-The GCL team, together after an event.
 
 ---
 
 ## About  (/about)
 
+About — Organizational identity — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 01
-ABOUT — ORGANIZATIONAL IDENTITY
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Building educational opportunity where it is limited or absent.
 Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits, dedicated to expanding access to financial and economic education, advancing behavioral finance research, and creating educational opportunities for young people in underserved communities. It was founded by Mirzo Abdulloev.
 EDUCATED
@@ -256,16 +400,24 @@ OLYMPIAD
 First
 COST
 Free
-FIG. 1
+photo_001.jpg
+×
 A GCL session in progress.
-§ 01.1
-PRINCIPLE
+Principle
+— section 01.1
+_
+□
+×
+Ⓘ NOTE
 The founding principle of the organization.
 
 Access to financial and economic knowledge should not be determined by geography, socioeconomic background, or the availability of educational infrastructure.
 
-§ 01.2
-MISSION & VISION
+Mission & vision
+— section 01.2
+_
+□
+×
 MISSION
 
 To eliminate barriers to financial and economic education through behavioral research, culturally responsive learning, and youth-led initiatives — particularly in communities where access to such opportunities remains limited.
@@ -274,8 +426,12 @@ VISION
 
 A world in which every young person has access to financial and economic education — and the opportunity to use that knowledge to improve their life, strengthen their community, and contribute to lasting societal change.
 
-§ 01.3
-PHILOSOPHY
+Philosophy
+— section 01.3
+_
+□
+×
+Ⓘ NOTE
 Financial literacy as a behavioral, psychological, cultural and educational challenge.
 Money is [~~math.~~ → a behavior.]
 We teach it.
@@ -298,8 +454,12 @@ Young people must have opportunities to lead educational and societal change.
 
 Not only as students, but as researchers, educators and organizers.
 
-§ 01.4
-DIRECT IMPACT
+Direct impact
+— section 01.4
+_
+□
+×
+Ⓘ NOTE
 Young people educated through GCL's initiatives — not social-media impressions or online visibility.
 2,400+
 
@@ -309,8 +469,12 @@ GCL's teaching builds practical financial understanding alongside the ability to
 
 Its international reach reflects a commitment to financial literacy as a cross-border challenge — while recognizing that effective education must respond to local circumstances.
 
-§ 01.5
-REMOTE & UNDERSERVED
+Remote & underserved
+— section 01.5
+_
+□
+×
+Ⓘ NOTE
 Educational inequality is not solely a financial issue.
 Where you live should decide [~~what you learn.~~ → nothing.]
 
@@ -318,12 +482,18 @@ Geographic isolation, limited institutional resources and insufficient access to
 
 By removing participation fees and extending its outreach beyond major urban centers, GCL addresses both economic and geographic barriers to learning — and intends to expand further into communities where access remains particularly restricted.
 
-FIG. 2
+photo_002.jpg
+×
 A classroom session.
-FIG. 3
+photo_003.jpg
+×
 Students during a school session.
-§ 01.6
-LEGACY
+Legacy
+— section 01.6
+_
+□
+×
+Ⓘ NOTE
 Lasting educational structures, not isolated events.
 Young people should not have to [~~wait.~~ → lead now.]
 
@@ -333,10 +503,15 @@ By entrusting young people with leadership, research, educational and organizati
 
 The aim: young people who are not simply prepared for the future, but given the opportunity to shape it.
 
-FIG. 4
+photo_004.jpg
+×
 An educator at the front of a GCL session.
-§ 01.7
-FUTURE PRIORITIES
+Future priorities
+— section 01.7
+_
+□
+×
+Ⓘ NOTE
 These priorities are planned direction — not completed achievements.
 Expand free financial education into more remote and underserved regions.
 Establish or support economics olympiads in countries with limited academic opportunities in economics and finance.
@@ -352,15 +527,25 @@ Meet the leadership
 
 ## Research  (/research)
 
+Behavioral finance research & curriculum — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 02
-BEHAVIORAL FINANCE RESEARCH & CURRICULUM
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 We study why people decide — not just what they know.
 GCL examines financial literacy through the relationship between cognitive biases, logical fallacies, cultural influences and financial decision-making — and applies what it learns to how it teaches.
 Try the experiment
-§ 02.1
-THE QUESTION
+The question
+— section 02.1
+_
+□
+×
+Ⓘ NOTE
 How individuals interpret information, evaluate risk, form habits and decide — within different cultural and socioeconomic environments.
 Bad financial decisions come from [~~ignorance.~~ → being human.]
 
@@ -371,8 +556,11 @@ Logical fallacies
 Cultural expectations
 Social pressures
 Individual experience
-§ 02.2
-AREAS OF INVESTIGATION
+Areas of investigation
+— section 02.2
+_
+□
+×
 R-01
 Cognitive biases
 
@@ -403,8 +591,12 @@ Limits of standard curricula
 
 Where one-size-fits-all financial education breaks down across diverse populations.
 
-§ 02.3
-FROM RESEARCH TO CURRICULUM
+From research to curriculum
+— section 02.3
+_
+□
+×
+Ⓘ NOTE
 Research-driven: behavioral economics, financial literacy, psychology and critical thinking connected to practical teaching.
 One curriculum for [~~everyone.~~ → every culture.]
 
@@ -412,7 +604,8 @@ Rather than assuming that a single educational model is equally relevant across 
 
 Insights from its research shape how education is adapted to communities with different understandings of money — attitudes to saving, spending, borrowing, and the expectations of family and society.
 
-FIG. 1
+photo_001.jpg
+×
 Learning that starts from how people actually decide.
 EXHIBIT A — TRY IT YOURSELF
 Your brain on money.
@@ -430,8 +623,11 @@ OPTION A
 $100 today
 OPTION B
 $110 next week
-§ 02.4
-COLLABORATE
+Collaborate
+— section 02.4
+_
+□
+×
 Researchers, educators and institutions: work with us.
 Propose a collaboration
 
@@ -439,16 +635,27 @@ Propose a collaboration
 
 ## Olympiad  (/olympiad)
 
+National milestone — Economics Olympiad — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 03
-NATIONAL MILESTONE — ECONOMICS OLYMPIAD
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Tajikistan's first Economics Olympiad.
 One of Global Capital League's most significant institutional achievements: creating a national academic competition in economics where none existed before.
-FIG. 1
+photo_001.jpg
+×
 Students in a classroom session.
-§ 03.1
-EXAMINATION RECORD
+Examination record
+— section 03.1
+_
+□
+×
+Ⓘ NOTE
 Set as an exam paper — because that is what GCL built.
 GLOBAL CAPITAL LEAGUE — ECONOMICS OLYMPIAD
 ANSWER ALL QUESTIONS
@@ -472,8 +679,12 @@ The expansion
 
 A step from financial literacy instruction into broader economic education and academic opportunity.
 
-§ 03.2
-NEXT
+Next
+— section 03.2
+_
+□
+×
+Ⓘ NOTE
 Planned direction — not a completed achievement.
 The next Olympiad could be [~~nowhere.~~ → in your country.]
 
@@ -482,22 +693,33 @@ GCL intends to build on this experience by supporting similar initiatives in cou
 Establish or support economics olympiads in more countries
 Reduce geographic inequality in academic opportunity
 Bring an Olympiad to your country
-FIG. 2
+photo_002.jpg
+×
 Secondary school students working through GCL materials.
 
 ---
 
 ## Chapters  (/chapters)
 
+International chapters & youth leadership — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 04
-INTERNATIONAL CHAPTERS & YOUTH LEADERSHIP
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Local chapters. One institution.
 GCL's international chapter network involves young people directly in developing and delivering its mission — pursuing locally relevant initiatives across 14+ countries while sharing one institutional purpose.
 Start a chapter
-§ 04.1
-THE MODEL
+The model
+— section 04.1
+_
+□
+×
+Ⓘ NOTE
 Locally relevant initiatives, a shared institutional purpose.
 Young people are [~~the audience.~~ → the institution.]
 
@@ -519,8 +741,12 @@ Local nonprofit leadership
 New academic initiatives
 →
 Your contribution — tell us what you would build.
-§ 04.2
-START A CHAPTER
+Start a chapter
+— section 04.2
+_
+□
+×
+Ⓘ NOTE
 No permission, funding or finance degree required.
 One room. Ten people. A chapter.
 1
@@ -554,23 +780,35 @@ Chapter Reviver
 Chapters without a verified event for six months become dormant. A volunteer who revives one with a new event earns this title.
 
 Apply to start a chapter
-FIG. 1
+photo_001.jpg
+×
 GCL volunteers.
-FIG. 2
+photo_002.jpg
+×
 The team after an event.
 
 ---
 
 ## Team  (/team)
 
+Founder & executive leadership — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 05
-FOUNDER & EXECUTIVE LEADERSHIP
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Led by young people. Accountable for an institution.
 A youth leadership team responsible for GCL's strategic direction, operations, technology, educational programming and international expansion.
-§ 05.1
-BYLINE
+Byline
+— section 05.1
+_
+□
+×
+Ⓘ NOTE
 Set like the author list of a research paper: names, then numbered roles.
 
 Mirzo Abdulloev1, Madina Ghulomova2, Shabnam Jumaeva3, Abdulmusavvir4, Nasima5 — and the wider GCL team.
@@ -580,8 +818,11 @@ Mirzo Abdulloev1, Madina Ghulomova2, Shabnam Jumaeva3, Abdulmusavvir4, Nasima5 �
 3Chief Operating Officer
 4Head of Curriculum
 5Chapter Director
-§ 05.2
-LEADERSHIP
+Leadership
+— section 05.2
+_
+□
+×
 MA
 01
 FOUNDER
@@ -627,15 +868,24 @@ Join the team
 
 ## Press  (/press)
 
+Press kit — for editors, journalists & media — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 06
-PRESS KIT — FOR EDITORS, JOURNALISTS & MEDIA
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 The record, ready to quote.
 Key facts, the official description, leadership names and brand assets for coverage of Global Capital League — plus how to describe its institutional relationships accurately.
 Media contact
-§ 06.1
-KEY FACTS
+Key facts
+— section 06.1
+_
+□
+×
 DIRECT EDUCATIONAL REACH — NOT IMPRESSIONS
 2,400+
 Young people educated
@@ -651,16 +901,24 @@ Financial education
 FOUNDERMirzo Abdulloev
 TYPEYouth-led nonprofit
 FOCUSFinancial & economic education, behavioral finance research
-§ 06.2
-BOILERPLATE
+Boilerplate
+— section 06.2
+_
+□
+×
+Ⓘ NOTE
 Use as written at the end of articles and releases.
 OFFICIAL BOILERPLATE — 84 WORDS
 Copy text
 
 About Global Capital League. Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits. Founded by Mirzo Abdulloev, the organization has provided free financial education to more than 2,400 young people across 14+ countries, organized Tajikistan's first Economics Olympiad, and conducted research into cognitive biases, logical fallacies, and cultural influences on financial behavior. Through culturally adapted education, international chapters, and outreach to underserved communities, GCL works to expand access to financial and economic knowledge while creating opportunities for young people to lead lasting societal change.
 
-§ 06.3
-MESSAGING
+Messaging
+— section 06.3
+_
+□
+×
+Ⓘ NOTE
 Four lines, four jobs — keep them distinct.
 1. INSTITUTIONAL POSITIONING
 One of Asia's largest youth-led financial literacy nonprofits.
@@ -670,16 +928,24 @@ Money is a behavior. We teach it.
 Financial education without barriers.
 4. LEGACY & YOUTH LEADERSHIP
 Giving young people the opportunity to shape the world.
-§ 06.4
-LEADERSHIP
+Leadership
+— section 06.4
+_
+□
+×
+Ⓘ NOTE
 Names as they should appear in print.
 Mirzo Abdulloev	Founder
 Madina Ghulomova	Chief Technology Officer
 Shabnam Jumaeva	Chief Operating Officer
 Abdulmusavvir	Head of Curriculum
 Nasima	Chapter Director
-§ 06.5
-RELATIONSHIPS
+Relationships
+— section 06.5
+_
+□
+×
+Ⓘ NOTE
 Engagement with an institution is not endorsement, sponsorship or affiliation.
 Describe each relationship exactly.
 ORGANIZATION	CORRECT DESCRIPTION
@@ -700,8 +966,11 @@ International Economics Olympiad
 	Reported engagement, interaction or recognition[1] — not a formal partnership.
 [1]
 The nature of these relationships varies and some are informal. Please do not describe them as endorsement, sponsorship or affiliation without supporting documentation — contact GCL to confirm the details of any specific relationship.
-§ 06.6
-BRAND ASSETS
+Brand assets
+— section 06.6
+_
+□
+×
 
 The Global Capital League logo is designed for dark backgrounds. Please do not alter, recolor or stretch it.
 
@@ -712,10 +981,16 @@ globalcapitalleague@gmail.com
 
 ## Get involved  (/get-involved)
 
+Get involved — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § 07
-GET INVOLVED
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Help write the next line.
 Every achievement on this site was built by young people with the help of supporters, partners and volunteers. Here is how to add yours.
 Support the mission
@@ -731,8 +1006,12 @@ Educational, charitable, development and financial institutions: collaborate wit
 04
 Found
 Start a chapter and bring GCL to your school, university or city.
-§ 07.1
-WHERE SUPPORT GOES
+Where support goes
+— section 07.1
+_
+□
+×
+Ⓘ NOTE
 GCL's planned priorities — direction, not completed results.
 Education for those who [~~can afford it.~~ → need it.]
 Expand free financial education into more remote and underserved regions.
@@ -742,8 +1021,11 @@ Develop culturally responsive financial literacy curricula.
 Strengthen the international chapter network and youth leadership opportunities.
 Expand collaboration with educational, charitable and development institutions.
 Establish sustainable educational initiatives that benefit future generations.
-§ 07.2
-CONTACT
+Contact
+— section 07.2
+_
+□
+×
 ONE INBOX FOR EVERYTHING
 globalcapitalleague@gmail.com
 
@@ -753,10 +1035,16 @@ Donations, partnerships, chapters, volunteering, research collaborations and pre
 
 ## Privacy  (/privacy)
 
+Privacy policy — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § L1
-PRIVACY POLICY
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Privacy.
 Short version: this website has no accounts, no sign-in, no advertising and no tracking cookies. We only know what you choose to email us.
 LAST UPDATED · DECEMBER 2026
@@ -791,10 +1079,16 @@ You can ask us what we hold about you, and ask us to correct or delete it, at an
 
 ## Terms  (/terms)
 
+Terms of use — Global Capital League
+_
+□
+×
+File
+Edit
+View
+Favorites
+Help
 § L2
-TERMS OF USE
-GLOBAL CAPITAL LEAGUE
-REV. 2026
 Terms.
 The plain-language rules for using this website.
 LAST UPDATED · DECEMBER 2026
@@ -843,7 +1137,7 @@ Back to the beginning
 
 ## Footer (on every page)
 
-§ END — THE LEGACY
+★ 3 years of GCL · est. 2023 ★
 Giving young people the opportunity to shape the world.
 Support the mission
 Get involved
@@ -868,8 +1162,10 @@ LEGAL
 Privacy
 Terms
 Back to top ↑
-© 2026 GLOBAL CAPITAL LEAGUE
-YOUTH-LED NONPROFIT · FREE FINANCIAL EDUCATION
+© 2023–2026 GLOBAL CAPITAL LEAGUE
+BEST VIEWED IN ANY BROWSER
+100% FREE EDUCATION
+YOUTH-LED ★
 
 ---
 

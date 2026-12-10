@@ -4,7 +4,7 @@
   "description": "One of Asia's largest youth-led financial literacy nonprofits.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f3ee",
+  "background_color": "#eef3ff",
   "theme_color": "#0a1633",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },

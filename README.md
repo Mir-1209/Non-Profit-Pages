@@ -39,22 +39,30 @@ Every push to `main` redeploys the live site; other branches get preview links.
 |------|------------------|
 | `src/config/site.ts` | Name, founder, the single contact email, **donation link**, **application form link**, social links, key facts, press boilerplate |
 | `src/config/content.ts` | Principles, barriers, research areas, team, partners & engagement, achievements, priorities, chapter steps |
-| `src/assets/media/` | Photos, videos and the GCL logo |
+| `src/assets/gallery/` | **Photos — drop new ones here** |
+| `src/assets/media/` | Videos and the GCL logo |
 
 - **Donations:** set `donateUrl` to a hosted donation page (Stripe Payment Link, Givebutter, Donorbox…). Until then, Donate buttons email `globalcapitalleague@gmail.com`.
 - **Applications:** set `applyUrl` to a Google Form or Tally link, or leave it empty to use email.
 - **Social links:** fill in any of `social.instagram`, `linkedin`, `telegram`, `youtube`, `tiktok`. Empty ones are hidden.
 - **Domain:** the site uses `https://gcl-tm67.vercel.app`. If you connect a custom domain, change `site.url` and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-- **New photos:** export at about 1600px on the long side as WebP, put them in `src/assets/media/` and import them where needed.
 
-## Design — "the corrected record"
+## Design — "GCL OS"
 
-The site is set like an institutional document that an editor has proof-read. It reflects what GCL does: it corrects flawed financial reasoning and removes barriers.
-- **Proof marks:** misconceptions appear struck through in blue, with the correction written above (for example "Money is ~~math~~ a behavior."). The mission section crosses out each barrier to education as you scroll.
-- **Document furniture:** numbered sections (§), margin notes, tables and figure captions ("Fig. 1"), footnotes that keep partner and engagement claims accurate, and ☑/☐ to keep achievements and plans apart.
-- **Colors:** flat only, no gradients. Paper `#F4F3EE`, navy ink `#0A1633` (from the logo), logo blue `#3AA9FF` for marks and `#0F62D6` for blue text on paper.
-- **Type:** Archivo for headlines and text, Instrument Serif italic for the editor's corrections, JetBrains Mono for document labels. All fonts are self-hosted.
-- **Logo:** the original GLOBAL / CAPITAL LEAGUE logo (`src/assets/media/gcl-logo.png`) in the header and footer.
+A friendly early-2000s desktop (Y2K), built to stay easy to read:
+- **Desktop furniture:** glossy aqua windows with title bars, a top toolbar with an address bar, a taskbar with a green Start button and clock, desktop icons, a Setup Wizard, Notepad, a spreadsheet, Media Player windows and a buddy list.
+- **Find & Replace:** the core idea, "Money is ~~math~~ a behavior", appears as the classic dialog and as pink strike-throughs with pixel-font corrections across the site.
+- **Photos everywhere:** draggable photo windows in the hero, a "My Pictures" folder with every photo and a click-to-open viewer, polaroid walls and scrolling film strips.
+- **Type:** Archivo for headlines and text (chrome-effect hero words), Pixelify Sans for pixel labels and accents. All fonts are self-hosted.
+- **Colors:** sky blues, chrome silver, navy `#0A1633` from the logo, aqua `#3AA9FF`, hot pink `#FF4FC8` and lime `#B9FF4A` for highlights.
+
+## Adding photos
+
+Drop `.jpg`, `.png` or `.webp` files into **`src/assets/gallery/`** (for example by uploading them on GitHub) and they appear automatically in the "My Pictures" folder, the film strips and the photo counts. Optional captions go in `src/config/gallery.ts`. Keep each photo around 1600px wide and under ~400 KB so the site stays fast.
+
+## One domain
+
+The official address is `https://gcl-tm67.vercel.app` (set in `src/config/site.ts`). Visitors who land on any other hosting address connected to this repository (other Vercel projects, Netlify, Cloudflare) are forwarded there automatically, keeping the page they asked for. Preview links for pull requests keep working. If you later buy a custom domain, set it as `site.url` and add it in Vercel.
 
 ## Project layout
 
@@ -65,7 +73,8 @@ src/
   config/content.ts   long-form content
   components/         shared UI and showcase components
   pages/              /, /about, /research, /olympiad, /chapters, /team, /press, /get-involved, /privacy, /terms
-  assets/media/       logo, photos, videos
+  assets/gallery/     photos (auto-loaded)
+  assets/media/       logo, videos
 public/               favicons, manifest, robots.txt, sitemap.xml, og.jpg
 vercel.json           deployment settings and security headers
 ```

@@ -1,11 +1,12 @@
+import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section, Strike } from '../components/primitives';
 import { chapterSteps, youthRoles } from '../config/content';
 import { facts, mailto } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-import imgSelfie from '../assets/media/selfie.webp';
-import imgTrio from '../assets/media/trio.webp';
+import imgSelfie from '../assets/gallery/selfie.webp';
+import imgTrio from '../assets/gallery/trio.webp';
 
 export default function Chapters() {
   usePageMeta('Chapters', 'The Global Capital League international chapter network: locally relevant, youth-led initiatives under one mission.');
@@ -92,6 +93,7 @@ export default function Chapters() {
           <img src={imgSelfie} alt="GCL volunteers taking a group selfie" loading="lazy" className="aspect-[4/5] w-full object-cover md:aspect-auto md:h-full" />
         </Figure>
       </section>
+      <FilmStrip />
     </>
   );
 }

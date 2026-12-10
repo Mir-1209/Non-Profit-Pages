@@ -1,142 +1,171 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import logoImg from '../assets/media/gcl-logo.png';
 import { donateHref, mailto, nav, site } from '../config/site';
 import { useLenis } from '../lib/smooth';
-import { EASE, EASE_IN_OUT } from './primitives';
+import { EASE, Sparkle } from './primitives';
 
+function useLocalClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(t);
+  }, []);
+  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+const slug = (href: string) => (href === '/' ? 'home' : href.slice(1));
+
+/**
+ * Two pieces of 2000s computer chrome:
+ * a glossy top toolbar (logo, address bar, Donate) and a taskbar along the
+ * bottom (Start menu, one button per page, clock).
+ */
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [location] = useLocation();
   const lenis = useLenis();
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > 200 && y > prev);
-  });
+  const time = useLocalClock();
 
   useEffect(() => setOpen(false), [location]);
 
   useEffect(() => {
-    if (open) lenis?.stop();
-    else lenis?.start();
-    document.documentElement.style.overflow = open ? 'hidden' : '';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (open) lenis?.stop();
+    else lenis?.start();
   }, [open, lenis]);
 
   const current = nav.find((n) => n.href === location);
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-signal focus:px-4 focus:py-2 focus:text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-pink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
 
-      <motion.header
-        className="on-dark fixed inset-x-0 top-0 z-[70] bg-ink text-paper"
-        animate={{ y: hidden && !open ? -80 : 0 }}
-        transition={{ duration: 0.5, ease: EASE }}
-      >
-        <div className="gutter flex h-[72px] items-center justify-between gap-6 border-b border-paper/15">
-          <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center gap-4">
-            <img src={logoImg} alt={site.name} width={720} height={278} className="h-[40px] w-auto" />
-            <span className="mono hidden border-l border-paper/20 pl-4 text-paper/55 xl:block">
-              {current ? `§ ${current.note} — ${current.label}` : 'Institutional profile'}
-            </span>
+      {/* ── Top toolbar ─────────────────────────────────────────── */}
+      <header className="fixed inset-x-0 top-0 z-[70] border-b-2 border-[#0b3a9e] bg-ink">
+        <div className="gutter flex h-[64px] items-center gap-4">
+          <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center">
+            <img src={logoImg} alt={site.name} width={720} height={278} className="h-[38px] w-auto" />
           </Link>
-          <nav aria-label="Main" className="hidden items-stretch self-stretch lg:flex">
-            {nav.slice(1).map((item) => {
-              const active = location === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`relative flex items-center px-3.5 text-[14px] font-[540] transition-colors xl:px-4 ${active ? 'text-paper' : 'text-paper/65 hover:text-paper'}`}
-                >
-                  {item.label}
-                  {active && <motion.span layoutId="nav-active" className="absolute inset-x-3 bottom-0 h-[3px] bg-signal" />}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="flex items-center gap-2">
-            <a href={donateHref} className="bg-signal px-5 py-2.5 text-[14px] font-[650] text-ink transition-colors hover:bg-paper">
-              Donate
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="grid h-11 w-11 place-items-center border border-paper/25 text-paper transition-colors hover:bg-paper/10 lg:hidden"
-            >
-              <span className="relative block h-3 w-4">
-                <motion.span className="absolute left-0 top-0 h-[2px] w-4 bg-current" animate={{ rotate: open ? 45 : 0, y: open ? 5 : 0 }} />
-                <motion.span className="absolute left-0 top-[5px] h-[2px] w-4 bg-current" animate={{ opacity: open ? 0 : 1 }} />
-                <motion.span className="absolute left-0 top-[10px] h-[2px] w-4 bg-current" animate={{ rotate: open ? -45 : 0, y: open ? -5 : 0 }} />
+          <div className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
+            <span className="pixel text-[13px] normal-case text-paper/60">Address</span>
+            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-[4px] border-2 border-[#6b7ea8] bg-white px-2.5 py-1 shadow-[inset_1px_1px_0_rgba(0,0,0,0.25)]">
+              <Sparkle className="h-3.5 w-3.5 shrink-0 text-pen" />
+              <span className="pixel truncate text-[14px] normal-case text-ink">
+                gcl://{slug(location)}
+                {current ? '' : ''}
               </span>
-            </button>
+            </div>
+            <span className="pixel rounded-[4px] border-2 border-[#6b7ea8] bg-[linear-gradient(180deg,#fff,#d9e2f3)] px-3 py-1 text-[13px] normal-case text-ink" aria-hidden="true">
+              Go
+            </span>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <a href={donateHref} className="btn-pink rounded-full px-5 py-2 text-[14px] font-[700]">
+              ♥ Donate
+            </a>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      <AnimatePresence>{open && <MenuOverlay current={location} />}</AnimatePresence>
-    </>
-  );
-}
-
-function MenuOverlay({ current }: { current: string }) {
-  return (
-    <motion.div
-      id="site-menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site menu"
-      className="on-dark fixed inset-0 z-[65] flex flex-col bg-ink text-paper"
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      animate={{ clipPath: 'inset(0 0 0% 0)' }}
-      exit={{ clipPath: 'inset(0 0 100% 0)' }}
-      transition={{ duration: 0.7, ease: EASE_IN_OUT }}
-      data-lenis-prevent
-    >
-      <nav aria-label="Primary" className="gutter flex-1 overflow-y-auto pb-8 pt-[96px]">
-        <div className="mono mb-4 text-paper/50">Contents</div>
-        <ul>
-          {nav.map((item, i) => {
-            const active = current === item.href;
+      {/* ── Taskbar ─────────────────────────────────────────────── */}
+      <nav aria-label="Main" className="taskbar fixed inset-x-0 bottom-0 z-[70] flex h-[48px] items-stretch">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="start-menu"
+          className="start-btn flex items-center gap-2 rounded-r-[14px] pl-3 pr-5 text-[17px] font-[800] italic text-white"
+        >
+          <Sparkle className="h-4 w-4 text-lime" />
+          start
+        </button>
+        <ul className="hidden min-w-0 flex-1 items-center gap-1 overflow-hidden px-2 lg:flex">
+          {nav.map((item) => {
+            const active = location === item.href;
             return (
-              <li key={item.href} className="border-b border-paper/15 first:border-t">
-                <Link href={item.href} className="flex items-baseline gap-4 py-3" aria-current={active ? 'page' : undefined}>
-                  <span className="mono w-10 shrink-0 text-signal">§ {item.note}</span>
-                  <motion.span
-                    className={`display block text-[clamp(36px,7vh,72px)] ${active ? 'text-signal' : ''}`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, ease: EASE, delay: 0.2 + i * 0.04 }}
-                  >
-                    {item.label}
-                  </motion.span>
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex h-[34px] items-center rounded-[4px] border px-3 text-[13px] font-[600] text-white transition-colors xl:px-4 ${
+                    active
+                      ? 'border-[#0a2a7a] bg-[#0f3aa0] shadow-[inset_1px_1px_3px_rgba(0,0,0,0.5)]'
+                      : 'border-white/25 bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  {item.label}
                 </Link>
               </li>
             );
           })}
         </ul>
+        <div className="flex-1 lg:hidden" />
+        <div className="tray pixel flex items-center gap-3 px-4 text-[14px] normal-case text-white">
+          <Sparkle className="h-3.5 w-3.5 text-lime" delay={0.6} />
+          <span className="tabular">{time}</span>
+        </div>
       </nav>
-      <div className="gutter grid gap-4 border-t border-paper/15 py-6 sm:grid-cols-2">
-        <a className="link-u text-[15px]" href={mailto()}>
-          {site.email}
-        </a>
-        <a className="text-[15px] text-signal sm:text-right" href={donateHref}>
-          Support the mission →
-        </a>
-      </div>
-    </motion.div>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu"
+              className="fixed inset-0 z-[65] bg-ink/30"
+              onClick={() => setOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+            <motion.div
+              id="start-menu"
+              role="dialog"
+              aria-label="Start menu"
+              className="win fixed bottom-[52px] left-2 z-[71] w-[min(360px,calc(100vw-16px))]"
+              initial={{ opacity: 0, y: 30, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              data-lenis-prevent
+            >
+              <div className="win-title flex items-center gap-3 px-3 py-3">
+                <img src={logoImg} alt="" className="h-9 w-auto" />
+              </div>
+              <ul className="max-h-[60vh] overflow-y-auto bg-white p-2">
+                {nav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`flex items-center gap-3 rounded-[4px] px-3 py-2.5 text-[16px] font-[650] hover:bg-pen hover:text-white ${location === item.href ? 'bg-paper-2' : ''}`}
+                    >
+                      <span className="pixel w-8 text-pen">{item.note}</span>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="win-body-silver flex flex-wrap items-center justify-between gap-2 border-t border-ink/15 px-3 py-3">
+                <a href={mailto()} className="link-u text-[13px]">
+                  {site.email}
+                </a>
+                <a href={donateHref} className="btn-pink rounded-full px-4 py-1.5 text-[13px] font-[700]">
+                  ♥ Donate
+                </a>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

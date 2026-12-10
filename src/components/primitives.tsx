@@ -137,13 +137,13 @@ type PillProps = {
 
 export function Pill({ href, children, variant = 'ink', className = '' }: PillProps) {
   const base =
-    'group relative inline-flex items-center justify-between gap-6 overflow-hidden px-5 py-3.5 text-[15px] font-[620] tracking-[-0.005em] transition-colors duration-300';
+    'group relative inline-flex items-center justify-between gap-5 rounded-full px-6 py-3 text-[15px] font-[700] tracking-[-0.005em] transition-[filter,transform] duration-150';
   const styles: Record<string, string> = {
-    ink: 'bg-ink text-paper hover:bg-pen',
-    paper: 'bg-paper text-ink hover:bg-signal',
-    signal: 'bg-signal text-ink hover:bg-ink hover:text-paper',
-    ghost: 'border border-ink text-ink hover:bg-ink hover:text-paper',
-    'ghost-dark': 'border border-paper/40 text-paper hover:bg-paper hover:text-ink',
+    ink: 'btn-aqua',
+    paper: 'btn-chrome',
+    signal: 'btn-pink',
+    ghost: 'btn-chrome',
+    'ghost-dark': 'btn-chrome',
   };
   const inner = (
     <>
@@ -251,13 +251,26 @@ export function Section({
 }) {
   return (
     <section id={id} className={`gutter ${dark ? 'on-dark bg-ink text-paper' : ''} ${className}`}>
-      <div className={`grid gap-x-10 gap-y-8 border-t pt-6 md:grid-cols-[200px_1fr] lg:grid-cols-[260px_1fr] ${dark ? 'border-paper/30' : 'rule-strong'}`}>
+      <div className="win-title mb-10 flex items-center justify-between rounded-[8px] border-2 border-[#0b3a9e] px-3 py-1.5">
+        <div className="pixel flex items-center gap-2 text-[13px] normal-case">
+          <Sparkle className="h-3.5 w-3.5 text-lime" />
+          <span>{title.charAt(0).toUpperCase() + title.slice(1)}</span>
+          <span className="hidden opacity-70 sm:inline">— section {n}</span>
+        </div>
+        <div className="flex gap-1" aria-hidden="true">
+          <span className="win-btn">_</span>
+          <span className="win-btn">□</span>
+          <span className="win-btn close">×</span>
+        </div>
+      </div>
+      <div className="grid gap-x-10 gap-y-6 md:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
         <div className="md:sticky md:top-[96px] md:self-start">
-          <div className="flex items-baseline gap-3 md:block">
-            <div className={`mono ${dark ? 'text-signal' : 'text-pen'}`}>§ {n}</div>
-            <div className="mono md:mt-2">{title}</div>
-          </div>
-          {margin && <div className={`mt-6 hidden max-w-[220px] text-[13px] leading-relaxed md:block ${dark ? 'text-paper/55' : 'text-mute'}`}>{margin}</div>}
+          {margin ? (
+            <div className={`hidden rounded-[8px] border-2 p-4 text-[14px] leading-relaxed md:block ${dark ? 'border-paper/25 text-paper/70' : 'border-ink/15 bg-white/70 text-mute'}`}>
+              <div className={`pixel mb-2 text-[12px] ${dark ? 'text-signal' : 'text-pen'}`}>ⓘ Note</div>
+              {margin}
+            </div>
+          ) : null}
         </div>
         <div className="min-w-0">{children}</div>
       </div>
@@ -265,15 +278,16 @@ export function Section({
   );
 }
 
-/** A captioned figure — every photo on the site is labelled like a plate in a report. */
+/** A captioned photo, framed like a picture opened in a 2000s photo viewer. */
 export function Figure({ n, caption, children, className = '' }: { n: number | string; caption: string; children: ReactNode; className?: string }) {
   return (
-    <figure className={className}>
+    <figure className={`win ${className}`}>
+      <div className="win-title pixel flex items-center justify-between px-2.5 py-1 text-[12px] normal-case">
+        <span className="truncate">photo_{String(n).padStart(3, '0')}.jpg</span>
+        <span className="win-btn close h-4 w-4 text-[10px]" aria-hidden="true">×</span>
+      </div>
       <div className="relative overflow-hidden bg-ink-2">{children}</div>
-      <figcaption className="mt-2 flex gap-3 text-[13px] leading-snug text-mute">
-        <span className="mono shrink-0 pt-[2px] text-pen">Fig. {n}</span>
-        <span>{caption}</span>
-      </figcaption>
+      <figcaption className="win-body-silver border-t border-ink/15 px-3 py-2 text-[13px] leading-snug text-mute">{caption}</figcaption>
     </figure>
   );
 }
@@ -281,7 +295,7 @@ export function Figure({ n, caption, children, className = '' }: { n: number | s
 /** ☑ achieved / ☐ planned — keeps achievements and intentions visibly apart. */
 export function Check({ done }: { done: boolean }) {
   return (
-    <span aria-label={done ? 'Achieved' : 'Planned'} className={`mt-[3px] grid h-5 w-5 shrink-0 place-items-center border ${done ? 'border-pen bg-pen text-white' : 'border-dashed border-ink/50'}`}>
+    <span aria-label={done ? 'Achieved' : 'Planned'} className={`mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-[3px] border-2 ${done ? 'border-[#1d8a1d] bg-[linear-gradient(180deg,#9ff08f,#2fae2f)] text-white' : 'border-dashed border-ink/45 bg-white'}`}>
       {done && (
         <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
           <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -316,5 +330,48 @@ export function RevealImage({ src, alt, className = '' }: { src: string; alt: st
         transition={{ duration: 1.6, ease: EASE }}
       />
     </motion.div>
+  );
+}
+
+/* ═══ Y2K furniture ═════════════════════════════════════════════════ */
+
+/** Four-point sparkle star that twinkles. */
+export function Sparkle({ className = '', delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`sparkle ${className}`} style={{ animationDelay: `${delay}s` }} aria-hidden="true">
+      <path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** A window with a glossy title bar. */
+export function Window({
+  title,
+  children,
+  className = '',
+  bodyClassName = '',
+  icon,
+}: {
+  title: string;
+  children: ReactNode;
+  className?: string;
+  bodyClassName?: string;
+  icon?: ReactNode;
+}) {
+  return (
+    <div className={`win ${className}`}>
+      <div className="win-title flex items-center justify-between gap-3 px-2.5 py-1.5">
+        <div className="pixel flex min-w-0 items-center gap-2 text-[13px] normal-case">
+          {icon ?? <Sparkle className="h-3.5 w-3.5 shrink-0 text-lime" />}
+          <span className="truncate">{title}</span>
+        </div>
+        <div className="flex shrink-0 gap-1" aria-hidden="true">
+          <span className="win-btn">_</span>
+          <span className="win-btn">□</span>
+          <span className="win-btn close">×</span>
+        </div>
+      </div>
+      <div className={bodyClassName}>{children}</div>
+    </div>
   );
 }

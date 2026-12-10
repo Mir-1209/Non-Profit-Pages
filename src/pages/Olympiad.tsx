@@ -1,10 +1,11 @@
+import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Check, Figure, Pill, Rise, Section, Strike } from '../components/primitives';
 import { mailto } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-import imgKids2 from '../assets/media/school-kids-2.webp';
-import imgPanorama from '../assets/media/school-panorama-1.webp';
+import imgKids2 from '../assets/gallery/school-kids-2.webp';
+import imgPanorama from '../assets/gallery/school-panorama-1.webp';
 
 const SIGNIFICANCE = [
   ['The gap', 'Students in Tajikistan had limited access to specialized economics competitions and few ways to develop and demonstrate their economic understanding.'],
@@ -81,6 +82,7 @@ export default function Olympiad() {
           </Figure>
         </div>
       </Section>
+      <FilmStrip />
     </>
   );
 }

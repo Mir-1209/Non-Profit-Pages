@@ -1,3 +1,4 @@
+import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Pill, Rise, Section } from '../components/primitives';
 import { team } from '../config/content';
@@ -68,6 +69,7 @@ export default function Team() {
           </li>
         </ul>
       </Section>
+      <FilmStrip />
     </>
   );
 }

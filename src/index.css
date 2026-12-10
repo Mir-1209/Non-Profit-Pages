@@ -1,50 +1,64 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/jetbrains-mono/index.css';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/pixelify-sans/index.css';
 @import 'lenis/dist/lenis.css';
 
 /*
- * GCL design language — "the corrected record".
- * The site is set like an institutional document that has been proof-read:
- * flat paper, navy ink, hairline rules, numbered sections, margin notes and
- * footnotes — and a blue editor's pen that strikes out misconceptions about
- * money and writes the correction above them. Flat colour only: no gradients.
+ * GCL design language — "GCL OS 2023".
+ * The site is a friendly early-2000s desktop: glossy aqua windows with title
+ * bars, chrome headlines, pixel-font labels, sparkles, a taskbar, a
+ * "My Pictures" folder full of real classroom photos, and the classic
+ * Find & Replace dialog that corrects ideas about money.
+ * Readable first: body copy stays in a clean sans-serif.
  */
 @theme {
-  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo Variable', 'Arial Black', Arial, sans-serif;
   --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --font-pixel: 'Pixelify Sans Variable', 'Courier New', monospace;
 
-  --color-paper: #f4f3ee;
-  --color-paper-2: #eae8e0;
+  --color-paper: #eef3ff;
+  --color-paper-2: #dfe8ff;
   --color-white: #ffffff;
   --color-ink: #0a1633;
   --color-ink-2: #13224a;
-  --color-mute: #5b6478;
-  --color-mute-dark: #9aa6c2;
-  /* The editor's pen: logo blue for marks, a deeper blue for legible text on paper */
+  --color-mute: #4f5d80;
+  --color-mute-dark: #a8b6da;
   --color-signal: #3aa9ff;
-  --color-pen: #0f62d6;
+  --color-pen: #1251e0;
+  --color-pink: #ff4fc8;
+  --color-lilac: #c9b8ff;
+  --color-lime: #b9ff4a;
+  --color-silver: #c9d3e6;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
   --animate-marquee: marquee var(--marquee-speed, 40s) linear infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes marquee {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }
   }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.35; }
+    50% { transform: scale(1) rotate(45deg); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 }
 
 :root {
   --line: rgb(10 22 51 / 0.16);
-  --line-strong: rgb(10 22 51 / 0.9);
-  --line-dark: rgb(244 243 238 / 0.16);
-  --gutter: clamp(16px, 3.2vw, 48px);
+  --line-strong: rgb(10 22 51 / 0.85);
+  --line-dark: rgb(238 243 255 / 0.18);
+  --gutter: clamp(14px, 3vw, 44px);
+  --chrome: linear-gradient(180deg, #ffffff 0%, #e4ebf7 38%, #9fb0cc 50%, #d6dff0 62%, #ffffff 100%);
+  --aqua: linear-gradient(180deg, #b8e6ff 0%, #5cc0ff 45%, #1f8cf0 52%, #4fb6ff 100%);
+  --title: linear-gradient(180deg, #4f9dff 0%, #1d63e6 45%, #0b47c7 55%, #2a74f0 100%);
+  --sky: linear-gradient(180deg, #7fc4ff 0%, #b9dcff 45%, #e8f2ff 100%);
   color-scheme: light;
 }
 
@@ -61,17 +75,16 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-stretch: 100%;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-signal);
-  color: var(--color-ink);
+  background: var(--color-pink);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-pen);
+  outline: 2px dashed var(--color-pen);
   outline-offset: 3px;
 }
 
@@ -85,29 +98,50 @@ video {
   max-width: 100%;
 }
 
+/* Component classes live in a layer so Tailwind utilities can override them. */
+@layer components {
 /* ─── Type ────────────────────────────────────────────────────────── */
 .display {
   font-family: var(--font-display);
-  font-weight: 760;
-  font-stretch: 88%;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
+/* Accent words: the pixel font, never slanted */
 .serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-style: normal !important;
   letter-spacing: -0.01em;
 }
-.mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
+.mono,
+.pixel {
+  font-family: var(--font-pixel);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  font-stretch: normal;
 }
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Chrome lettering for the big hero words */
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe7f6 30%, #8ea0c2 49%, #2a3c66 51%, #7f92b8 70%, #e9efff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0a1633;
+  filter: drop-shadow(3px 4px 0 rgb(10 22 51 / 0.85));
+}
+.aqua-text {
+  background: linear-gradient(180deg, #8fdcff 0%, #2f9bff 50%, #0d4fd6 51%, #3aa9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #0a2a7a;
 }
 
 .gutter {
@@ -125,10 +159,135 @@ video {
   border-color: var(--line-dark);
 }
 
-/* Faint document grid behind a section (flat hairlines, not a gradient fill) */
+/* Desktop wallpaper behind sections: a soft dotted grid */
 .grid-paper {
   background-color: var(--color-paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%230a1633' stroke-opacity='0.06'/%3E%3C/svg%3E");
+  background-image: radial-gradient(rgb(18 81 224 / 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.sky {
+  background: var(--sky);
+}
+
+/* ─── Windows ─────────────────────────────────────────────────────── */
+.win {
+  background: #ffffff;
+  border: 2px solid #0b3a9e;
+  border-radius: 10px 10px 6px 6px;
+  box-shadow:
+    inset 0 0 0 1px #ffffff,
+    6px 6px 0 rgb(10 22 51 / 0.85);
+  overflow: hidden;
+}
+.win-title {
+  background: var(--title);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+.win-btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(180deg, #6fb2ff, #1e5fd8);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+.win-btn.close {
+  background: linear-gradient(180deg, #ff9a7a, #d8341a);
+}
+.win-body-silver {
+  background: linear-gradient(180deg, #f6f8fd 0%, #e6ebf5 100%);
+}
+
+/* Glossy aqua button */
+.btn-aqua {
+  background: var(--aqua);
+  border: 1.5px solid #0b4fb8;
+  color: #04163f;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -2px 6px rgb(0 60 160 / 0.35),
+    0 3px 0 #0a2f7a;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.btn-aqua:hover {
+  filter: brightness(1.08) saturate(1.1);
+}
+.btn-aqua:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 0 #0a2f7a;
+}
+.btn-chrome {
+  background: var(--chrome);
+  border: 1.5px solid #4a5a7a;
+  color: #0a1633;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #33415f;
+}
+.btn-chrome:hover {
+  filter: brightness(1.05);
+}
+.btn-pink {
+  background: linear-gradient(180deg, #ffc2ec 0%, #ff6fd2 48%, #e8249f 52%, #ff7fd9 100%);
+  border: 1.5px solid #a3106b;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgb(120 0 70 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 3px 0 #6e0a48;
+}
+
+/* Taskbar */
+.taskbar {
+  background: linear-gradient(180deg, #3c8bff 0%, #1f5fdb 10%, #1a4fc4 90%, #0f3a9c 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+.start-btn {
+  background: linear-gradient(180deg, #7fe36b 0%, #2fae2f 50%, #198c19 52%, #3fc13f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25);
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.4);
+}
+.tray {
+  background: linear-gradient(180deg, #1aa3ff 0%, #0c7bdb 100%);
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.25);
+}
+
+/* Progress bar (XP style blocks) */
+.xp-progress {
+  background: #ffffff;
+  border: 1.5px solid #6b7ea8;
+  border-radius: 4px;
+  padding: 2px;
+}
+.xp-progress > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #3ed43e 0 10px, transparent 10px 12px);
+  border-radius: 2px;
+}
+
+/* Photo frames */
+.polaroid {
+  background: #ffffff;
+  padding: 8px 8px 30px;
+  border: 1px solid rgb(10 22 51 / 0.2);
+  box-shadow: 4px 6px 0 rgb(10 22 51 / 0.18);
+}
+
+/* Sparkle star */
+.sparkle {
+  animation: var(--animate-twinkle);
+  transform-origin: center;
 }
 
 /* ─── Links ───────────────────────────────────────────────────────── */
@@ -144,7 +303,7 @@ video {
   text-decoration-color: currentColor;
 }
 
-/* ─── Proof marks ─────────────────────────────────────────────────── */
+/* ─── Proof marks (Find & Replace) ───────────────────────────────── */
 .strike-wrap {
   position: relative;
   display: inline-block;
@@ -155,19 +314,22 @@ video {
   left: -0.04em;
   right: -0.04em;
   top: 52%;
-  height: max(3px, 0.075em);
-  background: var(--color-signal);
+  height: max(4px, 0.085em);
+  background: var(--color-pink);
+  box-shadow: 0 0 8px rgb(255 79 200 / 0.7);
+  border-radius: 2px;
   transform-origin: left center;
   pointer-events: none;
 }
 .footnote-ref {
-  font-family: var(--font-mono);
-  font-size: 0.55em;
+  font-family: var(--font-pixel);
+  font-size: 0.6em;
   font-weight: 600;
   vertical-align: super;
   line-height: 0;
   color: var(--color-pen);
   margin-left: 0.1em;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,21 +1,28 @@
 import { Link } from 'wouter';
 import logoImg from '../assets/media/gcl-logo.png';
-import { boilerplate, donateHref, mailto, nav, site } from '../config/site';
+import { boilerplate, donateHref, mailto, nav, site, yearsActive } from '../config/site';
 import { scrollToTarget, useLenis } from '../lib/smooth';
-import { Marquee, Pill } from './primitives';
+import { Marquee, Pill, Sparkle } from './primitives';
 
 export function Footer() {
   const lenis = useLenis();
   const socials = Object.entries(site.social).filter(([, url]) => url);
 
   return (
-    <footer className="on-dark bg-ink text-paper">
+    <footer className="on-dark relative overflow-hidden bg-ink pb-[48px] text-paper">
+      {[
+        [6, 14, 0], [22, 64, 0.8], [48, 22, 1.6], [71, 58, 0.4], [88, 18, 1.2], [93, 72, 2],
+      ].map(([l, t, d], i) => (
+        <span key={i} className="pointer-events-none absolute" style={{ left: `${l}%`, top: `${t}%` }}>
+          <Sparkle delay={d} className="h-5 w-5 text-signal" />
+        </span>
+      ))}
       {/* Closing statement */}
       <div className="gutter grid gap-10 border-b border-paper/15 pb-16 pt-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
-          <div className="mono mb-6 text-signal">§ End — The legacy</div>
+          <div className="pixel mb-6 text-[15px] normal-case text-lime">★ {yearsActive} years of GCL · est. {site.founded} ★</div>
           <h2 className="display text-[clamp(44px,6.4vw,104px)]">
-            Giving young people the opportunity to <span className="serif italic text-signal">shape the world.</span>
+            Giving young people the opportunity to <span className="serif text-signal">shape the world.</span>
           </h2>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
@@ -92,8 +99,14 @@ export function Footer() {
       </div>
 
       <div className="gutter mono flex flex-wrap justify-between gap-3 border-t border-paper/15 py-5 text-paper/45">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>Youth-led nonprofit · Free financial education</span>
+        <span>© {site.founded}–{new Date().getFullYear()} {site.name}</span>
+        <span className="flex flex-wrap gap-2" aria-hidden="true">
+          {['BEST VIEWED IN ANY BROWSER', '100% FREE EDUCATION', 'YOUTH-LED ★'].map((b) => (
+            <span key={b} className="border border-paper/40 bg-[linear-gradient(180deg,#1d63e6,#0a2a7a)] px-2 py-1 text-[10px] text-white">
+              {b}
+            </span>
+          ))}
+        </span>
       </div>
     </footer>
   );
