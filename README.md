@@ -24,6 +24,10 @@ npm run preview    # serve the production build
 
 Every push to `main` redeploys the live site; other branches get preview links.
 
+**Use one project only.** The live site is the Vercel project `gcl-tm67` (Root Directory: the repository root). Older projects connected to this repository whose Root Directory is `artifacts/api-server` or `artifacts/gcl-website` point at folders that no longer exist, so they will always fail. Delete them in Vercel → Project → Settings → Delete Project, or change their Root Directory to the repository root.
+
+`netlify.toml` holds the same settings for Netlify, if you deploy there too.
+
 `vercel.json` also:
 - sends every page URL (like `/chapters`) to the app, so deep links work;
 - adds strict security headers: a Content-Security-Policy that only allows the site's own files (it makes no third-party requests), HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` and `Permissions-Policy`;
