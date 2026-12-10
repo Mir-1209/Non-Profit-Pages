@@ -2,60 +2,56 @@ import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { EASE } from './primitives';
 
-/** Shared opener for inner pages: a stacked giant title and a short standfirst. */
+/**
+ * Inner-page opener, set like the title page of a document: a metadata row
+ * (section, document type, revision), a large title and a standfirst.
+ */
 export function PageHero({
+  n,
   label,
-  lines,
+  title,
   intro,
   aside,
-  dark = false,
 }: {
+  n: string;
   label: string;
-  lines: ReactNode[];
+  title: ReactNode;
   intro: ReactNode;
   aside?: ReactNode;
-  dark?: boolean;
 }) {
   const reduce = useReducedMotion();
   return (
-    <section className={`gutter relative overflow-hidden pb-16 pt-[128px] md:pb-24 md:pt-[150px] ${dark ? 'on-dark glow-dark text-paper' : 'glow-bg'}`}>
-      <div className="mb-8 inline-flex w-fit items-center gap-2 rounded-full bg-signal/15 px-3.5 py-1.5 text-[13px] font-[620] tracking-[-0.005em]">
-        <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_rgba(58,169,255,0.9)]" />
+    <section className="gutter grid-paper pb-16 pt-[120px] md:pb-20 md:pt-[136px]">
+      <div className="mono rule-strong grid grid-cols-2 gap-2 border-y py-2.5 sm:grid-cols-4">
+        <span className="text-pen">§ {n}</span>
         <span>{label}</span>
+        <span className="hidden sm:block">Global Capital League</span>
+        <span className="hidden text-right sm:block">Rev. {new Date().getFullYear()}</span>
       </div>
-      <h1 className="display text-[clamp(60px,11vw,210px)]">
-        {lines.map((line, i) => (
-          <span key={i} className="block overflow-hidden pb-[0.03em]">
-            <motion.span
-              className="block"
-              initial={reduce ? false : { y: '105%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 1.2, ease: EASE, delay: 0.45 + i * 0.08 }}
-            >
-              {line}
-            </motion.span>
-          </span>
-        ))}
-      </h1>
+      <motion.h1
+        className="display mt-16 max-w-[1300px] text-[clamp(52px,8.4vw,150px)] md:mt-24"
+        initial={reduce ? false : { opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: EASE, delay: 0.3 }}
+      >
+        {title}
+      </motion.h1>
       <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1fr] md:items-end">
         <motion.div
-          className={`max-w-[620px] text-[clamp(18px,1.6vw,23px)] leading-[1.45] ${dark ? 'text-paper/80' : ''}`}
+          className="max-w-[640px] text-[clamp(18px,1.6vw,22px)] leading-[1.5]"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.8 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.5 }}
         >
           {intro}
         </motion.div>
-        {aside && (
-          <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="md:justify-self-end">
-            {aside}
-          </motion.div>
-        )}
+        {aside && <div className="md:justify-self-end">{aside}</div>}
       </div>
     </section>
   );
 }
 
+/** The editor's-pen accent used inside headings. */
 export function Accent({ children }: { children: ReactNode }) {
-  return <span className="serif normal-case italic tracking-[-0.03em] text-signal">{children}</span>;
+  return <span className="serif italic tracking-[-0.02em] text-pen">{children}</span>;
 }

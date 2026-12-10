@@ -1,6 +1,6 @@
 # Global Capital League — website
 
-The public website of **Global Capital League (GCL)**, Asia's largest youth-led financial literacy non-profit (formerly Vanguard Capital League).
+The public website of **Global Capital League (GCL)**, one of Asia's largest youth-led financial literacy nonprofits, founded by Mirzo Abdulloev.
 
 It is a static site built with React, Vite and Tailwind CSS. There is no sign-in, no database and no server code: Donate, Apply and Register buttons open the visitor's email app, or a hosted form you configure. Deploying it only means hosting files.
 
@@ -33,24 +33,24 @@ Every push to `main` redeploys the live site; other branches get preview links.
 
 | File | What it controls |
 |------|------------------|
-| `src/config/site.ts` | Name, HQ, contact emails, **donation link**, **application form link**, social links, headline numbers, summer program dates |
-| `src/data/*.ts` | Chapters, team, events, courses, programs, testimonials |
+| `src/config/site.ts` | Name, founder, the single contact email, **donation link**, **application form link**, social links, key facts, press boilerplate |
+| `src/config/content.ts` | Principles, barriers, research areas, team, partners & engagement, achievements, priorities, chapter steps |
 | `src/assets/media/` | Photos, videos and the GCL logo |
 
-- **Donations:** set `donateUrl` to a hosted donation page (Stripe Payment Link, Givebutter, Donorbox…). Until then, Donate buttons email `give@globalcapitalleague.org`.
+- **Donations:** set `donateUrl` to a hosted donation page (Stripe Payment Link, Givebutter, Donorbox…). Until then, Donate buttons email `globalcapitalleague@gmail.com`.
 - **Applications:** set `applyUrl` to a Google Form or Tally link, or leave it empty to use email.
 - **Social links:** fill in any of `social.instagram`, `linkedin`, `telegram`, `youtube`, `tiktok`. Empty ones are hidden.
-- **Domain:** the site assumes `https://globalcapitalleague.org`. If yours differs, change `site.url` and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-- **Events** move to the archive automatically after their date.
+- **Domain:** the site uses `https://gcl-tm67.vercel.app`. If you connect a custom domain, change `site.url` and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 - **New photos:** export at about 1600px on the long side as WebP, put them in `src/assets/media/` and import them where needed.
 
-## Design
+## Design — "the corrected record"
 
-- **Colors:** from the GCL logo: night navy `#0A1633`, glowing sky blue `#3AA9FF` / `#8AD3FF`, soft white `#F6F9FF`.
-- **Type:** Archivo (big headlines that stretch toward the cursor), Instrument Serif italic for accents, JetBrains Mono for small labels. All fonts are self-hosted.
-- **Logo:** the original glowing GLOBAL / CAPITAL LEAGUE wordmark (`src/assets/media/gcl-logo.webp`). Favicons are in `public/`.
-- **Highlights:** a scroll-drawn growth chart, a sideways-scrolling programs reel, a three-question bias quiz, a flip-board of chapters, a globe linking every chapter to Tashkent, and a photo strip of real sessions.
-- All motion is turned off for visitors whose device asks for reduced motion.
+The site is set like an institutional document that an editor has proof-read. It reflects what GCL does: it corrects flawed financial reasoning and removes barriers.
+- **Proof marks:** misconceptions appear struck through in blue, with the correction written above (for example "Money is ~~math~~ a behavior."). The mission section crosses out each barrier to education as you scroll.
+- **Document furniture:** numbered sections (§), margin notes, tables and figure captions ("Fig. 1"), footnotes that keep partner and engagement claims accurate, and ☑/☐ to keep achievements and plans apart.
+- **Colors:** flat only, no gradients. Paper `#F4F3EE`, navy ink `#0A1633` (from the logo), logo blue `#3AA9FF` for marks and `#0F62D6` for blue text on paper.
+- **Type:** Archivo for headlines and text, Instrument Serif italic for the editor's corrections, JetBrains Mono for document labels. All fonts are self-hosted.
+- **Logo:** the original GLOBAL / CAPITAL LEAGUE logo (`src/assets/media/gcl-logo.png`) in the header and footer.
 
 ## Project layout
 
@@ -58,9 +58,9 @@ Every push to `main` redeploys the live site; other branches get preview links.
 index.html            page shell, SEO and social-share tags
 src/
   config/site.ts      organisation facts and links
-  data/               content
+  config/content.ts   long-form content
   components/         shared UI and showcase components
-  pages/              /, /about, /programs, /chapters, /events, /team, /get-involved, /privacy, /terms
+  pages/              /, /about, /research, /olympiad, /chapters, /team, /press, /get-involved, /privacy, /terms
   assets/media/       logo, photos, videos
 public/               favicons, manifest, robots.txt, sitemap.xml, og.jpg
 vercel.json           deployment settings and security headers

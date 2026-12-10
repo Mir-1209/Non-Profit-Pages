@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://globalcapitalleague.org/sitemap.xml
+Sitemap: https://gcl-tm67.vercel.app/sitemap.xml

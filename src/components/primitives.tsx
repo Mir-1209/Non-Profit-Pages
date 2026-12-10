@@ -1,14 +1,4 @@
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from 'framer-motion';
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 
@@ -19,32 +9,28 @@ export const EASE_IN_OUT = [0.76, 0, 0.24, 1] as const;
 export function MaskLines({
   lines,
   className = '',
-  lineClassName = '',
   delay = 0,
   stagger = 0.08,
-  once = true,
   as: Tag = 'div',
 }: {
   lines: ReactNode[];
   className?: string;
-  lineClassName?: string;
   delay?: number;
   stagger?: number;
-  once?: boolean;
   as?: 'div' | 'h1' | 'h2' | 'h3' | 'p';
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once, margin: '0px 0px -8% 0px' });
+  const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
   const reduce = useReducedMotion();
   const MotionTag = motion[Tag] as typeof motion.div;
   return (
     <MotionTag ref={ref} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.04em] -mb-[0.04em]">
+        <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em] pt-[0.5em] -mt-[0.5em]">
           <motion.span
-            className={`block ${lineClassName}`}
-            initial={reduce ? false : { y: '105%' }}
-            animate={inView || reduce ? { y: '0%' } : { y: '105%' }}
+            className="block"
+            initial={reduce ? false : { y: '110%' }}
+            animate={inView || reduce ? { y: '0%' } : { y: '110%' }}
             transition={{ duration: 1.05, ease: EASE, delay: delay + i * stagger }}
           >
             {line}
@@ -56,7 +42,7 @@ export function MaskLines({
 }
 
 /* ─── Simple fade/rise on enter ───────────────────────────────────── */
-export function Rise({ children, delay = 0, className = '', y = 32 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+export function Rise({ children, delay = 0, className = '', y = 28 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   const reduce = useReducedMotion();
@@ -76,12 +62,12 @@ export function Rise({ children, delay = 0, className = '', y = 32 }: { children
 /* ─── Paragraph whose words ink in as you scroll ─────────────────── */
 export function ScrollInk({ text, className = '', accent = [] as string[] }: { text: string; className?: string; accent?: string[] }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] });
   const words = text.split(' ');
   return (
     <p ref={ref} className={className}>
       {words.map((w, i) => (
-        <InkWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} accent={accent.includes(w.replace(/[.,—]/g, ''))}>
+        <InkWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} accent={accent.includes(w.replace(/[.,—:]/g, ''))}>
           {w}
         </InkWord>
       ))}
@@ -90,80 +76,44 @@ export function ScrollInk({ text, className = '', accent = [] as string[] }: { t
 }
 
 function InkWord({ children, progress, range, accent }: { children: string; progress: MotionValue<number>; range: [number, number]; accent: boolean }) {
-  const opacity = useTransform(progress, range, [0.12, 1]);
+  const opacity = useTransform(progress, range, [0.14, 1]);
   const reduce = useReducedMotion();
   return (
-    <motion.span style={{ opacity: reduce ? 1 : opacity }} className={accent ? 'serif italic text-signal' : ''}>
+    <motion.span style={{ opacity: reduce ? 1 : opacity }} className={accent ? 'serif italic text-pen' : ''}>
       {children}{' '}
     </motion.span>
   );
 }
 
 /* ─── Number that counts up when visible ─────────────────────────── */
-export function Counter({ value, suffix = '', prefix = '', className = '', duration = 2.2, format = true }: { value: number; suffix?: string; prefix?: string; className?: string; duration?: number; format?: boolean }) {
+export function Counter({ value, suffix = '', className = '', duration = 2 }: { value: number; suffix?: string; className?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   const reduce = useReducedMotion();
   const [display, setDisplay] = useState(reduce ? value : 0);
   useEffect(() => {
     if (!inView || reduce) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
+    const controls = animate(0, value, { duration, ease: EASE, onUpdate: (v) => setDisplay(Math.round(v)) });
     return () => controls.stop();
   }, [inView, value, duration, reduce]);
   return (
     <span ref={ref} className={`tabular ${className}`}>
-      {prefix}
-      {format ? display.toLocaleString('en-US') : display}
+      {display.toLocaleString('en-US')}
       {suffix}
     </span>
   );
 }
 
-/* ─── Infinite marquee (CSS-driven, pauses for reduced motion) ──── */
-export function Marquee({ children, speed = 40, reverse = false, className = '' }: { children: ReactNode; speed?: number; reverse?: boolean; className?: string }) {
+/* ─── Infinite marquee (CSS-driven) ──────────────────────────────── */
+export function Marquee({ children, speed = 40, className = '' }: { children: ReactNode; speed?: number; className?: string }) {
   const items = Children.toArray(children);
   return (
     <div className={`flex overflow-hidden select-none ${className}`} aria-hidden="true">
-      <div
-        className="flex shrink-0 animate-marquee will-change-transform"
-        style={{ ['--marquee-speed' as string]: `${speed}s`, animationDirection: reverse ? 'reverse' : 'normal' }}
-      >
+      <div className="flex shrink-0 animate-marquee will-change-transform" style={{ ['--marquee-speed' as string]: `${speed}s` }}>
         {items}
         {items}
       </div>
     </div>
-  );
-}
-
-/* ─── Element that leans toward the cursor ───────────────────────── */
-export function Magnetic({ children, strength = 0.35, className = '' }: { children: ReactNode; strength?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
-  return (
-    <motion.div
-      ref={ref}
-      className={`inline-block ${className}`}
-      style={{ x: sx, y: sy }}
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse' || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * strength);
-        y.set((e.clientY - (r.top + r.height / 2)) * strength);
-      }}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-    >
-      {children}
-    </motion.div>
   );
 }
 
@@ -172,87 +122,187 @@ export function Arrow({ className = '', dir = 'ne' }: { className?: string; dir?
   const rot = dir === 'e' ? 45 : dir === 's' ? 135 : 0;
   return (
     <svg viewBox="0 0 24 24" className={className} style={{ transform: `rotate(${rot}deg)` }} fill="none" aria-hidden="true">
-      <path d="M6 18 L18 6 M8 6 H18 V16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
+      <path d="M6 18 L18 6 M8 6 H18 V16" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
     </svg>
   );
 }
 
-/* ─── Pill button: fills with signal orange from the cursor side ── */
+/* ─── Button: a squared, document-style action ───────────────────── */
 type PillProps = {
   href: string;
   children: ReactNode;
   variant?: 'ink' | 'paper' | 'signal' | 'ghost' | 'ghost-dark';
   className?: string;
-  external?: boolean;
 };
 
-export function Pill({ href, children, variant = 'ink', className = '', external }: PillProps) {
+export function Pill({ href, children, variant = 'ink', className = '' }: PillProps) {
   const base =
-    'group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-[650] tracking-[-0.005em] transition-colors duration-500';
+    'group relative inline-flex items-center justify-between gap-6 overflow-hidden px-5 py-3.5 text-[15px] font-[620] tracking-[-0.005em] transition-colors duration-300';
   const styles: Record<string, string> = {
-    ink: 'bg-ink text-paper hover:text-ink',
-    paper: 'bg-paper text-ink',
-    signal: 'bg-signal text-ink shadow-[0_10px_30px_-10px_rgba(58,169,255,0.8)] hover:text-paper',
-    ghost: 'border border-ink/25 text-ink hover:text-ink',
-    'ghost-dark': 'border border-paper/25 text-paper hover:text-ink',
+    ink: 'bg-ink text-paper hover:bg-pen',
+    paper: 'bg-paper text-ink hover:bg-signal',
+    signal: 'bg-signal text-ink hover:bg-ink hover:text-paper',
+    ghost: 'border border-ink text-ink hover:bg-ink hover:text-paper',
+    'ghost-dark': 'border border-paper/40 text-paper hover:bg-paper hover:text-ink',
   };
-  const fill = variant === 'signal' ? 'bg-ink' : 'bg-signal';
   const inner = (
     <>
-      <span className={`absolute inset-0 ${fill} translate-y-[101%] rounded-[inherit] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0`} />
-      <span className="relative">{children}</span>
-      <Arrow className="relative h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-45" />
+      <span>{children}</span>
+      <Arrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />
     </>
   );
-  const isExternal = external ?? /^(https?:|mailto:|#)/.test(href);
   const cls = `${base} ${styles[variant]} ${className}`;
-  return isExternal ? (
-    <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-      {inner}
-    </a>
-  ) : (
+  if (/^(https?:|mailto:|#)/.test(href)) {
+    return (
+      <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {inner}
+      </a>
+    );
+  }
+  return (
     <Link href={href} className={cls}>
       {inner}
     </Link>
   );
 }
 
-/* ─── Section eyebrow: a soft chip with a glowing dot ─────────────── */
-export function Eyebrow({ index, children, className = '' }: { index?: string; children: ReactNode; className?: string }) {
+/* ═══ Proof marks ═══════════════════════════════════════════════════ */
+
+/**
+ * A misconception, struck through by the editor's pen, with the correction
+ * written in above it. Screen readers hear only the corrected sentence.
+ */
+export function Strike({ wrong, right, className = '', delay = 0.2, dark = false }: { wrong: string; right: string; className?: string; delay?: number; dark?: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
+  const reduce = useReducedMotion();
+  const on = inView || reduce;
   return (
-    <div className={`inline-flex w-fit items-center gap-2 rounded-full bg-signal/15 px-3.5 py-1.5 text-[13px] font-[620] tracking-[-0.005em] ${className}`} data-index={index}>
-      <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_rgba(58,169,255,0.9)]" />
-      <span>{children}</span>
-    </div>
+    <span ref={ref} className={`relative mt-[0.62em] inline-block ${className}`}>
+      <span className="sr-only">{right}</span>
+      <span aria-hidden="true" className="strike-wrap">
+        <motion.span className="inline-block" animate={on ? { opacity: 0.32 } : { opacity: 1 }} transition={{ duration: 0.6, delay: delay + 0.4 }}>
+          {wrong}
+        </motion.span>
+        <motion.span
+          className="strike-line"
+          style={{ rotate: -2 }}
+          initial={reduce ? false : { scaleX: 0 }}
+          animate={on ? { scaleX: 1 } : undefined}
+          transition={{ duration: 0.7, ease: EASE_IN_OUT, delay }}
+        />
+      </span>
+      <motion.span
+        aria-hidden="true"
+        className={`serif absolute bottom-[78%] left-[0.1em] whitespace-nowrap text-[0.62em] italic leading-none tracking-[-0.02em] ${dark ? 'text-signal' : 'text-pen'}`}
+        initial={reduce ? false : { opacity: 0, y: 12 }}
+        animate={on ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.7, ease: EASE, delay: delay + 0.6 }}
+      >
+        <span className="mr-[0.08em] not-italic">‸</span>
+        {right}
+      </motion.span>
+    </span>
   );
 }
 
-/* ─── Image that un-crops and de-saturates into color on enter ─── */
-export function RevealImage({
-  src,
-  alt,
+/** Superscript reference to a numbered note at the bottom of the section. */
+export function Fn({ n }: { n: number }) {
+  return (
+    <a href={`#fn-${n}`} className="footnote-ref" aria-label={`Note ${n}`}>
+      [{n}]
+    </a>
+  );
+}
+
+export function Footnotes({ notes, className = '' }: { notes: ReactNode[]; className?: string }) {
+  return (
+    <ol className={`rule mt-12 space-y-2 border-t pt-4 text-[13px] leading-relaxed text-mute ${className}`}>
+      {notes.map((n, i) => (
+        <li key={i} id={`fn-${i + 1}`} className="grid grid-cols-[36px_1fr]">
+          <span className="mono pt-[2px] text-pen">[{i + 1}]</span>
+          <span>{n}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * A numbered document section: the left rail carries the section number,
+ * a title and optional margin notes; the body takes the rest of the measure.
+ */
+export function Section({
+  n,
+  title,
+  margin,
+  children,
   className = '',
-  imgClassName = '',
-  parallax = true,
+  dark = false,
+  id,
 }: {
-  src: string;
-  alt: string;
+  n: string;
+  title: string;
+  margin?: ReactNode;
+  children: ReactNode;
   className?: string;
-  imgClassName?: string;
-  parallax?: boolean;
+  dark?: boolean;
+  id?: string;
 }) {
+  return (
+    <section id={id} className={`gutter ${dark ? 'on-dark bg-ink text-paper' : ''} ${className}`}>
+      <div className={`grid gap-x-10 gap-y-8 border-t pt-6 md:grid-cols-[200px_1fr] lg:grid-cols-[260px_1fr] ${dark ? 'border-paper/30' : 'rule-strong'}`}>
+        <div className="md:sticky md:top-[96px] md:self-start">
+          <div className="flex items-baseline gap-3 md:block">
+            <div className={`mono ${dark ? 'text-signal' : 'text-pen'}`}>§ {n}</div>
+            <div className="mono md:mt-2">{title}</div>
+          </div>
+          {margin && <div className={`mt-6 hidden max-w-[220px] text-[13px] leading-relaxed md:block ${dark ? 'text-paper/55' : 'text-mute'}`}>{margin}</div>}
+        </div>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** A captioned figure — every photo on the site is labelled like a plate in a report. */
+export function Figure({ n, caption, children, className = '' }: { n: number | string; caption: string; children: ReactNode; className?: string }) {
+  return (
+    <figure className={className}>
+      <div className="relative overflow-hidden bg-ink-2">{children}</div>
+      <figcaption className="mt-2 flex gap-3 text-[13px] leading-snug text-mute">
+        <span className="mono shrink-0 pt-[2px] text-pen">Fig. {n}</span>
+        <span>{caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** ☑ achieved / ☐ planned — keeps achievements and intentions visibly apart. */
+export function Check({ done }: { done: boolean }) {
+  return (
+    <span aria-label={done ? 'Achieved' : 'Planned'} className={`mt-[3px] grid h-5 w-5 shrink-0 place-items-center border ${done ? 'border-pen bg-pen text-white' : 'border-dashed border-ink/50'}`}>
+      {done && (
+        <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
+          <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+/* ─── Image that un-crops into place on enter ────────────────────── */
+export function RevealImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
   return (
     <motion.div
       ref={ref}
       className={`relative overflow-hidden bg-ink-2 ${className}`}
-      initial={reduce ? false : { clipPath: 'inset(18% 12% 18% 12%)' }}
+      initial={reduce ? false : { clipPath: 'inset(12% 8% 12% 8%)' }}
       animate={inView || reduce ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
-      transition={{ duration: 1.4, ease: EASE }}
+      transition={{ duration: 1.3, ease: EASE }}
     >
       <motion.img
         src={src}
@@ -260,11 +310,10 @@ export function RevealImage({
         loading="lazy"
         decoding="async"
         draggable={false}
-        className={`absolute inset-0 h-[116%] w-full -top-[8%] object-cover ${imgClassName}`}
-        style={parallax && !reduce ? { y } : undefined}
-        initial={reduce ? false : { scale: 1.25, filter: 'grayscale(1)' }}
-        animate={inView || reduce ? { scale: 1, filter: 'grayscale(0)' } : undefined}
-        transition={{ duration: 1.8, ease: EASE }}
+        className="absolute inset-0 h-full w-full object-cover"
+        initial={reduce ? false : { scale: 1.15 }}
+        animate={inView || reduce ? { scale: 1 } : undefined}
+        transition={{ duration: 1.6, ease: EASE }}
       />
     </motion.div>
   );
