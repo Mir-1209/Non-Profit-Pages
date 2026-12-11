@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Accent, PageHero } from '../components/PageHero';
+import { PhotoExplorer } from '../components/Photos';
 import { Fn, Footnotes, Pill, Section } from '../components/primitives';
 import { relationships, team } from '../config/content';
 import { boilerplate, facts, mailto, site } from '../config/site';
@@ -18,7 +19,7 @@ function CopyBlock({ text }: { text: string }) {
   return (
     <div className="bg-white p-6 ring-1 ring-ink/15 sm:p-8">
       <div className="mono rule mb-4 flex items-center justify-between border-b pb-3 text-mute">
-        <span>Official boilerplate — {text.split(' ').length} words</span>
+        <span>Official boilerplate · {text.split(' ').length} words · use as written</span>
         <button
           type="button"
           onClick={() => {
@@ -46,18 +47,19 @@ export default function Press() {
   return (
     <>
       <PageHero
-        n="06"
-        label="Press kit — for editors, journalists & media"
+        n="04"
+        label="Press"
+        tabs
         title={
           <>
             The record, <Accent>ready to quote.</Accent>
           </>
         }
-        intro="Key facts, the official description, leadership names and brand assets for coverage of Global Capital League — plus how to describe its institutional relationships accurately."
+        intro="Facts, the official description, names and the logo — plus how to describe our partners accurately."
         aside={<Pill href={mailto('Press enquiry')} variant="ink">Media contact</Pill>}
       />
 
-      <Section n="06.1" title="Key facts" className="py-[clamp(70px,9vw,120px)]">
+      <Section n="04.1" title="Key facts" className="py-[clamp(70px,9vw,120px)]">
         <dl className="grid gap-px bg-ink/20 sm:grid-cols-2 lg:grid-cols-4">
           {Object.values(facts).map((f) => (
             <div key={f.label} className="bg-paper p-6">
@@ -83,11 +85,11 @@ export default function Press() {
         </ul>
       </Section>
 
-      <Section n="06.2" title="Boilerplate" className="grid-paper py-[clamp(70px,9vw,120px)]" margin="Use as written at the end of articles and releases.">
+      <Section n="04.2" title="Boilerplate" className="grid-paper py-[clamp(70px,9vw,120px)]">
         <CopyBlock text={boilerplate} />
       </Section>
 
-      <Section n="06.3" title="Messaging" className="py-[clamp(70px,9vw,120px)]" margin="Four lines, four jobs — keep them distinct.">
+      <Section n="04.3" title="Messaging" className="py-[clamp(70px,9vw,120px)]">
         <ol>
           {HIERARCHY.map(([k, v], i) => (
             <li key={k} className="rule grid gap-2 border-b py-6 md:grid-cols-[260px_1fr] md:items-baseline">
@@ -100,7 +102,7 @@ export default function Press() {
         </ol>
       </Section>
 
-      <Section n="06.4" title="Leadership" className="py-[clamp(70px,9vw,120px)]" margin="Names as they should appear in print.">
+      <Section n="04.4" title="Leadership" className="py-[clamp(70px,9vw,120px)]">
         <table className="w-full border-collapse text-left">
           <tbody>
             {team.map((m) => (
@@ -113,7 +115,7 @@ export default function Press() {
         </table>
       </Section>
 
-      <Section n="06.5" title="Relationships" className="py-[clamp(70px,9vw,120px)]" margin="Engagement with an institution is not endorsement, sponsorship or affiliation.">
+      <Section id="relationships" n="04.5" title="Partners and engagement" className="py-[clamp(70px,9vw,120px)]">
         <h2 className="display max-w-[900px] text-[clamp(36px,4.6vw,76px)]">
           Describe each relationship <Accent>exactly.</Accent>
         </h2>
@@ -153,14 +155,26 @@ export default function Press() {
         />
       </Section>
 
-      <Section n="06.6" title="Brand assets" dark className="py-[clamp(70px,9vw,120px)]">
+      <Section n="04.6" title="Photos" className="grid-paper py-[clamp(70px,9vw,120px)]">
+        <h2 className="display max-w-[900px] text-[clamp(36px,4.6vw,76px)]">
+          Photos from <Accent>our sessions.</Accent>
+        </h2>
+        <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-ink/80">
+          Open any photo to view it full size. For high-resolution files or permission to publish, email us.
+        </p>
+        <div className="mt-10">
+          <PhotoExplorer />
+        </div>
+      </Section>
+
+      <Section n="04.7" title="Brand assets" dark className="py-[clamp(70px,9vw,120px)]">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div className="border border-paper/20 p-10">
-            <img src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="mx-auto h-auto w-full max-w-[420px]" />
+            <img data-raw src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="mx-auto h-auto w-full max-w-[420px]" />
           </div>
           <div>
             <p className="text-[18px] leading-relaxed text-paper/75">
-              The Global Capital League logo is designed for dark backgrounds. Please do not alter, recolor or stretch it.
+              The logo is made for dark backgrounds. Please don&apos;t alter, recolor or stretch it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={logoImg} download="global-capital-league-logo.png" className="bg-signal px-5 py-3.5 text-[15px] font-[650] text-ink transition-colors hover:bg-paper">

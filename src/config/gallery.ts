@@ -7,6 +7,19 @@
  * name. Photos without an entry still appear, with a default caption.
  */
 const captions: Record<string, { caption: string; alt: string }> = {
+  'whiteboard-lesson.webp': { caption: 'At the whiteboard', alt: 'A GCL educator writing on a whiteboard while students take notes at a long table' },
+  'boys-class.webp': { caption: 'Questions from the front row', alt: 'A GCL educator talking with a class of schoolboys in uniform, portraits of scholars on the wall' },
+  'strategy-table.webp': { caption: 'Planning session', alt: 'Young GCL members around a table with laptops, one of them making a point' },
+  'roundtable.webp': { caption: 'Every voice at the table', alt: 'GCL team members around a table while one of them explains an idea' },
+  'mentoring.webp': { caption: 'A conversation, not a lecture', alt: 'A GCL mentor talking with three students seated on wooden benches' },
+  'team-meeting.webp': { caption: 'Team meeting', alt: 'Young GCL members around a meeting table with laptops and notebooks' },
+  'presentation.webp': { caption: 'Presenting a project', alt: 'Two GCL members beside a laptop showing a presentation slide' },
+  'small-group.webp': { caption: 'Small-group work', alt: 'Four young women laughing and working on paper together at a round table' },
+  'uniform-lesson.webp': { caption: 'Desk by desk', alt: 'A GCL educator in a grey blazer talks with students in school uniform as they write in their workbooks' },
+  'young-learners.webp': { caption: 'Starting young', alt: 'Young primary-school students listening to a GCL educator' },
+  'secondary-class.webp': { caption: 'Every desk taken', alt: 'A young GCL educator teaching a full secondary-school classroom' },
+  'international-session.webp': { caption: 'An international session', alt: 'A GCL educator presents to a table of students, with Kazakh and Tajik flags on the table' },
+  'team-workroom.webp': { caption: 'Where lessons are made', alt: 'Young GCL team members working on laptops and notebooks around a table' },
   'speaker.webp': { caption: 'Teaching the types of income', alt: 'A GCL educator presenting the types of income to a classroom' },
   'school-kids-3.webp': { caption: 'Secondary school session', alt: 'Secondary school students working through GCL materials' },
   'selfie.webp': { caption: 'The team after an event', alt: 'GCL volunteers taking a group selfie' },
@@ -47,3 +60,21 @@ export const photos: Photo[] = Object.entries(files)
 export function photo(file: string): Photo {
   return photos.find((p) => p.file === file) ?? photos[0];
 }
+
+/**
+ * Photo stories for the home page — what is happening in each picture.
+ * Edit freely; keep each line to something a visitor can see in the photo.
+ */
+export const stories: { file: string; kicker: string; title: string; text: string }[] = [
+  { file: 'uniform-lesson.webp', kicker: 'In class', title: 'Desk by desk', text: 'Our educators leave the board and walk the rows. Every student works through the exercise, and every question gets an answer.' },
+  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Money habits form early, so some of our learners are still in primary school. They start with the basics.' },
+  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.' },
+  { file: 'international-session.webp', kicker: 'Across borders', title: 'One room, two flags', text: 'Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.' },
+  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'At the whiteboard', text: 'Notebooks open, ideas on the board. Small workshops let every student try the problem themselves.' },
+  { file: 'boys-class.webp', kicker: 'In class', title: 'Questions from the front row', text: 'Scholars on the wall, a full class at the desks, and an educator talking with the room rather than at it.' },
+  { file: 'roundtable.webp', kicker: 'Team meeting', title: 'Every voice at the table', text: 'Plans are argued out around one table, and everyone in the room gets a say.' },
+  { file: 'mentoring.webp', kicker: 'Mentoring', title: 'A conversation, not a lecture', text: 'Small groups make it easier to ask the questions nobody raises in front of a full class.' },
+  { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons are made', text: 'Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.' },
+  { file: 'speaker.webp', kicker: 'Workshop', title: 'Income, explained', text: 'A workshop on the types of income. Ideas stick once students can test them against their own lives.' },
+  { file: 'selfie.webp', kicker: 'After the event', title: 'The volunteers', text: 'GCL runs on volunteers. They are how free lessons reach places other programs skip.' },
+];

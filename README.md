@@ -40,6 +40,8 @@ Every push to `main` redeploys the live site; other branches get preview links.
 | `src/config/site.ts` | Name, founder, the single contact email, **donation link**, **application form link**, social links, key facts, press boilerplate |
 | `src/config/content.ts` | Principles, barriers, research areas, team, partners & engagement, achievements, priorities, chapter steps |
 | `src/assets/gallery/` | **Photos — drop new ones here** |
+| `src/config/gallery.ts` | Photo captions and the home-page **photo stories** |
+| `src/assets/partners/` | Optional partner logo files for the hero slider |
 | `src/assets/media/` | Videos and the GCL logo |
 
 - **Donations:** set `donateUrl` to a hosted donation page (Stripe Payment Link, Givebutter, Donorbox…). Until then, Donate buttons email `globalcapitalleague@gmail.com`.
@@ -49,16 +51,17 @@ Every push to `main` redeploys the live site; other branches get preview links.
 
 ## Design — "GCL OS"
 
-A friendly early-2000s desktop (Y2K), built to stay easy to read:
-- **Desktop furniture:** glossy aqua windows with title bars, a top toolbar with an address bar, a taskbar with a green Start button and clock, desktop icons, a Setup Wizard, Notepad, a spreadsheet, Media Player windows and a buddy list.
-- **Find & Replace:** the core idea, "Money is ~~math~~ a behavior", appears as the classic dialog and as pink strike-throughs with pixel-font corrections across the site.
-- **Photos everywhere:** draggable photo windows in the hero, a "My Pictures" folder with every photo and a click-to-open viewer, polaroid walls and scrolling film strips.
-- **Type:** Archivo for headlines and text (chrome-effect hero words), Pixelify Sans for pixel labels and accents. All fonts are self-hosted.
-- **Colors:** sky blues, chrome silver, navy `#0A1633` from the logo, aqua `#3AA9FF`, hot pink `#FF4FC8` and lime `#B9FF4A` for highlights.
+A friendly early-2000s desktop (Y2K), built to stay easy to read and easy to navigate:
+- **Navigation:** a glossy blue menu bar (Home · About ▾ · Olympiad · Team · Get involved · Donate). About opens a drop-down with **Who we are, Research, Chapters and Press**, which also appear as property-sheet tabs at the top of those pages. On phones, the Menu button and the taskbar's Start menu list every page.
+- **Hero:** chrome headline "Money is ~~math~~ a behavior. We teach it.", draggable photo windows, LCD impact counters, clouds, bubbles and a hill — and a **sliding partner strip** (Peshraft labelled Partner; UNICEF, IFC, Freedom Bank and IEO labelled Engagement).
+- **Photo stories:** a slideshow that says what is happening in each photo, Media Player windows with spinning CDs, polaroid walls, a "My Pictures" folder and film strips.
+- **Y2K furniture:** Setup Wizard, Notepad, spreadsheet, profile windows, holographic stickers, a New Connection Wizard, 88×31 badges, and Penny — an original coin guide that points visitors to the right page.
+- **Type:** Archivo for headlines and text, Pixelify Sans for pixel labels and accents. All fonts are self-hosted.
+- **Colors:** sky blues, chrome silver, navy `#0A1633` from the logo, aqua `#3AA9FF`, hot pink `#FF4FC8` and lime `#B9FF4A`.
 
 ## Adding photos
 
-Drop `.jpg`, `.png` or `.webp` files into **`src/assets/gallery/`** (for example by uploading them on GitHub) and they appear automatically in the "My Pictures" folder, the film strips and the photo counts. Optional captions go in `src/config/gallery.ts`. Keep each photo around 1600px wide and under ~400 KB so the site stays fast.
+Drop `.jpg`, `.png` or `.webp` files into **`src/assets/gallery/`** (for example by uploading them on GitHub) and they appear automatically in the "My Pictures" folder, the film strips and the photo counts. To feature one in the home-page stories, add an entry to `stories` in `src/config/gallery.ts`. Optional captions go in `src/config/gallery.ts`. Keep each photo around 1600px wide and under ~400 KB so the site stays fast.
 
 ## One domain
 

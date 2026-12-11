@@ -1,5 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
+import { Link, useLocation } from 'wouter';
+import { aboutTabs } from '../config/site';
+import { DeskIcon } from './Icons';
 import { EASE, Sparkle } from './primitives';
 
 const STARS: [number, number, number, string][] = [
@@ -20,14 +23,19 @@ export function PageHero({
   title,
   intro,
   aside,
+  tabs = false,
 }: {
   n: string;
   label: string;
   title: ReactNode;
   intro: ReactNode;
   aside?: ReactNode;
+  /** Show the About sub-tabs (Who we are · Research · Chapters · Press). */
+  tabs?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const [location] = useLocation();
+  const address = `gcl://${tabs && location !== '/about' ? `about${location}` : location.slice(1) || 'home'}`;
   return (
     <section className="sky relative overflow-hidden pb-16 pt-[96px] md:pb-20 md:pt-[112px]">
       {STARS.map(([l, t, d, c], i) => (
@@ -63,6 +71,31 @@ export function PageHero({
             <span>Help</span>
             <span className="ml-auto text-pen">§ {n}</span>
           </div>
+          <div className="flex items-center gap-2 border-b border-ink/15 bg-[#f3f5fb] px-3 py-1.5">
+            <span className="pixel text-[13px] normal-case text-ink/60">Address</span>
+            <span className="pixel min-w-0 flex-1 truncate rounded-[3px] border-2 border-[#6b7ea8] bg-white px-2 py-0.5 text-[14px] normal-case">{address}</span>
+            <span className="pixel hidden rounded-[3px] border-2 border-[#6b7ea8] bg-[linear-gradient(180deg,#fff,#d9e2f3)] px-2.5 py-0.5 text-[13px] normal-case sm:inline" aria-hidden="true">
+              Go
+            </span>
+          </div>
+          {tabs && (
+            <nav aria-label="About sections" className="overflow-x-auto bg-[#ece9d8] px-3 pt-3">
+              <ul className="flex min-w-max gap-1 border-b-2 border-[#7f9db9]">
+                {aboutTabs.map((t) => (
+                  <li key={t.href}>
+                    <Link
+                      href={t.href}
+                      aria-current={location === t.href ? 'page' : undefined}
+                      className="xp-tab flex items-center gap-2 px-4 py-2 text-[15px] font-[700]"
+                    >
+                      <DeskIcon name={t.href === '/about' ? 'folder' : t.href === '/research' ? 'doc' : t.href === '/chapters' ? 'people' : 'news'} className="h-5 w-5" />
+                      {t.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           <div className="grid-paper px-5 pb-10 pt-10 sm:px-10 md:pb-14 md:pt-14">
             <h1 className="display max-w-[1250px] text-[clamp(46px,7.6vw,132px)]">{title}</h1>
             <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">

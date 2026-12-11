@@ -1,14 +1,15 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { Link } from 'wouter';
 import { Barriers } from '../components/Barriers';
 import { DeskIcon, type IconName } from '../components/Icons';
 import { Accent } from '../components/PageHero';
-import { FilmStrip, PhotoExplorer, PhotoWindow, PolaroidWall, useViewer } from '../components/Photos';
-import { Check, Counter, EASE, Fn, Footnotes, Marquee, Pill, Rise, ScrollInk, Section, Sparkle, Strike, Window } from '../components/primitives';
-import { achievements, differentiators, influences, pillars, priorities, relationships, researchAreas, youthRoles } from '../config/content';
+import { PartnerSlider } from '../components/Partners';
+import { PhotoExplorer, PhotoStories, PhotoWindow, PolaroidWall, useViewer } from '../components/Photos';
+import { Counter, EASE, Pill, Rise, Section, Sparkle, Strike, Window } from '../components/primitives';
+import { influences } from '../config/content';
 import { photo, photos } from '../config/gallery';
-import { donateHref, facts, site, yearsActive } from '../config/site';
+import { applyHref, donateHref, mailto, site, yearsActive } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 import reelGroup from '../assets/media/reel-group.mp4';
@@ -37,63 +38,18 @@ export function Reel({ src, poster, className = '', label }: { src: string; post
   return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
-const DESKTOP: { href: string; label: string; icon: IconName }[] = [
-  { href: '/about', label: 'About GCL', icon: 'folder' },
-  { href: '/research', label: 'Research.doc', icon: 'doc' },
-  { href: '/olympiad', label: 'Olympiad', icon: 'trophy' },
-  { href: '/chapters', label: 'Chapters', icon: 'globe' },
-  { href: '/team', label: 'Our Team', icon: 'people' },
-  { href: '/press', label: 'Press Kit', icon: 'news' },
-  { href: '/get-involved', label: 'Get Involved', icon: 'heart' },
+const CLOUDS = [
+  { top: '14%', scale: 1, speed: 110, delay: -20 },
+  { top: '36%', scale: 0.6, speed: 80, delay: -55 },
+  { top: '6%', scale: 0.75, speed: 140, delay: -95 },
+  { top: '52%', scale: 0.5, speed: 95, delay: -10 },
 ];
 
-/** The classic Find & Replace dialog, correcting the oldest idea about money. */
-function FindReplace() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const find = 'math';
-  const repl = 'a behavior';
-  const [step, setStep] = useState(reduce ? find.length + repl.length + 2 : 0);
-
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const t = window.setInterval(() => setStep((s) => (s > find.length + repl.length + 2 ? s : s + 1)), 110);
-    return () => window.clearInterval(t);
-  }, [inView, reduce]);
-
-  const f = find.slice(0, Math.min(step, find.length));
-  const r = repl.slice(0, Math.max(0, step - find.length));
-  const done = step > find.length + repl.length + 1;
-
-  return (
-    <div ref={ref}>
-      <Window title="Find and Replace" className="w-full max-w-[420px]" bodyClassName="win-body-silver p-4 text-[14px]">
-        <div className="grid grid-cols-[96px_1fr] items-center gap-2">
-          <label className="text-ink/80">Find what:</label>
-          <div className="pixel h-8 rounded-[3px] border-2 border-[#6b7ea8] bg-white px-2 pt-0.5 text-[16px] normal-case">
-            {f}
-            {!done && step <= find.length && <span className="animate-pulse">|</span>}
-          </div>
-          <label className="text-ink/80">Replace with:</label>
-          <div className="pixel h-8 rounded-[3px] border-2 border-[#6b7ea8] bg-white px-2 pt-0.5 text-[16px] normal-case">
-            {r}
-            {!done && step > find.length && <span className="animate-pulse">|</span>}
-          </div>
-        </div>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <span className={`pixel text-[13px] normal-case ${done ? 'text-[#1d8a1d]' : 'text-ink/50'}`}>{done ? '✓ 1 replacement made' : 'Searching…'}</span>
-          <span className={`rounded-full px-4 py-1.5 text-[13px] font-[700] ${done ? 'btn-chrome' : 'btn-aqua'}`}>Replace All</span>
-        </div>
-      </Window>
-    </div>
-  );
-}
-
+/* ═══ 1 · Hero ═══════════════════════════════════════════════════════ */
 function Hero() {
   const reduce = useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
-  const shown = [photo('speaker.webp'), photo('school-kids-3.webp'), photo('selfie.webp'), photo('trio.webp')];
+  const shown = [photo('uniform-lesson.webp'), photo('young-learners.webp'), photo('international-session.webp'), photo('secondary-class.webp')];
   const { openAt, viewer } = useViewer(shown);
   const fade = (d: number) => ({
     initial: reduce ? false : { opacity: 0, y: 24 },
@@ -102,173 +58,143 @@ function Hero() {
   });
 
   return (
-    <section className="sky relative overflow-hidden pb-14 pt-[84px]">
-      {/* Wallpaper sparkles */}
+    <section className="sky relative overflow-hidden pt-[60px]">
+      {/* Wallpaper: clouds, bubbles, sparkles, a hill */}
+      {CLOUDS.map((c, i) => (
+        <span
+          key={i}
+          className="cloud"
+          style={{ top: c.top, scale: String(c.scale), ['--cloud-speed' as string]: `${c.speed}s`, ['--cloud-delay' as string]: `${c.delay}s` }}
+          aria-hidden="true"
+        />
+      ))}
+      <span className="orb left-[44%] top-[16%] h-16 w-16" aria-hidden="true" />
+      <span className="orb left-[3%] top-[62%] h-10 w-10 [animation-delay:-2s]" aria-hidden="true" />
+      <span className="orb right-[4%] top-[8%] h-12 w-12 [animation-delay:-4s]" aria-hidden="true" />
       {[
-        [3, 20, 0, 'h-7 w-7 text-white'],
-        [46, 9, 0.6, 'h-5 w-5 text-white'],
-        [58, 82, 1.2, 'h-6 w-6 text-pink'],
-        [96, 40, 1.8, 'h-8 w-8 text-white'],
-        [30, 92, 0.3, 'h-4 w-4 text-lime'],
+        [8, 12, 0, 'h-7 w-7 text-white'],
+        [52, 70, 1.2, 'h-6 w-6 text-pink'],
+        [93, 46, 1.8, 'h-8 w-8 text-white'],
+        [30, 86, 0.3, 'h-5 w-5 text-lime'],
       ].map(([l, t, d, c], i) => (
         <span key={i} className="pointer-events-none absolute" style={{ left: `${l}%`, top: `${t}%` }}>
           <Sparkle delay={d as number} className={c as string} />
         </span>
       ))}
+      <div className="hill" aria-hidden="true" />
 
-      <div className="gutter relative grid gap-10 lg:grid-cols-[96px_1.1fr_1fr] lg:gap-8">
-        {/* Desktop icons */}
-        <nav aria-label="Desktop" className="hidden flex-col gap-3 pt-4 lg:flex">
-          {DESKTOP.map((d, i) => (
-            <motion.div key={d.href} {...fade(0.2 + i * 0.05)}>
-              <Link href={d.href} className="group flex flex-col items-center gap-1 rounded-[4px] p-1.5 text-center hover:bg-white/40 focus-visible:bg-white/40">
-                <DeskIcon name={d.icon} className="h-11 w-11 drop-shadow-[1px_2px_0_rgba(10,22,51,0.35)] transition-transform group-hover:scale-110" />
-                <span className="text-[12px] font-[600] leading-tight text-ink [text-shadow:0_1px_0_#fff]">{d.label}</span>
-              </Link>
-            </motion.div>
-          ))}
-        </nav>
-
-        {/* Headline */}
-        <div className="pt-6">
-          <motion.div {...fade(0.1)} className="flex flex-wrap gap-2">
-            <span className="pixel rounded-full border-2 border-ink bg-lime px-3 py-1 text-[13px] normal-case">★ {site.positioning.replace(/\.$/, '')}</span>
-            <span className="pixel rounded-full border-2 border-ink bg-white px-3 py-1 text-[13px] normal-case">est. {site.founded} · {yearsActive} years</span>
+      <div className="gutter relative grid gap-10 pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-12 lg:pt-14">
+        {/* Message */}
+        <div>
+          <motion.div {...fade(0.05)} className="flex flex-wrap gap-2">
+            <span className="holo pixel rounded-full px-3 py-1 text-[13px] normal-case shadow-[2px_2px_0_#0a1633]">★ Est. {site.founded} · {yearsActive} years</span>
+            <span className="pixel rounded-full border-2 border-ink bg-white px-3 py-1 text-[13px] normal-case">{site.positioning.replace(/\.$/, '')}</span>
           </motion.div>
-          <motion.h1 {...fade(0.2)} className="display mt-8 text-[clamp(54px,7vw,128px)] leading-[0.92]">
+          <motion.h1 {...fade(0.15)} className="display mt-8 text-[clamp(52px,7vw,124px)] leading-[0.92]">
             <span className="chrome-text block">Money is</span>
             <span className="block">
-              <Strike wrong="math." right="a behavior." delay={1.6} />
+              <Strike wrong="math." right="a behavior." delay={1.4} />
             </span>
             <span className="chrome-text block">We teach it.</span>
           </motion.h1>
-          <motion.p {...fade(0.4)} className="mt-8 max-w-[560px] text-[clamp(17px,1.4vw,20px)] font-[500] leading-[1.5]">
-            Free financial and economic education for young people — built on research into how people <em>really</em> make decisions about money. Youth-led, across {facts.countries.display} countries.
+          <motion.p {...fade(0.3)} className="mt-8 max-w-[540px] text-[clamp(18px,1.5vw,21px)] font-[500] leading-[1.5]">
+            Free financial education for young people, taught by young people. We teach how money works <em>and</em> why people decide the way they do.
           </motion.p>
-          <motion.div {...fade(0.5)} className="mt-8 flex flex-wrap gap-3">
-            <Pill href="/about" variant="ink">
-              Read our story
+          <motion.div {...fade(0.4)} className="mt-8 flex flex-wrap gap-3">
+            <Pill href="#stories" variant="ink">
+              See our classrooms
             </Pill>
             <Pill href={donateHref} variant="signal">
-              Support the mission
+              Donate
+            </Pill>
+            <Pill href="/chapters#start" variant="paper">
+              Start a chapter
             </Pill>
           </motion.div>
-          <motion.div {...fade(0.6)} className="mt-10">
-            <FindReplace />
-          </motion.div>
+
+          {/* LCD impact counter — the only place the headline numbers live on this page */}
+          <motion.dl {...fade(0.5)} className="mt-10 grid max-w-[620px] grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { v: <Counter value={2400} suffix="+" />, l: 'young people taught' },
+              { v: <Counter value={14} suffix="+" />, l: 'countries' },
+              { v: '1st', l: 'Economics Olympiad in Tajikistan' },
+              { v: '$0', l: 'cost to students' },
+            ].map((s) => (
+              <div key={s.l} className="win-body-silver rounded-[8px] border-2 border-ink p-2 shadow-[3px_3px_0_#0a1633]">
+                <dd className="lcd px-2 py-1 text-[clamp(22px,2.2vw,30px)] leading-tight">{s.v}</dd>
+                <dt className="mt-1.5 px-0.5 text-[12.5px] font-[700] leading-tight">{s.l}</dt>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         {/* Draggable photo desktop */}
-        <div>
-          <div ref={stage} className="relative h-[460px] sm:h-[560px] lg:h-[640px]">
-            <PhotoWindow photo={shown[0]} constraints={stage} rotate={-3} delay={0.3} onOpen={() => openAt(0)} className="left-0 top-0 w-[62%]" />
-            <PhotoWindow photo={shown[1]} constraints={stage} rotate={2.5} delay={0.45} onOpen={() => openAt(1)} className="right-0 top-[14%] w-[58%]" />
-            <PhotoWindow photo={shown[2]} constraints={stage} rotate={-1.5} delay={0.6} onOpen={() => openAt(2)} className="bottom-[16%] left-[6%] w-[56%]" />
-            <PhotoWindow photo={shown[3]} constraints={stage} rotate={3} delay={0.75} onOpen={() => openAt(3)} className="bottom-0 right-[2%] w-[48%]" />
-            <motion.div {...fade(1)} className="pixel absolute -bottom-2 left-0 rounded-full border-2 border-ink bg-white px-3 py-1 text-[12px] normal-case">
-              ✋ drag the photos around
-            </motion.div>
-          </div>
-
-          {/* Impact counter */}
-          <motion.div {...fade(0.8)} className="mt-10">
-            <Window title="Impact.exe" bodyClassName="grid grid-cols-2 gap-px bg-ink/15">
-              {[
-                { v: <Counter value={facts.youth.value} suffix="+" />, l: 'young people educated' },
-                { v: <Counter value={facts.countries.value} suffix="+" />, l: 'countries reached' },
-                { v: '1st', l: 'Economics Olympiad in Tajikistan' },
-                { v: '$0', l: 'cost to every student' },
-              ].map((s) => (
-                <div key={s.l} className="bg-white p-4">
-                  <div className="pixel inline-block rounded-[3px] bg-ink px-2 py-0.5 text-[clamp(26px,2.8vw,40px)] normal-case leading-tight text-lime">{s.v}</div>
-                  <div className="mt-2 text-[14px] font-[600] leading-snug">{s.l}</div>
-                </div>
-              ))}
-            </Window>
+        <div ref={stage} className="relative h-[440px] sm:h-[560px] lg:h-[620px]">
+          <PhotoWindow photo={shown[0]} constraints={stage} rotate={-3} delay={0.3} onOpen={() => openAt(0)} className="left-0 top-0 w-[64%]" />
+          <PhotoWindow photo={shown[1]} constraints={stage} rotate={2.5} delay={0.45} onOpen={() => openAt(1)} className="right-0 top-[18%] w-[56%]" />
+          <PhotoWindow photo={shown[2]} constraints={stage} rotate={-1.5} delay={0.6} onOpen={() => openAt(2)} className="bottom-[12%] left-[4%] w-[56%]" />
+          <PhotoWindow photo={shown[3]} constraints={stage} rotate={3} delay={0.75} onOpen={() => openAt(3)} className="bottom-0 right-[1%] w-[50%]" />
+          <motion.span
+            {...fade(1)}
+            className="holo pixel absolute -top-2 right-[8%] z-10 grid h-[78px] w-[78px] rotate-12 place-items-center rounded-full text-center text-[13px] normal-case leading-tight shadow-[3px_3px_0_#0a1633]"
+          >
+            real
+            <br />
+            photos!
+          </motion.span>
+          <motion.div {...fade(1.1)} className="pixel absolute -bottom-3 left-0 z-10 rounded-full border-2 border-ink bg-white px-3 py-1 text-[12px] normal-case">
+            ✋ drag the photos · click to enlarge
           </motion.div>
         </div>
       </div>
+
+      {/* Credibility strip, sitting on the hill */}
+      <motion.div {...fade(0.9)} className="gutter relative pb-12 pt-14">
+        <PartnerSlider />
+      </motion.div>
       {viewer}
     </section>
   );
 }
 
-function ChromeMarquee() {
-  const items = [`${facts.youth.display} young people educated`, `${facts.countries.display} countries`, "Tajikistan's first Economics Olympiad", '100% free', `${yearsActive} years of GCL`, 'youth-led', site.philosophy];
+/* ═══ 2 · Stories ════════════════════════════════════════════════════ */
+function Stories() {
   return (
-    <div className="border-y-2 border-ink bg-[linear-gradient(180deg,#ffffff,#d6dff0_50%,#aab8d2_51%,#eef2fa)] py-2.5">
-      <Marquee speed={45}>
-        {items.map((t) => (
-          <span key={t} className="pixel flex items-center gap-4 pr-4 text-[16px] normal-case text-ink">
-            {t} <Sparkle className="h-4 w-4 text-pink" />
-          </span>
-        ))}
-      </Marquee>
-    </div>
-  );
-}
-
-/** Impact, shown through the photos themselves. */
-function ImpactPhotos() {
-  return (
-    <section className="grid-paper gutter py-[clamp(70px,9vw,130px)]">
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-        <h2 className="display text-[clamp(44px,6.6vw,118px)]">
-          <span className="aqua-text">{facts.youth.display}</span> young people.
-          <br />
-          <Accent>Here are some of them.</Accent>
+    <section id="stories" className="grid-paper gutter py-[clamp(70px,9vw,130px)]">
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <h2 className="display text-[clamp(44px,6.2vw,108px)]">
+          What a GCL lesson <Accent>looks like.</Accent>
         </h2>
-        <p className="max-w-[520px] text-[18px] leading-relaxed text-ink/80 lg:justify-self-end">
-          Every number on this site is a classroom, a workshop or a volunteer team. These are real GCL sessions — open any picture to see it full size.
+        <p className="max-w-[460px] text-[18px] leading-relaxed text-ink/80 lg:justify-self-end">
+          No stock photos. Every picture here is one of our sessions, and every caption says what is happening in it.
         </p>
       </div>
-
-      {/* Impact stickers */}
-      <ul className="mt-10 flex flex-wrap gap-3">
-        {[
-          ['bg-lime', `${facts.youth.display} educated`],
-          ['bg-white', `${facts.countries.display} countries`],
-          ['bg-pink text-white', '1st Olympiad in Tajikistan'],
-          ['bg-signal', '$0 for every student'],
-          ['bg-lilac', `${photos.length}+ photos & counting`],
-        ].map(([c, t], i) => (
-          <motion.li
-            key={t}
-            initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: i % 2 ? 2 : -2 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 300, damping: 16, delay: i * 0.06 }}
-            className={`pixel rounded-[6px] border-2 border-ink px-4 py-2 text-[17px] normal-case shadow-[3px_3px_0_#0a1633] ${c}`}
-          >
-            {t}
-          </motion.li>
-        ))}
-      </ul>
-
       <div className="mt-10">
-        <PhotoExplorer />
+        <PhotoStories />
       </div>
 
-      {/* Now playing */}
+      {/* Media player row */}
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {[
           { src: reelGroup, poster: reelGroupPoster, t: 'end_of_session.wmv', l: 'Students celebrating at the end of a session' },
           { src: reelClassroom, poster: reelClassroomPoster, t: 'live_workshop.wmv', l: 'A GCL workshop in progress' },
-          { src: reelKid, poster: reelKidPoster, t: 'every_learner.wmv', l: 'A young student following a session' },
+          { src: reelKid, poster: reelKidPoster, t: 'young_learner.wmv', l: 'A young student following a session' },
         ].map((v, i) => (
-          <Rise key={v.t} delay={i * 0.08}>
-            <Window title={`${v.t} — Media Player`} bodyClassName="bg-black">
+          <Rise key={v.t} delay={i * 0.08} className="min-w-0">
+            <Window title={`${v.t} — GCL Player`} bodyClassName="bg-black">
               <div className="aspect-[4/5]">
                 <Reel src={v.src} poster={v.poster} label={v.l} className="h-full w-full object-cover" />
               </div>
-              <div className="flex items-center gap-2 bg-[linear-gradient(180deg,#3a3f52,#14182a)] px-3 py-2 text-white">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(180deg,#8fdcff,#1f8cf0)] text-[11px]" aria-hidden="true">
-                  ▶
-                </span>
-                <div className="h-1.5 flex-1 rounded-full bg-white/20">
-                  <div className="h-full w-2/3 rounded-full bg-lime" />
+              <div className="flex items-center gap-3 bg-[linear-gradient(180deg,#3a3f52,#14182a)] px-3 py-2.5 text-white">
+                <span className="cd h-9 w-9 shrink-0" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <div className="lcd truncate px-2 py-0.5 text-[12px]">♪ {v.l}</div>
+                  <div className="mt-1.5 flex items-end gap-[3px]" aria-hidden="true">
+                    {[5, 9, 6, 11, 7, 10, 4, 8, 12, 6, 9, 5, 7, 10].map((h, k) => (
+                      <span key={k} className="w-[5px] rounded-[1px] bg-lime/80" style={{ height: `${h}px` }} />
+                    ))}
+                  </div>
                 </div>
-                <span className="pixel text-[12px] normal-case text-white/70">Now playing</span>
               </div>
             </Window>
           </Rise>
@@ -278,60 +204,73 @@ function ImpactPhotos() {
   );
 }
 
-/** §01 — the problem, as a README file. */
+/* ═══ 3 · Why behavior ═══════════════════════════════════════════════ */
 function Problem() {
   return (
-    <Section n="01" title="The problem" className="py-[clamp(70px,9vw,130px)]" margin="Knowing how interest rates, savings or investments work does not necessarily translate into responsible financial behavior.">
+    <Section n="01" title="Why we teach behavior" className="py-[clamp(70px,9vw,130px)]">
       <div className="display flex flex-wrap items-baseline gap-x-[0.3em] text-[clamp(56px,9vw,170px)]">
         <span>Knowing</span>
         <span className="serif text-pink">≠</span>
         <span>doing.</span>
       </div>
-      <ScrollInk
-        className="mt-10 max-w-[1050px] text-[clamp(22px,2.6vw,40px)] font-[600] leading-[1.2] tracking-[-0.02em]"
-        text="Global Capital League treats financial literacy as a behavioral, psychological, cultural and educational challenge — not simply a question of financial knowledge."
-        accent={['behavioral,', 'psychological,', 'cultural', 'educational']}
-      />
-      <Rise className="mt-12">
+      <p className="mt-8 max-w-[720px] text-[clamp(19px,1.7vw,24px)] font-[500] leading-[1.45]">
+        You can know exactly how interest works and still borrow badly. So we teach the facts <strong>and</strong> the habits, biases and pressures around them.
+      </p>
+      <Rise className="mt-10">
         <Window title="decision.txt — Notepad" bodyClassName="bg-white p-5 sm:p-6">
-          <div className="pixel text-[13px] normal-case text-mute">// what actually drives a financial decision</div>
+          <div className="pixel text-[13px] normal-case text-mute">// what actually drives a money decision</div>
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-2 text-[clamp(19px,2vw,30px)] font-[700] leading-tight">
             <span>Decision</span>
             <span className="text-pen">=</span>
-            <span className="text-mute line-through decoration-pink decoration-[3px]">knowledge</span>
+            <span>knowledge</span>
             {influences.map((f) => (
               <span key={f} className="flex items-baseline gap-3">
                 <span className="text-pen">+</span>
                 <span>{f.toLowerCase()}</span>
               </span>
             ))}
+            <span className="blink text-pen">▌</span>
           </div>
-          <p className="mt-4 max-w-[640px] text-[15px] leading-relaxed text-mute">
-            Knowledge still counts — but on its own it rarely decides the outcome. GCL connects financial knowledge with critical thinking and an understanding of human behavior.
-          </p>
         </Window>
       </Rise>
     </Section>
   );
 }
 
-/** §03 — what GCL does, as desktop folders. */
-function Contents() {
-  const icons: IconName[] = ['doc', 'chart', 'trophy', 'heart', 'globe'];
+/* ═══ 5 · What we do ═════════════════════════════════════════════════ */
+const PROGRAMS: { href: string; icon: IconName; t: string; d: string; img: string; badge?: string }[] = [
+  { href: '/about#reach', icon: 'heart', t: 'Free lessons', d: 'Classes in schools and communities, including remote regions. Students never pay.', img: 'school-kids-3.webp' },
+  { href: '/research', icon: 'doc', t: 'Research', d: 'We study the biases and habits behind money choices, then teach with what we find.', img: 'whiteboard-lesson.webp' },
+  { href: '/olympiad', icon: 'trophy', t: 'Economics Olympiad', d: "We organized Tajikistan's first. Next: countries that still have none.", img: 'school-panorama-1.webp', badge: 'Achievement unlocked' },
+  { href: '/chapters', icon: 'globe', t: 'Chapters', d: 'Students open GCL chapters in their own cities. Ten attendees is enough to start.', img: 'trio.webp' },
+];
+
+function Programs() {
   return (
-    <Section n="03" title="What GCL does" className="py-[clamp(70px,9vw,130px)]" margin="Five connected efforts to close gaps in financial and economic education.">
-      <h2 className="display max-w-[1000px] text-[clamp(42px,5.6vw,96px)]">
-        Not another workshop. <Accent>An institution.</Accent>
+    <Section n="02" title="What we do" className="sky py-[clamp(70px,9vw,130px)]">
+      <h2 className="display text-[clamp(42px,5.6vw,96px)]">
+        Four programs. <Accent>One goal.</Accent>
       </h2>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {pillars.map((p, i) => (
-          <Rise key={p.t} delay={i * 0.05} className="h-full">
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {PROGRAMS.map((p, i) => (
+          <Rise key={p.t} delay={i * 0.06} className="h-full">
             <li className="h-full">
-              <Link href={p.href} className="win group flex h-full flex-col p-5 transition-transform hover:-translate-y-1">
-                <DeskIcon name={icons[i]} className="h-14 w-14 transition-transform group-hover:scale-110" />
-                <span className="mt-5 text-[20px] font-[750] leading-tight tracking-[-0.02em]">{p.t}</span>
-                <span className="mt-2 flex-1 text-[14px] leading-snug text-mute">{p.d}</span>
-                <span className="pixel mt-4 text-[13px] normal-case text-pen">Open ▶</span>
+              <Link href={p.href} className="win group flex h-full flex-col transition-transform hover:-translate-y-1.5">
+                <div className="win-title flex items-center gap-2 px-2.5 py-1.5">
+                  <DeskIcon name={p.icon} className="h-5 w-5" />
+                  <span className="pixel truncate text-[13px] normal-case">C:\GCL\{p.t}</span>
+                </div>
+                <div className="relative overflow-hidden">
+                  <img src={photo(p.img).src} alt={photo(p.img).alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  {p.badge && (
+                    <span className="holo pixel absolute bottom-2 left-2 rounded-full px-2.5 py-0.5 text-[12px] normal-case shadow-[2px_2px_0_#0a1633]">🏆 {p.badge}</span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="text-[24px] font-[800] leading-tight tracking-[-0.02em]">{p.t}</span>
+                  <span className="mt-2 flex-1 text-[15px] leading-snug text-ink/75">{p.d}</span>
+                  <span className="btn-aqua mt-5 self-start rounded-full px-4 py-1.5 text-[13px] font-[700]">Open ▶</span>
+                </div>
               </Link>
             </li>
           </Rise>
@@ -341,209 +280,105 @@ function Contents() {
   );
 }
 
-/** §04 — the Olympiad as an "achievement unlocked" dialog. */
-function Olympiad() {
-  return (
-    <section className="sky gutter py-[clamp(70px,9vw,130px)]">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
-        <Rise>
-          <Window title="Achievement unlocked!" bodyClassName="win-body-silver p-6 sm:p-8">
-            <div className="flex items-start gap-5">
-              <DeskIcon name="trophy" className="h-20 w-20 shrink-0 drop-shadow-[2px_3px_0_rgba(10,22,51,0.3)]" />
-              <div>
-                <div className="pixel text-[14px] normal-case text-pen">National milestone</div>
-                <h2 className="display mt-2 text-[clamp(40px,5vw,84px)] leading-[0.95]">
-                  <span className="aqua-text">First</span> Economics Olympiad in Tajikistan.
-                </h2>
-              </div>
-            </div>
-            <p className="mt-6 text-[17px] leading-relaxed text-ink/80">
-              Before GCL, students in Tajikistan had limited access to specialized economics competitions. GCL organized the country&apos;s first Economics Olympiad — an academic platform that had not existed in that form before.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Pill href="/olympiad" variant="ink">
-                About the Olympiad
-              </Pill>
-              <span className="btn-chrome inline-flex items-center rounded-full px-5 py-3 text-[14px] font-[700]">OK</span>
-            </div>
-          </Window>
-        </Rise>
-        <PolaroidWall list={[photo('school-panorama-1.webp'), photo('school-kids-2.webp'), photo('school-kids-1.webp')]} />
-      </div>
-    </section>
-  );
-}
-
-/** §05 — research areas as a spreadsheet. */
-function Research() {
-  return (
-    <Section n="05" title="Research" className="py-[clamp(70px,9vw,130px)]" margin="GCL studies why people make financial decisions — not simply what they know about finance.">
-      <h2 className="display max-w-[1100px] text-[clamp(42px,5.6vw,96px)]">
-        The bugs in our <Accent>money brains.</Accent>
-      </h2>
-      <Rise className="mt-10">
-        <Window title="research_areas.xls" bodyClassName="overflow-x-auto bg-white">
-          <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
-            <thead>
-              <tr className="pixel bg-[#e9edf6] text-[13px] normal-case text-ink/70">
-                <th className="w-10 border border-ink/15 px-2 py-1 font-normal" />
-                <th className="w-24 border border-ink/15 px-2 py-1 font-normal">A</th>
-                <th className="border border-ink/15 px-2 py-1 font-normal">B</th>
-                <th className="border border-ink/15 px-2 py-1 font-normal">C</th>
-              </tr>
-            </thead>
-            <tbody>
-              {researchAreas.map((r, i) => (
-                <tr key={r.code} className="hover:bg-[#fff8c8]">
-                  <td className="pixel border border-ink/15 bg-[#e9edf6] px-2 py-3 text-center text-[13px] normal-case text-ink/60">{i + 1}</td>
-                  <td className="pixel border border-ink/15 px-2 py-3 text-[13px] normal-case text-pen">{r.code}</td>
-                  <th scope="row" className="border border-ink/15 px-3 py-3 text-[18px] font-[700]">
-                    {r.t}
-                  </th>
-                  <td className="border border-ink/15 px-3 py-3 text-mute">{r.d}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Window>
-      </Rise>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Pill href="/research" variant="ink">
-          Read about the research
-        </Pill>
-        <Pill href="/research#exhibit" variant="paper">
-          Try the bias experiment
-        </Pill>
-      </div>
-    </Section>
-  );
-}
-
-/** §06 — youth leadership, with a polaroid wall. */
+/* ═══ 6 · Youth-led ══════════════════════════════════════════════════ */
 function Youth() {
   return (
-    <Section n="06" title="Youth leadership" className="py-[clamp(70px,9vw,130px)]" margin="GCL's youth-led structure is a defining institutional characteristic.">
-      <h2 className="display text-[clamp(46px,6.6vw,118px)] leading-[1.02]">
-        Young people are <Strike wrong="beneficiaries." right="leaders." />
-      </h2>
-      <p className="mt-8 max-w-[760px] text-[clamp(17px,1.4vw,20px)] leading-[1.55]">
-        GCL sees young people as <strong>researchers, educators, organizers, leaders</strong> and <strong>contributors to society</strong> — and gives them real responsibility.
-      </p>
-      <ul className="mt-8 flex flex-wrap gap-2">
-        {youthRoles.map((r) => (
-          <li key={r} className="btn-chrome rounded-full px-3.5 py-1.5 text-[14px] font-[600]">
-            {r}
-          </li>
-        ))}
-      </ul>
-      <PolaroidWall className="mt-14" list={[photo('trio.webp'), photo('room-wide.webp'), photo('laptop-student.webp'), photo('session-wide.webp'), photo('classroom-back.webp'), photo('school-panorama-2.webp')]} />
-    </Section>
-  );
-}
-
-/** §07 — what makes GCL different. */
-function Different() {
-  return (
-    <Section n="07" title="What makes GCL different" dark className="py-[clamp(70px,9vw,130px)]" margin="How GCL differs from organizations that only run financial literacy workshops.">
-      <h2 className="display max-w-[1100px] text-[clamp(42px,5.6vw,96px)]">
-        Seven ways GCL is <span className="serif text-signal">not generic.</span>
-      </h2>
-      <ul className="mt-10 grid gap-4 md:grid-cols-2">
-        {differentiators.map(([d, a], i) => (
-          <Rise key={d} delay={(i % 2) * 0.06}>
-            <li className="flex gap-4 rounded-[8px] border-2 border-paper/20 bg-ink-2 p-5">
-              <span className="pixel grid h-9 w-9 shrink-0 place-items-center rounded-[4px] bg-lime text-[15px] normal-case text-ink">{i + 1}</span>
-              <span>
-                <span className="block text-[20px] font-[750]">{d}</span>
-                <span className="mt-1 block text-[15px] leading-relaxed text-paper/70">{a}</span>
-              </span>
-            </li>
-          </Rise>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-/** §08 — partners and engagement as a buddy list. */
-function Relationships() {
-  return (
-    <Section n="08" title="Partners & engagement" className="py-[clamp(70px,9vw,130px)]" margin="Each relationship is described individually and accurately.">
-      <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
-        <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-          Across education, philanthropy, development <Accent>and finance.</Accent>
+    <Section n="03" title="Youth-led" className="py-[clamp(70px,9vw,130px)]">
+      <div>
+        <h2 className="display text-[clamp(40px,6.4vw,112px)] leading-[1.02]">
+          Young people are <Strike wrong="beneficiaries." right="leaders." />
         </h2>
-        <Window title="GCL Buddy List" bodyClassName="bg-white">
-          {(['partner', 'engagement'] as const).map((k) => (
-            <div key={k}>
-              <div className="pixel border-b border-ink/10 bg-[#e9edf6] px-3 py-1 text-[13px] normal-case text-ink/70">
-                ▾ {k === 'partner' ? 'Partners' : 'Engagement'} ({relationships.filter((r) => r.kind === k).length})
-              </div>
-              <ul>
-                {relationships
-                  .filter((r) => r.kind === k)
-                  .map((r) => (
-                    <li key={r.name} className="flex items-center gap-3 border-b border-ink/10 px-3 py-2.5">
-                      <span className={`h-3 w-3 rounded-full border border-ink/30 ${k === 'partner' ? 'bg-[#2fae2f]' : 'bg-[#ffd23f]'}`} aria-hidden="true" />
-                      <span>
-                        <span className="block text-[16px] font-[700]">
-                          {r.name}
-                          {k === 'engagement' && <Fn n={1} />}
-                        </span>
-                        <span className="block text-[13px] text-mute">{r.detail}</span>
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
-        </Window>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+          <p className="max-w-[460px] text-[18px] leading-relaxed text-ink/80">
+            Our leadership team is young. So are the people who teach, research, write the curriculum and run the chapters.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Pill href="/team" variant="ink">
+              Meet the team
+            </Pill>
+            <Pill href={applyHref} variant="paper">
+              Volunteer
+            </Pill>
+          </div>
+        </div>
       </div>
-      <Footnotes
-        notes={[<>Engagement, interaction or recognition reported by GCL. These relationships are informal and are not a formal partnership, endorsement, sponsorship or affiliation. Only Peshraft is a formal partner.</>]}
+      <PolaroidWall
+        className="mt-14"
+        list={[photo('trio.webp'), photo('session-wide.webp'), photo('strategy-table.webp'), photo('team-meeting.webp'), photo('small-group.webp'), photo('school-panorama-2.webp')]}
       />
     </Section>
   );
 }
 
-/** §09 — the record and the plan. */
-function Ledger() {
+/* ═══ 7 · Album ══════════════════════════════════════════════════════ */
+function Album() {
   return (
-    <Section n="09" title="Record & direction" className="py-[clamp(70px,9vw,130px)]" margin="Achievements are checked. Planned priorities are left open — they are direction, not results.">
-      <h2 className="display max-w-[1100px] text-[clamp(42px,5.6vw,96px)]">
-        {yearsActive} years in. <Accent>What comes next.</Accent>
-      </h2>
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <Window title="done.txt" bodyClassName="bg-white p-2">
-          <ul>
-            {achievements.map((a) => (
-              <li key={a} className="flex gap-3 border-b border-ink/10 px-3 py-3 text-[16px] leading-snug last:border-0">
-                <Check done />
-                {a}
-              </li>
-            ))}
-          </ul>
-        </Window>
-        <Window title="next.txt" bodyClassName="bg-white p-2">
-          <ul>
-            {priorities.slice(0, 6).map((p) => (
-              <li key={p} className="flex gap-3 border-b border-ink/10 px-3 py-3 text-[16px] leading-snug text-ink/80 last:border-0">
-                <Check done={false} />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </Window>
+    <section className="grid-paper gutter py-[clamp(70px,9vw,130px)]">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <h2 className="display text-[clamp(40px,5.2vw,88px)]">
+          The full album. <span className="serif text-pink">{photos.length} photos</span> <span className="text-[0.5em] text-mute">and counting</span>
+        </h2>
       </div>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Pill href="/get-involved" variant="ink">
-          Help write the next line
-        </Pill>
-        <Pill href="/team" variant="paper">
-          Meet the team
-        </Pill>
-      </div>
-    </Section>
+      <PhotoExplorer />
+    </section>
+  );
+}
+
+/* ═══ 8 · Next step ══════════════════════════════════════════════════ */
+function NextStep() {
+  const options = [
+    { t: 'Donate', d: 'Keep lessons free', href: donateHref, icon: 'heart' as IconName },
+    { t: 'Volunteer', d: 'Teach, research or build', href: applyHref, icon: 'people' as IconName },
+    { t: 'Partner', d: 'For institutions', href: mailto('Partnership with Global Capital League'), icon: 'chart' as IconName },
+    { t: 'Start a chapter', d: 'Bring GCL to your city', href: '/chapters#start', icon: 'globe' as IconName },
+  ];
+  return (
+    <section className="sky gutter relative overflow-hidden py-[clamp(70px,9vw,130px)]">
+      <span className="orb left-[6%] top-[18%] h-14 w-14" aria-hidden="true" />
+      <span className="orb right-[8%] top-[60%] h-10 w-10 [animation-delay:-3s]" aria-hidden="true" />
+      <Window title="New Connection Wizard" className="relative mx-auto max-w-[1000px]" bodyClassName="win-body-silver p-6 sm:p-10">
+        <div className="pixel text-[13px] normal-case text-pen">Step 1 of 1</div>
+        <h2 className="display mt-2 text-[clamp(38px,4.6vw,72px)]">How would you like to help?</h2>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          {options.map((o) => {
+            const cls = 'group flex items-center gap-4 rounded-[8px] border-2 border-ink/20 bg-white p-4 transition-colors hover:border-pen hover:bg-[#eef4ff]';
+            const inner = (
+              <>
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-ink/40 bg-white group-hover:border-pen" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-pen opacity-0 group-hover:opacity-100" />
+                </span>
+                <DeskIcon name={o.icon} className="h-10 w-10 shrink-0" />
+                <span>
+                  <span className="block text-[20px] font-[800] leading-tight">{o.t}</span>
+                  <span className="block text-[14px] text-mute">{o.d}</span>
+                </span>
+              </>
+            );
+            return (
+              <li key={o.t}>
+                {o.href.startsWith('/') ? (
+                  <Link href={o.href} className={cls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <a href={o.href} className={cls}>
+                    {inner}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-5">
+          <span className="text-[14px] text-mute">
+            Questions? <a className="link-u text-pen" href={mailto()}>{site.email}</a>
+          </span>
+          <Pill href="/get-involved" variant="ink">
+            All the ways to help
+          </Pill>
+        </div>
+      </Window>
+    </section>
   );
 }
 
@@ -552,19 +387,13 @@ export function Home() {
   return (
     <>
       <Hero />
-      <ChromeMarquee />
-      <ImpactPhotos />
+      <Stories />
       <Problem />
       <Barriers />
-      <Contents />
-      <Olympiad />
-      <Research />
-      <FilmStrip />
+      <Programs />
       <Youth />
-      <Different />
-      <Relationships />
-      <Ledger />
-      <FilmStrip speed={110} />
+      <Album />
+      <NextStep />
     </>
   );
 }
