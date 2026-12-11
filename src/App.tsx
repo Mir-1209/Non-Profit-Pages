@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import { Footer } from './components/Footer';
+import { Helper } from './components/Helper';
 import { Nav } from './components/Nav';
 import { EASE_IN_OUT } from './components/primitives';
 import { SmoothScroll, useLenis } from './lib/smooth';
@@ -32,6 +33,9 @@ const REDIRECTS: Record<string, string> = {
   '/verify': '/',
   '/stories': '/',
   '/blog': '/',
+  '/about/research': '/research',
+  '/about/chapters': '/chapters',
+  '/about/press': '/press',
 };
 
 function Routes() {
@@ -101,6 +105,7 @@ export default function App() {
       <SmoothScroll>
         <Nav />
         <Routes />
+        <Helper />
       </SmoothScroll>
     </WouterRouter>
   );

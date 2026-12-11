@@ -263,17 +263,19 @@ export function Section({
           <span className="win-btn close">×</span>
         </div>
       </div>
-      <div className="grid gap-x-10 gap-y-6 md:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
-        <div className="md:sticky md:top-[96px] md:self-start">
-          {margin ? (
+      {margin ? (
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
+          <div className="md:sticky md:top-[96px] md:self-start">
             <div className={`hidden rounded-[8px] border-2 p-4 text-[14px] leading-relaxed md:block ${dark ? 'border-paper/25 text-paper/70' : 'border-ink/15 bg-white/70 text-mute'}`}>
               <div className={`pixel mb-2 text-[12px] ${dark ? 'text-signal' : 'text-pen'}`}>ⓘ Note</div>
               {margin}
             </div>
-          ) : null}
+          </div>
+          <div className="min-w-0">{children}</div>
         </div>
+      ) : (
         <div className="min-w-0">{children}</div>
-      </div>
+      )}
     </section>
   );
 }

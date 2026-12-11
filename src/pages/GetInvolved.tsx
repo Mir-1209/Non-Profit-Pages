@@ -1,15 +1,15 @@
 import { Link } from 'wouter';
 import { Accent, PageHero } from '../components/PageHero';
-import { Arrow, Check, Pill, Section, Strike } from '../components/primitives';
+import { Arrow, Check, Section, Strike } from '../components/primitives';
 import { priorities } from '../config/content';
 import { applyHref, donateHref, mailto, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const WAYS = [
-  { verb: 'Donate', line: 'Keep financial education free — including in remote and underserved regions.', href: donateHref },
-  { verb: 'Volunteer', line: 'Teach, research, build curriculum or help run operations and technology.', href: applyHref },
-  { verb: 'Partner', line: 'Educational, charitable, development and financial institutions: collaborate with GCL.', href: mailto('Partnership with Global Capital League') },
-  { verb: 'Found', line: 'Start a chapter and bring GCL to your school, university or city.', href: '/chapters#start' },
+  { verb: 'Donate', line: 'Keep every lesson free, including in remote regions.', href: donateHref },
+  { verb: 'Volunteer', line: 'Teach, research, write curriculum, or help with operations and technology.', href: applyHref },
+  { verb: 'Partner', line: 'For schools, charities, development and financial institutions.', href: mailto('Partnership with Global Capital League') },
+  { verb: 'Found', line: 'Start a chapter at your school, university or city.', href: '/chapters#start' },
 ];
 
 export default function GetInvolved() {
@@ -25,8 +25,7 @@ export default function GetInvolved() {
             Help write <Accent>the next line.</Accent>
           </>
         }
-        intro="Every achievement on this site was built by young people with the help of supporters, partners and volunteers. Here is how to add yours."
-        aside={<Pill href={donateHref} variant="ink">Support the mission</Pill>}
+        intro="Volunteers build GCL and supporters keep it free. Pick how you'd like to help."
       />
 
       <section className="gutter pb-[clamp(70px,9vw,120px)]">
@@ -59,7 +58,7 @@ export default function GetInvolved() {
         </ul>
       </section>
 
-      <Section n="07.1" title="Where support goes" className="grid-paper py-[clamp(70px,9vw,120px)]" margin="GCL's planned priorities — direction, not completed results.">
+      <Section n="07.1" title="Where support goes" className="grid-paper py-[clamp(70px,9vw,120px)]" margin="These are plans, not results yet. Boxes get ticked when the work is done.">
         <h2 className="display max-w-[1100px] text-[clamp(40px,5.6vw,96px)] leading-[1.05]">
           Education for those who <Strike wrong="can afford it." right="need it." />
         </h2>
@@ -76,13 +75,13 @@ export default function GetInvolved() {
       <Section n="07.2" title="Contact" dark className="py-[clamp(70px,9vw,120px)]">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <div className="mono mb-4 text-paper/50">One inbox for everything</div>
+            <div className="mono mb-4 text-paper/50">One inbox</div>
             <a href={mailto()} className="display block [overflow-wrap:anywhere] text-[clamp(26px,3.6vw,60px)] text-signal hover:underline">
               {site.email}
             </a>
           </div>
           <p className="text-[17px] leading-relaxed text-paper/70">
-            Donations, partnerships, chapters, volunteering, research collaborations and press — write to us and the right person will reply.
+            Donations, partnerships, chapters, volunteering, research and press all go here. The right person will reply.
           </p>
         </div>
       </Section>

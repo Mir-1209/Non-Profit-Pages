@@ -1,84 +1,81 @@
+import { DeskIcon } from '../components/Icons';
 import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
-import { Check, Figure, Pill, Rise, Section, Strike } from '../components/primitives';
+import { Figure, Pill, Rise, Section, Strike, Window } from '../components/primitives';
+import { photo } from '../config/gallery';
 import { mailto } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-import imgKids2 from '../assets/gallery/school-kids-2.webp';
-import imgPanorama from '../assets/gallery/school-panorama-1.webp';
-
-const SIGNIFICANCE = [
-  ['The gap', 'Students in Tajikistan had limited access to specialized economics competitions and few ways to develop and demonstrate their economic understanding.'],
-  ['The response', 'GCL organized the country’s first Economics Olympiad — an academic platform for engaging with economics beyond conventional classroom instruction.'],
-  ['The significance', 'Not only a competition, but an educational opportunity that had not previously existed in that form.'],
-  ['The expansion', "A step from financial literacy instruction into broader economic education and academic opportunity."],
+const RECORD = [
+  ['The gap', 'Students in Tajikistan had few ways to compete in economics or show what they knew beyond school grades.'],
+  ['What we built', "The country's first Economics Olympiad: a national stage for economics outside the classroom."],
+  ['Why it matters', 'It took GCL from teaching personal finance to opening academic paths in economics.'],
 ] as const;
 
 export default function Olympiad() {
-  usePageMeta('Economics Olympiad', "Global Capital League organized Tajikistan's first Economics Olympiad — a new national academic platform for economics.");
+  usePageMeta('Economics Olympiad', "Global Capital League organized Tajikistan's first Economics Olympiad.");
+  const hero = photo('school-panorama-1.webp');
+  const side = photo('school-kids-2.webp');
 
   return (
     <>
       <PageHero
-        n="03"
-        label="National milestone — Economics Olympiad"
+        n="06"
+        label="Economics Olympiad"
         title={
           <>
             Tajikistan&apos;s <Accent>first</Accent> Economics Olympiad.
           </>
         }
-        intro="One of Global Capital League's most significant institutional achievements: creating a national academic competition in economics where none existed before."
+        intro="Organized by GCL. A national academic competition in economics, in a country that did not have one."
       />
 
-      <section className="gutter pb-20">
-        <Figure n={1} caption="Students in a classroom session.">
-          <img src={imgPanorama} alt="A classroom full of students" className="aspect-[16/9] w-full object-cover md:aspect-[21/8]" />
+      <section className="gutter pb-16">
+        <Figure n={1} caption={hero.caption}>
+          <img src={hero.src} alt={hero.alt} className="aspect-[16/9] w-full object-cover md:aspect-[21/8]" />
         </Figure>
       </section>
 
-      <Section n="03.1" title="Examination record" className="grid-paper py-[clamp(70px,9vw,130px)]" margin="Set as an exam paper — because that is what GCL built.">
-        <div className="bg-white p-6 ring-1 ring-ink/15 sm:p-10">
-          <div className="mono rule flex flex-wrap justify-between gap-2 border-b pb-3 text-mute">
-            <span>Global Capital League — Economics Olympiad</span>
-            <span>Answer all questions</span>
-          </div>
-          <ol className="mt-8 space-y-12">
-            {SIGNIFICANCE.map(([q, a], i) => (
-              <Rise key={q} delay={i * 0.05}>
-                <li className="grid gap-3 md:grid-cols-[80px_220px_1fr]">
-                  <span className="mono text-pen">Q{i + 1}.</span>
-                  <span className="text-[22px] font-[700] tracking-[-0.015em]">{q}</span>
-                  <p className="border-b border-dashed border-ink/30 pb-4 text-[17px] leading-relaxed">{a}</p>
-                </li>
-              </Rise>
-            ))}
-          </ol>
-        </div>
-      </Section>
-
-      <Section n="03.2" title="Next" className="py-[clamp(70px,9vw,130px)]" margin="Planned direction — not a completed achievement.">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <div>
-            <h2 className="display text-[clamp(44px,6.2vw,108px)] leading-[1.05]">
-              The next Olympiad could be <Strike wrong="nowhere." right="in your country." />
-            </h2>
-            <p className="mt-10 max-w-[640px] text-[17px] leading-relaxed text-ink/80">
-              GCL intends to build on this experience by supporting similar initiatives in countries where economics competitions, financial education and specialized academic resources remain limited. The long-term objective: reduce geographic inequalities in access to academic opportunities in economics and finance.
-            </p>
-            <ul className="mt-8">
-              {['Establish or support economics olympiads in more countries', 'Reduce geographic inequality in academic opportunity'].map((p) => (
-                <li key={p} className="rule flex gap-4 border-b py-4 text-[17px]">
-                  <Check done={false} />
-                  {p}
+      <Section n="06.1" title="The record" className="grid-paper py-[clamp(60px,8vw,110px)]">
+        <Rise>
+          <Window title="Achievement unlocked!" bodyClassName="win-body-silver p-6 sm:p-10">
+            <div className="flex flex-wrap items-center gap-5">
+              <DeskIcon name="trophy" className="h-20 w-20 shrink-0 drop-shadow-[2px_3px_0_rgba(10,22,51,0.3)]" />
+              <div>
+                <div className="pixel text-[14px] normal-case text-pen">National milestone</div>
+                <div className="display mt-1 text-[clamp(30px,3.4vw,52px)]">First Economics Olympiad in Tajikistan</div>
+              </div>
+            </div>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {RECORD.map(([q, a], i) => (
+                <li key={q} className="rounded-[8px] border-2 border-ink/15 bg-white p-5">
+                  <span className="pixel text-[13px] normal-case text-pen">0{i + 1}</span>
+                  <div className="mt-2 text-[21px] font-[800] tracking-[-0.015em]">{q}</div>
+                  <p className="mt-2 text-[16px] leading-relaxed text-ink/80">{a}</p>
                 </li>
               ))}
-            </ul>
-            <div className="mt-10">
-              <Pill href={mailto('Economics Olympiad — collaboration')} variant="ink">Bring an Olympiad to your country</Pill>
+            </ol>
+          </Window>
+        </Rise>
+      </Section>
+
+      <Section n="06.2" title="What's next" className="py-[clamp(70px,9vw,130px)]">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <div>
+            <h2 className="display text-[clamp(44px,6vw,104px)] leading-[1.05]">
+              The next Olympiad could be <Strike wrong="nowhere." right="in your country." />
+            </h2>
+            <p className="mt-10 max-w-[600px] text-[18px] leading-relaxed text-ink/85">
+              We plan to help start or support economics olympiads in more countries where students have few academic opportunities in economics and finance. If that sounds like yours, talk to us.
+            </p>
+            <div className="mt-8">
+              <Pill href={mailto('Economics Olympiad — collaboration')} variant="ink">
+                Bring an Olympiad to your country
+              </Pill>
             </div>
           </div>
-          <Figure n={2} caption="Secondary school students working through GCL materials.">
-            <img src={imgKids2} alt="Students in school uniform in a classroom" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          <Figure n={2} caption={side.caption}>
+            <img src={side.src} alt={side.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
           </Figure>
         </div>
       </Section>

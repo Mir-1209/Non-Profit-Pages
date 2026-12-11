@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useState, type ReactNode, type RefObject } from 'react';
-import { photos, type Photo } from '../config/gallery';
+import { photo, photos, stories, type Photo } from '../config/gallery';
 import { mailto } from '../config/site';
 import { useLenis } from '../lib/smooth';
 import { EASE, Marquee, Sparkle } from './primitives';
@@ -265,6 +265,122 @@ export function PolaroidWall({ list, className = '' }: { list: Photo[]; classNam
           </motion.li>
         ))}
       </ul>
+      {viewer}
+    </div>
+  );
+}
+
+/* ─── Photo stories: a slideshow with what is happening in each picture ─── */
+export function PhotoStories() {
+  const reduce = useReducedMotion();
+  const list = stories.map((s) => ({ ...s, photo: photo(s.file) }));
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const { openAt, viewer } = useViewer(list.map((s) => s.photo));
+  const running = !reduce && !paused && !hover;
+  const DURATION = 7000;
+
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setTimeout(() => setI((n) => (n + 1) % list.length), DURATION);
+    return () => window.clearTimeout(t);
+  }, [i, running, list.length]);
+
+  const s = list[i];
+  const go = (d: number) => setI((n) => (n + d + list.length) % list.length);
+
+  return (
+    <div className="win" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setHover(true)} onBlurCapture={() => setHover(false)}>
+      <div className="win-title flex items-center justify-between gap-3 px-3 py-1.5">
+        <span className="pixel truncate text-[14px] normal-case">
+          📷 GCL Stories — {i + 1} of {list.length}
+        </span>
+        <span className="flex gap-1" aria-hidden="true">
+          <span className="win-btn">_</span>
+          <span className="win-btn">□</span>
+          <span className="win-btn close">×</span>
+        </span>
+      </div>
+      <div className="grid lg:grid-cols-[1.55fr_1fr]">
+        {/* Picture */}
+        <div className="relative bg-[#1b2440]">
+          <button type="button" onClick={() => openAt(i)} className="group relative block aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]" aria-label={`Open photo full size: ${s.title}`}>
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.img
+                key={s.file}
+                src={s.photo.src}
+                alt={s.photo.alt}
+                className="absolute inset-0 h-full w-full object-cover"
+                initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: EASE }}
+              />
+            </AnimatePresence>
+            <span className="holo pixel absolute left-3 top-3 -rotate-2 rounded-full px-3 py-1 text-[13px] normal-case text-ink shadow-[3px_3px_0_#0a1633]">{s.kicker}</span>
+            <span className="pixel absolute bottom-3 right-3 rounded-[4px] bg-ink/75 px-2 py-1 text-[12px] normal-case text-white opacity-0 transition-opacity group-hover:opacity-100">
+              ⤢ full size
+            </span>
+          </button>
+          {/* Slideshow controls */}
+          <div className="win-body-silver flex items-center gap-2 border-t border-ink/15 px-3 py-2">
+            <button type="button" onClick={() => go(-1)} className="btn-chrome grid h-8 w-8 place-items-center rounded-full text-[12px]" aria-label="Previous story">
+              ◀
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              className="btn-chrome grid h-8 w-8 place-items-center rounded-full text-[12px]"
+              aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+              aria-pressed={paused}
+            >
+              {paused || reduce ? '▶' : '❚❚'}
+            </button>
+            <button type="button" onClick={() => go(1)} className="btn-aqua grid h-8 w-8 place-items-center rounded-full text-[12px]" aria-label="Next story">
+              ▶
+            </button>
+            <div className="xp-progress ml-2 h-4 flex-1 overflow-hidden">
+              <motion.span
+                key={`${i}-${running}`}
+                initial={{ width: running ? '0%' : '100%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: running ? DURATION / 1000 : 0, ease: 'linear' }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Story */}
+        <div className="flex flex-col bg-white p-5 sm:p-7">
+          <div aria-live="polite" className="min-h-[190px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={s.file} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease: EASE }}>
+                <div className="pixel text-[13px] normal-case text-pen">
+                  Story {String(i + 1).padStart(2, '0')} · {s.kicker}
+                </div>
+                <h3 className="display mt-2 text-[clamp(32px,3.4vw,52px)]">{s.title}</h3>
+                <p className="mt-4 text-[17px] leading-relaxed text-ink/85">{s.text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <ul className="mt-auto grid grid-cols-4 gap-2 pt-6 sm:grid-cols-7 lg:grid-cols-4">
+            {list.map((t, n) => (
+              <li key={t.file}>
+                <button
+                  type="button"
+                  onClick={() => setI(n)}
+                  aria-pressed={n === i}
+                  aria-label={`Story ${n + 1}: ${t.title}`}
+                  className={`block w-full overflow-hidden rounded-[4px] border-2 transition-transform hover:-translate-y-0.5 ${n === i ? 'border-pink shadow-[0_0_0_2px_#ff4fc8]' : 'border-ink/20'}`}
+                >
+                  <img src={t.photo.src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       {viewer}
     </div>
   );

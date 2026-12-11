@@ -7,6 +7,11 @@
  * name. Photos without an entry still appear, with a default caption.
  */
 const captions: Record<string, { caption: string; alt: string }> = {
+  'uniform-lesson.webp': { caption: 'Desk by desk', alt: 'A GCL educator in a grey blazer talks with students in school uniform as they write in their workbooks' },
+  'young-learners.webp': { caption: 'Starting young', alt: 'Young primary-school students listening to a GCL educator' },
+  'secondary-class.webp': { caption: 'Every desk taken', alt: 'A young GCL educator teaching a full secondary-school classroom' },
+  'international-session.webp': { caption: 'An international session', alt: 'A GCL educator presents to a table of students, with Kazakh and Tajik flags on the table' },
+  'team-workroom.webp': { caption: 'Where lessons are made', alt: 'Young GCL team members working on laptops and notebooks around a table' },
   'speaker.webp': { caption: 'Teaching the types of income', alt: 'A GCL educator presenting the types of income to a classroom' },
   'school-kids-3.webp': { caption: 'Secondary school session', alt: 'Secondary school students working through GCL materials' },
   'selfie.webp': { caption: 'The team after an event', alt: 'GCL volunteers taking a group selfie' },
@@ -47,3 +52,17 @@ export const photos: Photo[] = Object.entries(files)
 export function photo(file: string): Photo {
   return photos.find((p) => p.file === file) ?? photos[0];
 }
+
+/**
+ * Photo stories for the home page — what is happening in each picture.
+ * Edit freely; keep each line to something a visitor can see in the photo.
+ */
+export const stories: { file: string; kicker: string; title: string; text: string }[] = [
+  { file: 'uniform-lesson.webp', kicker: 'In class', title: 'Desk by desk', text: 'Our educators leave the board and walk the rows. Every student works through the exercise, and every question gets an answer.' },
+  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Money habits form early, so some of our learners are still in primary school. They start with the basics.' },
+  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.' },
+  { file: 'international-session.webp', kicker: 'Across borders', title: 'One room, two flags', text: 'Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.' },
+  { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons are made', text: 'Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.' },
+  { file: 'speaker.webp', kicker: 'Workshop', title: 'Income, explained', text: 'A workshop on the types of income. Ideas stick once students can test them against their own lives.' },
+  { file: 'selfie.webp', kicker: 'After the event', title: 'The volunteers', text: 'GCL runs on volunteers. They are how free lessons reach places other programs skip.' },
+];

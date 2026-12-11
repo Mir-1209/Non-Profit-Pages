@@ -64,13 +64,24 @@ export function mailto(subject?: string, body?: string) {
 export const donateHref = site.donateUrl || mailto('Supporting Global Capital League');
 export const applyHref = site.applyUrl || mailto('Joining Global Capital League', 'Name:\nCountry:\nHow I would like to contribute (teaching, research, curriculum, chapters, technology…):');
 
-export const nav = [
-  { href: '/', label: 'Home', note: '00' },
-  { href: '/about', label: 'About', note: '01' },
-  { href: '/research', label: 'Research', note: '02' },
-  { href: '/olympiad', label: 'Olympiad', note: '03' },
-  { href: '/chapters', label: 'Chapters', note: '04' },
-  { href: '/team', label: 'Team', note: '05' },
-  { href: '/press', label: 'Press', note: '06' },
-  { href: '/get-involved', label: 'Get involved', note: '07' },
-] as const;
+export type NavLink = { href: string; label: string; desc?: string };
+export type NavItem = NavLink & { children?: NavLink[] };
+
+/** About groups four pages as sub-tabs. */
+export const aboutTabs: NavLink[] = [
+  { href: '/about', label: 'Who we are', desc: 'Mission, principles and where we teach' },
+  { href: '/research', label: 'Research', desc: 'Why people make the money choices they do' },
+  { href: '/chapters', label: 'Chapters', desc: 'Start or join a youth-led chapter' },
+  { href: '/press', label: 'Press', desc: 'Facts, boilerplate, logo, media contact' },
+];
+
+export const nav: NavItem[] = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About', children: aboutTabs },
+  { href: '/olympiad', label: 'Olympiad' },
+  { href: '/team', label: 'Team' },
+  { href: '/get-involved', label: 'Get involved' },
+];
+
+/** Every page once, in menu order — for the footer and Start menu. */
+export const pages: NavLink[] = nav.flatMap((n) => (n.children ? n.children : [n]));

@@ -50,7 +50,7 @@ export function Barriers() {
               </div>
             </div>
             <div className="p-5 sm:p-8">
-              <div className="pixel text-[13px] normal-case text-pen">Step 2 of 9 — Our mission</div>
+              <div className="pixel text-[13px] normal-case text-pen">Our mission</div>
               <p className="display mt-3 text-[clamp(28px,3.6vw,56px)]">A young person&apos;s access to financial education should depend on…</p>
 
               <ul className="mt-6 grid gap-2 sm:grid-cols-2">
@@ -99,7 +99,7 @@ export function Barriers() {
                   …<span className="serif text-pink"> nothing.</span>
                 </span>
                 <span className="max-w-[360px] text-[14px] leading-relaxed text-mute">
-                  Installation complete. Geography, background, fees and missing schools should never decide who gets to understand money.
+                  Installation complete. That is the whole mission: financial education without barriers.
                 </span>
               </motion.div>
             </div>
