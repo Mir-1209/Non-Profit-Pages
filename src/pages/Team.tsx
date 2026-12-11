@@ -28,10 +28,10 @@ export default function Team() {
         label="Team"
         title={
           <>
-            Young people, <Accent>running an institution.</Accent>
+            The people <Accent>running GCL.</Accent>
           </>
         }
-        intro="Five people lead GCL's strategy, operations, technology, curriculum and chapters. Many more teach and research alongside them."
+        intro="Five people lead GCL. Many more teach, research and run chapters with them."
       />
 
       <Section n="05.1" title="Leadership" className="py-[clamp(60px,8vw,110px)]">
@@ -41,10 +41,6 @@ export default function Team() {
               <li className="win flex h-full flex-col">
                 <div className="win-title flex items-center justify-between px-2.5 py-1.5">
                   <span className="pixel truncate text-[13px] normal-case">{m.name} — Profile</span>
-                  <span className="flex items-center gap-1.5 text-[12px]">
-                    <span className="h-2.5 w-2.5 rounded-full border border-white bg-[#3fc13f]" aria-hidden="true" />
-                    <span className="pixel normal-case">Online</span>
-                  </span>
                 </div>
                 <div className="flex flex-1 flex-col bg-white p-5 sm:p-6">
                   <div className="flex items-center gap-4">
@@ -52,8 +48,8 @@ export default function Team() {
                       <span className="display text-[34px] text-white [text-shadow:2px_2px_0_#0a1633]">{m.initials}</span>
                     </div>
                     <div>
-                      <span className="holo pixel inline-block rounded-full px-2.5 py-0.5 text-[12px] normal-case">{m.role}</span>
-                      <div className="mt-2 text-[clamp(22px,2vw,28px)] font-[800] leading-tight tracking-[-0.02em]">{m.name}</div>
+                      <span className="pixel block text-[13px] normal-case text-pen">{m.role}</span>
+                      <div className="mt-1 text-[clamp(22px,2vw,28px)] font-[800] leading-tight tracking-[-0.02em]">{m.name}</div>
                     </div>
                   </div>
                   <p className="mt-5 text-[15.5px] leading-relaxed text-ink/80">{m.bio}</p>
@@ -91,7 +87,7 @@ export default function Team() {
           </Figure>
         </div>
       </Section>
-      <FilmStrip />
+      <FilmStrip exclude={['selfie.webp', 'team-meeting.webp', 'roundtable.webp', 'presentation.webp']} />
     </>
   );
 }

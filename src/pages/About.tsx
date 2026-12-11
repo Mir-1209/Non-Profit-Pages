@@ -18,12 +18,12 @@ export default function About() {
         tabs
         title={
           <>
-            We build the lessons that were <Accent>missing.</Accent>
+            Money lessons for students who <Accent>weren&apos;t getting any.</Accent>
           </>
         }
         intro={
           <>
-            Global Capital League (GCL) is a youth-led nonprofit founded by {site.founder} in {site.founded}. We teach young people about money for free, study why people make the choices they do, and create academic opportunities where there were none.
+            Global Capital League (GCL) is a youth-led nonprofit founded by {site.founder} in {site.founded}. We run free money lessons for young people, research how people make money decisions, and organized Tajikistan&apos;s first Economics Olympiad.
           </>
         }
       />
@@ -40,7 +40,7 @@ export default function About() {
             <Window title="mission.txt" bodyClassName="bg-white p-6 sm:p-8">
               <div className="pixel text-[13px] normal-case text-pen">Mission</div>
               <p className="mt-3 text-[clamp(22px,2.1vw,30px)] font-[650] leading-[1.25] tracking-[-0.015em]">
-                Remove the barriers between young people and financial education, using research, lessons adapted to each culture, and youth-led projects.
+                Remove the barriers that keep young people from learning about money, through research, lessons adapted to local culture, and youth-led projects.
               </p>
             </Window>
           </Rise>
@@ -48,7 +48,7 @@ export default function About() {
             <Window title="vision.txt" bodyClassName="bg-white p-6 sm:p-8">
               <div className="pixel text-[13px] normal-case text-pen">Vision</div>
               <p className="mt-3 text-[clamp(22px,2.1vw,30px)] font-[650] leading-[1.25] tracking-[-0.015em]">
-                Every young person can learn how money and economies work, and use that to improve their life and their community.
+                Every young person gets the chance to learn how money and economies work.
               </p>
             </Window>
           </Rise>
@@ -57,7 +57,7 @@ export default function About() {
 
       <Section n="01.2" title="How we work" dark className="py-[clamp(70px,9vw,130px)]">
         <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-          Three rules. <span className="serif text-signal">No exceptions.</span>
+          Our three <span className="serif text-signal">principles.</span>
         </h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {principles.map((p, i) => (
@@ -102,10 +102,10 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
           <div>
             <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-              Workshops end. <Accent>Institutions stay.</Accent>
+              Built to outlast <Accent>any one event.</Accent>
             </h2>
             <p className="mt-8 max-w-[620px] text-[18px] leading-relaxed text-ink/85">
-              Our research, curricula, the Olympiad and the chapter network are designed to keep running after any one event, and after any one team. Young people lead each part, so the next generation inherits something that works.
+              The research program, the curriculum, the Olympiad and the chapter network are meant to keep going after a single event or a single team. Young people run each of them.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Pill href="/research" variant="ink">
@@ -121,7 +121,7 @@ export default function About() {
           </Figure>
         </div>
       </Section>
-      <FilmStrip />
+      <FilmStrip exclude={['secondary-class.webp', 'young-learners.webp', 'school-kids-1.webp', 'classroom-back.webp', 'team-workroom.webp']} />
     </>
   );
 }

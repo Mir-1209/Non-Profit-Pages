@@ -12,6 +12,7 @@ Every word on the website, in the order visitors see it. Edit anything and send 
 ---
 
 ## Menus (every page)
+- **Home hero background:** the end-of-session celebration video, slightly transparent, with a camcorder frame (REC · PLAY · timecode)
 - **Top menu bar:** logo · Home · About ▾ · Olympiad · Team · Get involved · ✉ Contact · ♥ Donate
 - **About ▾ drop-down** (also shown as tabs at the top of these four pages):
   - Who we are — Mission, principles and where we teach
@@ -23,17 +24,17 @@ Every word on the website, in the order visitors see it. Edit anything and send 
 
 ## Photo stories (home page slideshow)
 Edit these in `src/config/gallery.ts` → `stories`. Each has a label, a title and one or two sentences:
-- **Desk by desk** (In class, photo uniform-lesson.webp): Our educators leave the board and walk the rows. Every student works through the exercise, and every question gets an answer.
-- **Starting young** (Primary school, photo young-learners.webp): Money habits form early, so some of our learners are still in primary school. They start with the basics.
-- **Every desk taken** (Secondary school, photo secondary-class.webp): A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.
-- **One room, two flags** (Across borders, photo international-session.webp): Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.
-- **At the whiteboard** (Workshop, photo whiteboard-lesson.webp): Notebooks open, ideas on the board. Small workshops let every student try the problem themselves.
-- **Questions from the front row** (In class, photo boys-class.webp): Scholars on the wall, a full class at the desks, and an educator talking with the room rather than at it.
-- **Every voice at the table** (Team meeting, photo roundtable.webp): Plans are argued out around one table, and everyone in the room gets a say.
-- **A conversation, not a lecture** (Mentoring, photo mentoring.webp): Small groups make it easier to ask the questions nobody raises in front of a full class.
-- **Where lessons are made** (Behind the scenes, photo team-workroom.webp): Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.
-- **Income, explained** (Workshop, photo speaker.webp): A workshop on the types of income. Ideas stick once students can test them against their own lives.
-- **The volunteers** (After the event, photo selfie.webp): GCL runs on volunteers. They are how free lessons reach places other programs skip.
+- **Desk by desk** (In class, photo uniform-lesson.webp): The educator leaves the board and goes from desk to desk, checking each workbook.
+- **Starting young** (Primary school, photo young-learners.webp): Some of our students are still in primary school, so these lessons start with the basics.
+- **Every desk taken** (Secondary school, photo secondary-class.webp): A full secondary-school class. The educator at the front is only a few years older than her students.
+- **Two flags, one table** (Across borders, photo international-session.webp): Kazakh and Tajik flags on the table at one of our international sessions.
+- **At the whiteboard** (Workshop, photo whiteboard-lesson.webp): A small workshop: one whiteboard, one long table, everyone writing.
+- **Front row** (In class, photo boys-class.webp): A class of schoolboys, with portraits of scholars on the wall behind them.
+- **Planning the term** (Team meeting, photo roundtable.webp): The team meets around one table to plan sessions and split up the work.
+- **Three students, one mentor** (Mentoring, photo mentoring.webp): Small groups make it easier to ask the questions nobody asks in front of a full class.
+- **Where lessons get written** (Behind the scenes, photo team-workroom.webp): Laptops, notebooks and a lot of sticky notes. This is where our curriculum is drafted.
+- **Types of income** (Workshop, photo speaker.webp): A workshop on the different ways people earn money.
+- **The volunteers** (After the event, photo selfie.webp): The team that ran the session, once it was over.
 
 All photos get the same soft film filter automatically (warmer, brighter, slightly richer), so photos from different phones look like one set.
 
@@ -43,63 +44,58 @@ Peshraft — **Partner** · UNICEF, IFC, Freedom Bank, IEO — **Engagement**. R
 
 ## Home  (/)
 
-★ Est. 2023 · 3 years
-One of Asia's largest youth-led financial literacy nonprofits
+REC
+▶ PLAY · SP
+end_of_session.wmv
+00:00:00
+
+Global Capital League · since 2023
+
 Money is
 [~~math.~~ → a behavior.]
 We teach it.
 
-Free financial education for young people, taught by young people. We teach how money works and why people decide the way they do.
+Free money lessons for school and university students in 14+ countries, taught by young people and built on our research into how people spend, save and borrow.
 
-See our classrooms
+Inside our classes
 Donate
 Start a chapter
+impact.exe
 2,400+
-young people taught
+students taught
 14+
 countries
 1st
-Economics Olympiad in Tajikistan
+economics olympiad in Tajikistan
 $0
-cost to students
-Desk by desk
-Starting young
-An international session
-Every desk taken
-real
-photos!
+paid by any student
 Partners & engagement
 How we describe these ▸
 Partner: Peshraft. Institutional engagement with UNICEF, IFC, Freedom Bank, IEO — not a formal partnership or endorsement.
-What a GCL lesson looks like.
+Inside our classes.
 
-No stock photos. Every picture here is one of our sessions, and every caption says what is happening in it.
+Photos from our sessions, each with a note on what was happening.
 
-📷 GCL Stories — 1 of 7
-In class
+📷 GCL Stories — 1 of 11
 Story 01 · In class
 Desk by desk
 
-Our educators leave the board and walk the rows. Every student works through the exercise, and every question gets an answer.
+The educator leaves the board and goes from desk to desk, checking each workbook.
 
-end_of_session.wmv — GCL Player
-♪ Students celebrating at the end of a session
 live_workshop.wmv — GCL Player
 ♪ A GCL workshop in progress
 young_learner.wmv — GCL Player
 ♪ A young student following a session
-Why we teach behavior
+Why behavior
 — section 01
 Knowing
 ≠
 doing.
 
-You can know exactly how interest works and still borrow badly. So we teach the facts and the habits, biases and pressures around them.
+Plenty of people know how interest works and still take on debt they can't afford. So our lessons cover the habits and pressures behind money decisions as well as the facts.
 
 decision.txt — Notepad
-// what actually drives a money decision
-Decision
-=
+// what goes into a money decision
 knowledge
 +
 cognitive biases
@@ -134,85 +130,50 @@ Removed ✓ Places without schools, teachers or resources for economics
 Removing barriers…
 100%
 … nothing.
-Installation complete. That is the whole mission: financial education without barriers.
-What we do
+Done. Financial education without barriers: that's the mission.
+What we run
 — section 02
-Four programs. One goal.
+Four programs, one mission.
+C:\GCL\Economics Olympiad
+Economics Olympiad
+We organized Tajikistan's first. Now we want to help start more.
+Open ▶
 C:\GCL\Free lessons
 Free lessons
-Classes in schools and communities, including remote regions. Students never pay.
+Classes in schools and communities, including remote regions. Students pay nothing.
 Open ▶
 C:\GCL\Research
 Research
-We study the biases and habits behind money choices, then teach with what we find.
-Open ▶
-C:\GCL\Economics Olympiad
-🏆 Achievement unlocked
-Economics Olympiad
-We organized Tajikistan's first. Next: countries that still have none.
+Why people make the money choices they do. The findings go into our lessons.
 Open ▶
 C:\GCL\Chapters
 Chapters
-Students open GCL chapters in their own cities. Ten attendees is enough to start.
+Student-run GCL groups. Ten people at a first event is enough to start one.
 Open ▶
 Youth-led
 — section 03
-Young people are [~~beneficiaries.~~ → leaders.]
+Young people are
+[~~beneficiaries.~~ → leaders.]
 
-Our leadership team is young. So are the people who teach, research, write the curriculum and run the chapters.
+GCL's leadership team is made up of young people. Students teach the classes, write the curriculum and run the chapters.
 
 Meet the team
 Volunteer
-Volunteers after class
+Planning session
+Team meeting
+Small-group work
 At the front of the room
-Workshop in progress
-First lessons on money
-From the back row
-Every seat taken
-The full album. 17 photos and counting
-📁
-My Pictures — Impact
-C:\GCL\My Pictures\Impact
-Large icons
-Thumbnails
-Picture tasks
-▶ View as a slideshow
-✉ Send us your photos
-Details
-17 pictures from GCL sessions
-Every photo is a real classroom, workshop or team moment.
-Desk by desk
-Starting young
-Every desk taken
-An international session
-Where lessons are made
-Teaching the types of income
-Secondary school session
-The team after an event
-A full classroom
-Volunteers after class
-Workshop in progress
-First lessons on money
 Learning online
-At the front of the room
-Classroom outreach
-From the back row
-Every seat taken
-+
-More photos coming soon
-17 objects
-Click any picture to open it
 New Connection Wizard
-Step 1 of 1
 How would you like to help?
 Donate
-Keep lessons free
+Keeps lessons free
 Volunteer
 Teach, research or build
 Partner
 For institutions
 Start a chapter
-Bring GCL to your city
+In your school or city
 Questions? globalcapitalleague@gmail.com
 All the ways to help
 
@@ -226,24 +187,24 @@ Who we are
 Research
 Chapters
 Press
-We build the lessons that were missing.
-Global Capital League (GCL) is a youth-led nonprofit founded by Mirzo Abdulloev in 2023. We teach young people about money for free, study why people make the choices they do, and create academic opportunities where there were none.
+Money lessons for students who weren't getting any.
+Global Capital League (GCL) is a youth-led nonprofit founded by Mirzo Abdulloev in 2023. We run free money lessons for young people, research how people make money decisions, and organized Tajikistan's first Economics Olympiad.
 A secondary-school class during a GCL session.
 Mission and vision
 — section 01.1
 mission.txt
 Mission
 
-Remove the barriers between young people and financial education, using research, lessons adapted to each culture, and youth-led projects.
+Remove the barriers that keep young people from learning about money, through research, lessons adapted to local culture, and youth-led projects.
 
 vision.txt
 Vision
 
-Every young person can learn how money and economies work, and use that to improve their life and their community.
+Every young person gets the chance to learn how money and economies work.
 
 How we work
 — section 01.2
-Three rules. No exceptions.
+Our three principles.
 1
 Financial education must be accessible.
 
@@ -273,9 +234,9 @@ First lessons on money
 From the back row
 Built to last
 — section 01.4
-Workshops end. Institutions stay.
+Built to outlast any one event.
 
-Our research, curricula, the Olympiad and the chapter network are designed to keep running after any one event, and after any one team. Young people lead each part, so the next generation inherits something that works.
+The research program, the curriculum, the Olympiad and the chapter network are meant to keep going after a single event or a single team. Young people run each of them.
 
 Our research
 Meet the team
@@ -296,7 +257,7 @@ That is our research question. We study cognitive biases, logical fallacies and 
 Try the experiment
 What we study
 — section 02.1
-Six areas. One question.
+What we study.
 research_areas.xls
 	A · Code	B · Area	C · What we look at
 1	R-01	Cognitive biases	How biases shape perceptions of financial risk and opportunity.
@@ -311,7 +272,7 @@ One curriculum for [~~everyone.~~ → every culture.]
 
 Saving, borrowing and family money mean different things in different places. A lesson that works in one country can fail in the next, so we adapt each one to the culture it is taught in.
 
-Learning online
+Presenting a project
 EXHIBIT A — TRY IT YOURSELF
 Your brain on money.
 
@@ -369,7 +330,7 @@ The next Olympiad could be [~~nowhere.~~ → in your country.]
 We plan to help start or support economics olympiads in more countries where students have few academic opportunities in economics and finance. If that sounds like yours, talk to us.
 
 Bring an Olympiad to your country
-Classroom outreach
+Questions from the front row
 
 ---
 
@@ -386,7 +347,7 @@ Chapters are local GCL groups run by students. Each one teaches its own communit
 Start a chapter
 What members do
 — section 03.1
-Real work, real responsibility.
+What members do.
 member_tasks.txt
 Financial literacy education and community outreach
 Behavioral finance research
@@ -396,7 +357,7 @@ International collaboration
 Local nonprofit leadership
 New academic initiatives
 Volunteers after class
-The team after an event
+Small-group work
 Start a chapter
 — section 03.2
 One room. Ten people. A chapter.
@@ -423,12 +384,10 @@ Go live
 
 Your chapter is officially recognized and joins the network. You become its Chapter Founder.
 
-Title
 Chapter Founder
 
 A permanent title for whoever opens a chapter.
 
-Title
 Chapter Reviver
 
 A chapter with no verified event for six months goes dormant. Whoever revives it with a new event earns this title.
@@ -441,12 +400,11 @@ Apply to start a chapter
 
 Team — Global Capital League
 gcl://team
-Young people, running an institution.
-Five people lead GCL's strategy, operations, technology, curriculum and chapters. Many more teach and research alongside them.
+The people running GCL.
+Five people lead GCL. Many more teach, research and run chapters with them.
 Leadership
 — section 05.1
 Mirzo Abdulloev — Profile
-Online
 MA
 Founder
 Mirzo Abdulloev
@@ -454,7 +412,6 @@ Mirzo Abdulloev
 Established the organization's institutional vision and leads its overarching mission of expanding access to financial and economic education.
 
 Madina Ghulomova — Profile
-Online
 MG
 Chief Technology Officer
 Madina Ghulomova
@@ -462,7 +419,6 @@ Madina Ghulomova
 Leads GCL's technological direction and the digital infrastructure behind its educational and institutional work.
 
 Shabnam Jumaeva — Profile
-Online
 SJ
 Chief Operating Officer
 Shabnam Jumaeva
@@ -470,7 +426,6 @@ Shabnam Jumaeva
 Runs organizational operations and internal coordination, and implements institutional initiatives.
 
 Abdulmusavvir — Profile
-Online
 A
 Head of Curriculum
 Abdulmusavvir
@@ -478,7 +433,6 @@ Abdulmusavvir
 Develops the curriculum and instructional content, and builds GCL's educational philosophy into every learning resource.
 
 Nasima — Profile
-Online
 N
 Chapter Director
 Nasima
@@ -490,7 +444,12 @@ You? — New profile
 Educators, researchers, chapter leads and volunteers make up the rest of GCL. There is room for you.
 
 Join the team
-The team after an event.
+At work
+— section 05.2
+Team meeting
+Every voice at the table
+The team after an event
+Presenting a project
 
 ---
 
@@ -582,8 +541,16 @@ Picture tasks
 ▶ View as a slideshow
 ✉ Send us your photos
 Details
-17 pictures from GCL sessions
+25 pictures from GCL sessions
 Every photo is a real classroom, workshop or team moment.
+At the whiteboard
+Questions from the front row
+Planning session
+Every voice at the table
+A conversation, not a lecture
+Team meeting
+Presenting a project
+Small-group work
 Desk by desk
 Starting young
 Every desk taken
@@ -603,7 +570,7 @@ From the back row
 Every seat taken
 +
 More photos coming soon
-17 objects
+25 objects
 Click any picture to open it
 Brand assets
 — section 04.7
@@ -619,7 +586,7 @@ globalcapitalleague@gmail.com
 
 Get involved — Global Capital League
 gcl://get-involved
-Help write the next line.
+Help us reach more students.
 Volunteers build GCL and supporters keep it free. Pick how you'd like to help.
 01
 Donate
@@ -633,6 +600,9 @@ For schools, charities, development and financial institutions.
 04
 Found
 Start a chapter at your school, university or city.
+A conversation, not a lecture
+Small-group work
+Every voice at the table
 Where support goes
 — section 07.1
 Ⓘ NOTE
@@ -749,7 +719,7 @@ Giving young people the opportunity to shape the world.
 Support the mission
 Get involved
 
-A youth-led nonprofit teaching young people about money, for free. Founded by Mirzo Abdulloev in 2023.
+A youth-led nonprofit. Free financial education for young people.
 
 CONTACT
 globalcapitalleague@gmail.com

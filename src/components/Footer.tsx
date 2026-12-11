@@ -39,9 +39,7 @@ export function Footer() {
       <div className="gutter grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.6fr_0.6fr]">
         <div>
           <img data-raw src={logoImg} alt={site.name} width={720} height={278} loading="lazy" className="h-auto w-full max-w-[420px]" />
-          <p className="mt-6 max-w-[440px] text-[15px] leading-relaxed text-paper/65">
-            A youth-led nonprofit teaching young people about money, for free. Founded by {site.founder} in {site.founded}.
-          </p>
+          <p className="mt-6 max-w-[440px] text-[15px] leading-relaxed text-paper/65">A youth-led nonprofit. Free financial education for young people.</p>
         </div>
         <div>
           <div className="mono mb-4 text-paper/45">Contact</div>
