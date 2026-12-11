@@ -240,7 +240,7 @@ function Problem() {
 /* ═══ 5 · What we do ═════════════════════════════════════════════════ */
 const PROGRAMS: { href: string; icon: IconName; t: string; d: string; img: string; badge?: string }[] = [
   { href: '/about#reach', icon: 'heart', t: 'Free lessons', d: 'Classes in schools and communities, including remote regions. Students never pay.', img: 'school-kids-3.webp' },
-  { href: '/research', icon: 'doc', t: 'Research', d: 'We study the biases and habits behind money choices, then teach with what we find.', img: 'laptop-student.webp' },
+  { href: '/research', icon: 'doc', t: 'Research', d: 'We study the biases and habits behind money choices, then teach with what we find.', img: 'whiteboard-lesson.webp' },
   { href: '/olympiad', icon: 'trophy', t: 'Economics Olympiad', d: "We organized Tajikistan's first. Next: countries that still have none.", img: 'school-panorama-1.webp', badge: 'Achievement unlocked' },
   { href: '/chapters', icon: 'globe', t: 'Chapters', d: 'Students open GCL chapters in their own cities. Ten attendees is enough to start.', img: 'trio.webp' },
 ];
@@ -304,7 +304,7 @@ function Youth() {
       </div>
       <PolaroidWall
         className="mt-14"
-        list={[photo('trio.webp'), photo('session-wide.webp'), photo('room-wide.webp'), photo('team-meeting.webp'), photo('small-group.webp'), photo('school-panorama-2.webp')]}
+        list={[photo('trio.webp'), photo('session-wide.webp'), photo('strategy-table.webp'), photo('team-meeting.webp'), photo('small-group.webp'), photo('school-panorama-2.webp')]}
       />
     </Section>
   );

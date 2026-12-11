@@ -27,6 +27,8 @@ Edit these in `src/config/gallery.ts` → `stories`. Each has a label, a title a
 - **Starting young** (Primary school, photo young-learners.webp): Money habits form early, so some of our learners are still in primary school. They start with the basics.
 - **Every desk taken** (Secondary school, photo secondary-class.webp): A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.
 - **One room, two flags** (Across borders, photo international-session.webp): Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.
+- **At the whiteboard** (Workshop, photo whiteboard-lesson.webp): Notebooks open, ideas on the board. Small workshops let every student try the problem themselves.
+- **Questions from the front row** (In class, photo boys-class.webp): Scholars on the wall, a full class at the desks, and an educator talking with the room rather than at it.
 - **Every voice at the table** (Team meeting, photo roundtable.webp): Plans are argued out around one table, and everyone in the room gets a say.
 - **A conversation, not a lecture** (Mentoring, photo mentoring.webp): Small groups make it easier to ask the questions nobody raises in front of a full class.
 - **Where lessons are made** (Behind the scenes, photo team-workroom.webp): Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.

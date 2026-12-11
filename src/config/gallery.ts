@@ -7,6 +7,9 @@
  * name. Photos without an entry still appear, with a default caption.
  */
 const captions: Record<string, { caption: string; alt: string }> = {
+  'whiteboard-lesson.webp': { caption: 'At the whiteboard', alt: 'A GCL educator writing on a whiteboard while students take notes at a long table' },
+  'boys-class.webp': { caption: 'Questions from the front row', alt: 'A GCL educator talking with a class of schoolboys in uniform, portraits of scholars on the wall' },
+  'strategy-table.webp': { caption: 'Planning session', alt: 'Young GCL members around a table with laptops, one of them making a point' },
   'roundtable.webp': { caption: 'Every voice at the table', alt: 'GCL team members around a table while one of them explains an idea' },
   'mentoring.webp': { caption: 'A conversation, not a lecture', alt: 'A GCL mentor talking with three students seated on wooden benches' },
   'team-meeting.webp': { caption: 'Team meeting', alt: 'Young GCL members around a meeting table with laptops and notebooks' },
@@ -67,6 +70,8 @@ export const stories: { file: string; kicker: string; title: string; text: strin
   { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Money habits form early, so some of our learners are still in primary school. They start with the basics.' },
   { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.' },
   { file: 'international-session.webp', kicker: 'Across borders', title: 'One room, two flags', text: 'Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.' },
+  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'At the whiteboard', text: 'Notebooks open, ideas on the board. Small workshops let every student try the problem themselves.' },
+  { file: 'boys-class.webp', kicker: 'In class', title: 'Questions from the front row', text: 'Scholars on the wall, a full class at the desks, and an educator talking with the room rather than at it.' },
   { file: 'roundtable.webp', kicker: 'Team meeting', title: 'Every voice at the table', text: 'Plans are argued out around one table, and everyone in the room gets a say.' },
   { file: 'mentoring.webp', kicker: 'Mentoring', title: 'A conversation, not a lecture', text: 'Small groups make it easier to ask the questions nobody raises in front of a full class.' },
   { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons are made', text: 'Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.' },

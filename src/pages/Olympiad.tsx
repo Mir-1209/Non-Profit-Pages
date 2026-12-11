@@ -15,7 +15,7 @@ const RECORD = [
 export default function Olympiad() {
   usePageMeta('Economics Olympiad', "Global Capital League organized Tajikistan's first Economics Olympiad.");
   const hero = photo('school-panorama-1.webp');
-  const side = photo('school-kids-2.webp');
+  const side = photo('boys-class.webp');
 
   return (
     <>
