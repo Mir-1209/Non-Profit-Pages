@@ -34,7 +34,7 @@ export default function Chapters() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
             <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-              Real work, <Accent>real responsibility.</Accent>
+              What members <Accent>do.</Accent>
             </h2>
             <Window title="member_tasks.txt" className="mt-8" bodyClassName="bg-white p-2">
               <ul>
@@ -80,7 +80,6 @@ export default function Chapters() {
             ['Chapter Reviver', 'A chapter with no verified event for six months goes dormant. Whoever revives it with a new event earns this title.'],
           ].map(([t, d]) => (
             <div key={t} className="flex items-start gap-4 rounded-[10px] border-2 border-paper/20 p-6">
-              <span className="holo pixel shrink-0 rounded-full px-3 py-1 text-[12px] normal-case text-ink">Title</span>
               <div>
                 <div className="serif text-[clamp(28px,2.8vw,42px)] leading-none text-signal">{t}</div>
                 <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-paper/70">{d}</p>
@@ -94,7 +93,7 @@ export default function Chapters() {
           </Pill>
         </div>
       </Section>
-      <FilmStrip />
+      <FilmStrip exclude={['trio.webp', 'small-group.webp']} />
     </>
   );
 }

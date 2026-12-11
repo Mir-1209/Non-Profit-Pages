@@ -79,7 +79,7 @@ export default function Olympiad() {
           </Figure>
         </div>
       </Section>
-      <FilmStrip />
+      <FilmStrip exclude={['school-panorama-1.webp', 'boys-class.webp']} />
     </>
   );
 }

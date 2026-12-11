@@ -99,7 +99,7 @@ export function Barriers() {
                   …<span className="serif text-pink"> nothing.</span>
                 </span>
                 <span className="max-w-[360px] text-[14px] leading-relaxed text-mute">
-                  Installation complete. That is the whole mission: financial education without barriers.
+                  Done. Financial education without barriers: that&apos;s the mission.
                 </span>
               </motion.div>
             </div>

@@ -212,21 +212,27 @@ export function PhotoWindow({
 }
 
 /* ─── Endless film strip of every photo ─────────────────────────── */
-export function FilmStrip({ speed = 80 }: { speed?: number }) {
+export function FilmStrip({ speed = 80, exclude = [] }: { speed?: number; exclude?: string[] }) {
+  // Skip the photos the page already shows, and tint each frame so the strip
+  // reads as a pattern rather than a repeat: blue, pink, lime, lilac…
+  const list = photos.filter((p) => !exclude.includes(p.file));
+  const tints = ['bg-pen', 'bg-pink', 'bg-[#4aa82a]', 'bg-[#7d5cff]'];
   return (
     <div className="border-y-4 border-ink bg-ink py-3">
       <Marquee speed={speed}>
-        {photos.map((p) => (
+        {list.map((p, i) => (
           <div key={p.file} className="mr-3 shrink-0 bg-ink px-1">
             <div className="mb-1.5 flex gap-2" aria-hidden="true">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <span key={i} className="h-2 w-3 rounded-[1px] bg-paper/80" />
+              {Array.from({ length: 9 }).map((_, k) => (
+                <span key={k} className="h-2 w-3 rounded-[1px] bg-paper/80" />
               ))}
             </div>
-            <img src={p.src} alt="" loading="lazy" className="h-[150px] w-[220px] object-cover sm:h-[190px] sm:w-[280px]" />
+            <div className={`group overflow-hidden ${tints[i % tints.length]}`}>
+              <img src={p.src} alt="" loading="lazy" className="h-[130px] w-[190px] object-cover opacity-90 mix-blend-luminosity sm:h-[160px] sm:w-[240px]" />
+            </div>
             <div className="mt-1.5 flex gap-2" aria-hidden="true">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <span key={i} className="h-2 w-3 rounded-[1px] bg-paper/80" />
+              {Array.from({ length: 9 }).map((_, k) => (
+                <span key={k} className="h-2 w-3 rounded-[1px] bg-paper/80" />
               ))}
             </div>
           </div>
@@ -318,7 +324,6 @@ export function PhotoStories() {
                 transition={{ duration: 0.9, ease: EASE }}
               />
             </AnimatePresence>
-            <span className="holo pixel absolute left-3 top-3 -rotate-2 rounded-full px-3 py-1 text-[13px] normal-case text-ink shadow-[3px_3px_0_#0a1633]">{s.kicker}</span>
             <span className="pixel absolute bottom-3 right-3 rounded-[4px] bg-ink/75 px-2 py-1 text-[12px] normal-case text-white opacity-0 transition-opacity group-hover:opacity-100">
               ⤢ full size
             </span>

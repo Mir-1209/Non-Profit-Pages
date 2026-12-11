@@ -66,15 +66,15 @@ export function photo(file: string): Photo {
  * Edit freely; keep each line to something a visitor can see in the photo.
  */
 export const stories: { file: string; kicker: string; title: string; text: string }[] = [
-  { file: 'uniform-lesson.webp', kicker: 'In class', title: 'Desk by desk', text: 'Our educators leave the board and walk the rows. Every student works through the exercise, and every question gets an answer.' },
-  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Money habits form early, so some of our learners are still in primary school. They start with the basics.' },
-  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.' },
-  { file: 'international-session.webp', kicker: 'Across borders', title: 'One room, two flags', text: 'Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.' },
-  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'At the whiteboard', text: 'Notebooks open, ideas on the board. Small workshops let every student try the problem themselves.' },
-  { file: 'boys-class.webp', kicker: 'In class', title: 'Questions from the front row', text: 'Scholars on the wall, a full class at the desks, and an educator talking with the room rather than at it.' },
-  { file: 'roundtable.webp', kicker: 'Team meeting', title: 'Every voice at the table', text: 'Plans are argued out around one table, and everyone in the room gets a say.' },
-  { file: 'mentoring.webp', kicker: 'Mentoring', title: 'A conversation, not a lecture', text: 'Small groups make it easier to ask the questions nobody raises in front of a full class.' },
-  { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons are made', text: 'Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.' },
-  { file: 'speaker.webp', kicker: 'Workshop', title: 'Income, explained', text: 'A workshop on the types of income. Ideas stick once students can test them against their own lives.' },
-  { file: 'selfie.webp', kicker: 'After the event', title: 'The volunteers', text: 'GCL runs on volunteers. They are how free lessons reach places other programs skip.' },
+  { file: 'uniform-lesson.webp', kicker: 'In class', title: 'Desk by desk', text: 'The educator leaves the board and goes from desk to desk, checking each workbook.' },
+  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Some of our students are still in primary school, so these lessons start with the basics.' },
+  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full secondary-school class. The educator at the front is only a few years older than her students.' },
+  { file: 'international-session.webp', kicker: 'Across borders', title: 'Two flags, one table', text: 'Kazakh and Tajik flags on the table at one of our international sessions.' },
+  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'At the whiteboard', text: 'A small workshop: one whiteboard, one long table, everyone writing.' },
+  { file: 'boys-class.webp', kicker: 'In class', title: 'Front row', text: 'A class of schoolboys, with portraits of scholars on the wall behind them.' },
+  { file: 'roundtable.webp', kicker: 'Team meeting', title: 'Planning the term', text: 'The team meets around one table to plan sessions and split up the work.' },
+  { file: 'mentoring.webp', kicker: 'Mentoring', title: 'Three students, one mentor', text: 'Small groups make it easier to ask the questions nobody asks in front of a full class.' },
+  { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons get written', text: 'Laptops, notebooks and a lot of sticky notes. This is where our curriculum is drafted.' },
+  { file: 'speaker.webp', kicker: 'Workshop', title: 'Types of income', text: 'A workshop on the different ways people earn money.' },
+  { file: 'selfie.webp', kicker: 'After the event', title: 'The volunteers', text: 'The team that ran the session, once it was over.' },
 ];

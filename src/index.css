@@ -504,6 +504,62 @@ video {
   border-radius: 10px;
   box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgb(10 22 51 / 0.25);
 }
+
+/* ─── Round three: camcorder hero, scanlines, chrome waves ─────────── */
+
+/* CRT scanlines laid over video */
+.scanlines {
+  background: repeating-linear-gradient(180deg, rgb(10 22 51 / 0.08) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* Camcorder viewfinder brackets */
+.viewfinder::before,
+.viewfinder::after,
+.viewfinder > .vf-b::before,
+.viewfinder > .vf-b::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: rgb(255 255 255 / 0.9);
+  border-style: solid;
+  filter: drop-shadow(0 0 2px rgb(10 22 51 / 0.5));
+}
+.viewfinder::before { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.viewfinder::after { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.viewfinder > .vf-b::before { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.viewfinder > .vf-b::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+.hud {
+  font-family: var(--font-pixel);
+  color: #fff;
+  text-shadow: 0 0 6px rgb(10 22 51 / 0.7), 1px 1px 0 rgb(10 22 51 / 0.6);
+  letter-spacing: 0.08em;
+}
+
+/* Iridescent outline for featured windows */
+.holo-frame {
+  position: relative;
+}
+.holo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #ffd6f5, #c9b8ff, #a8e8ff, #c8ffd9, #fff6b0, #ffd6f5, #c9b8ff);
+  background-size: 200% 100%;
+  animation: holo 6s linear infinite;
+  z-index: -1;
+  border: 2px solid var(--color-ink);
+}
+
+/* Chrome wave between sections */
+.wave {
+  display: block;
+  width: 100%;
+  height: 46px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

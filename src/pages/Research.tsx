@@ -32,7 +32,7 @@ export default function Research() {
 
       <Section n="02.1" title="What we study" className="py-[clamp(60px,8vw,110px)]">
         <h2 className="display max-w-[1000px] text-[clamp(40px,5.2vw,88px)]">
-          Six areas. <Accent>One question.</Accent>
+          What we <Accent>study.</Accent>
         </h2>
         <Rise className="mt-10">
           <Window title="research_areas.xls" bodyClassName="overflow-x-auto bg-white">
@@ -92,7 +92,7 @@ export default function Research() {
           </Pill>
         </div>
       </Section>
-      <FilmStrip />
+      <FilmStrip exclude={['presentation.webp']} />
     </>
   );
 }

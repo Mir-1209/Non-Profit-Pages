@@ -24,7 +24,7 @@ export default function GetInvolved() {
         label="Get involved"
         title={
           <>
-            Help write <Accent>the next line.</Accent>
+            Help us reach <Accent>more students.</Accent>
           </>
         }
         intro="Volunteers build GCL and supporters keep it free. Pick how you'd like to help."
