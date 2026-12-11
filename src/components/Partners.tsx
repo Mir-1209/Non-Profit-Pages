@@ -20,7 +20,7 @@ function Plate({ r }: { r: (typeof relationships)[number] }) {
   return (
     <div className="plate mr-4 flex h-[64px] shrink-0 items-center gap-3 px-5">
       {logo ? (
-        <img src={logo} alt={r.name} className="h-9 w-auto max-w-[150px] object-contain" />
+        <img data-raw src={logo} alt={r.name} className="h-9 w-auto max-w-[150px] object-contain" />
       ) : (
         <span className="display text-[24px] leading-none tracking-[-0.03em] text-ink">{r.name}</span>
       )}

@@ -27,9 +27,13 @@ Edit these in `src/config/gallery.ts` → `stories`. Each has a label, a title a
 - **Starting young** (Primary school, photo young-learners.webp): Money habits form early, so some of our learners are still in primary school. They start with the basics.
 - **Every desk taken** (Secondary school, photo secondary-class.webp): A full class, taught by someone only a few years older than the students. That closeness is the point: peers listen to peers.
 - **One room, two flags** (Across borders, photo international-session.webp): Kazakh and Tajik flags on the same table. The lessons travel between countries, and we adapt them to each one.
+- **Every voice at the table** (Team meeting, photo roundtable.webp): Plans are argued out around one table, and everyone in the room gets a say.
+- **A conversation, not a lecture** (Mentoring, photo mentoring.webp): Small groups make it easier to ask the questions nobody raises in front of a full class.
 - **Where lessons are made** (Behind the scenes, photo team-workroom.webp): Laptops, notebooks, sticky notes. Young people write the curriculum, plan the sessions and run the organization.
 - **Income, explained** (Workshop, photo speaker.webp): A workshop on the types of income. Ideas stick once students can test them against their own lives.
 - **The volunteers** (After the event, photo selfie.webp): GCL runs on volunteers. They are how free lessons reach places other programs skip.
+
+All photos get the same soft film filter automatically (warmer, brighter, slightly richer), so photos from different phones look like one set.
 
 ## Partner slider (home page hero)
 Peshraft — **Partner** · UNICEF, IFC, Freedom Bank, IEO — **Engagement**. Real logos can be added to `src/assets/partners/` (see the README there); until then, names are shown.

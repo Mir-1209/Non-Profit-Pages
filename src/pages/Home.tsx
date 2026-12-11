@@ -304,7 +304,7 @@ function Youth() {
       </div>
       <PolaroidWall
         className="mt-14"
-        list={[photo('trio.webp'), photo('session-wide.webp'), photo('room-wide.webp'), photo('school-kids-1.webp'), photo('classroom-back.webp'), photo('school-panorama-2.webp')]}
+        list={[photo('trio.webp'), photo('session-wide.webp'), photo('room-wide.webp'), photo('team-meeting.webp'), photo('small-group.webp'), photo('school-panorama-2.webp')]}
       />
     </Section>
   );

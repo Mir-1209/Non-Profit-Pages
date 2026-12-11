@@ -139,7 +139,7 @@ export function Nav() {
       <header className="win-title fixed inset-x-0 top-0 z-[70] border-b-2 border-[#0b3a9e]">
         <div className="gutter flex h-[60px] items-center gap-3">
           <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center rounded-[8px] bg-ink px-2.5 py-1.5 shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)]">
-            <img src={logoImg} alt={site.name} width={720} height={278} className="h-[30px] w-auto" />
+            <img data-raw src={logoImg} alt={site.name} width={720} height={278} className="h-[30px] w-auto" />
           </Link>
 
           <nav aria-label="Main" className="ml-2 hidden items-center gap-1 lg:flex">
@@ -233,7 +233,7 @@ export function Nav() {
             >
               <div className="win-title flex items-center justify-between gap-3 px-3 py-2.5">
                 <span className="rounded-[6px] bg-ink px-2 py-1">
-                  <img src={logoImg} alt="" className="h-7 w-auto" />
+                  <img data-raw src={logoImg} alt="" className="h-7 w-auto" />
                 </span>
                 <button type="button" onClick={() => setOpen(false)} className="win-btn close" aria-label="Close menu">
                   ×

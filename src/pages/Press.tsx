@@ -170,7 +170,7 @@ export default function Press() {
       <Section n="04.7" title="Brand assets" dark className="py-[clamp(70px,9vw,120px)]">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div className="border border-paper/20 p-10">
-            <img src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="mx-auto h-auto w-full max-w-[420px]" />
+            <img data-raw src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="mx-auto h-auto w-full max-w-[420px]" />
           </div>
           <div>
             <p className="text-[18px] leading-relaxed text-paper/75">

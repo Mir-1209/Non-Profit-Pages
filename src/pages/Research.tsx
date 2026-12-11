@@ -9,7 +9,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Research() {
   usePageMeta('Research', 'Behavioral finance research at Global Capital League: cognitive biases, logical fallacies, culture and money decisions.');
-  const img = photo('laptop-student.webp');
+  const img = photo('presentation.webp');
 
   return (
     <>

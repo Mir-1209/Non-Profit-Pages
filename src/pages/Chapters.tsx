@@ -51,8 +51,8 @@ export default function Chapters() {
             <Figure n={1} caption={photo('trio.webp').caption}>
               <img src={photo('trio.webp').src} alt={photo('trio.webp').alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
             </Figure>
-            <Figure n={2} caption={photo('selfie.webp').caption} className="mt-12">
-              <img src={photo('selfie.webp').src} alt={photo('selfie.webp').alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+            <Figure n={2} caption={photo('small-group.webp').caption} className="mt-12">
+              <img src={photo('small-group.webp').src} alt={photo('small-group.webp').alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
             </Figure>
           </div>
         </div>

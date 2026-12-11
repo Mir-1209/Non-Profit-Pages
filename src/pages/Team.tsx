@@ -17,6 +17,9 @@ const AVATAR_BG = [
 export default function Team() {
   usePageMeta('Team', 'The youth leadership team of Global Capital League, led by founder Mirzo Abdulloev.');
   const group = photo('selfie.webp');
+  const meeting = photo('team-meeting.webp');
+  const table = photo('roundtable.webp');
+  const present = photo('presentation.webp');
 
   return (
     <>
@@ -72,11 +75,22 @@ export default function Team() {
         </ul>
       </Section>
 
-      <section className="gutter pb-[clamp(70px,9vw,120px)]">
-        <Figure n={1} caption={`${group.caption}.`}>
-          <img src={group.src} alt={group.alt} loading="lazy" className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
-        </Figure>
-      </section>
+      <Section n="05.2" title="At work" className="pb-[clamp(70px,9vw,120px)] pt-4">
+        <div className="grid gap-5 md:grid-cols-3">
+          <Figure n={1} caption={meeting.caption} className="md:col-span-2">
+            <img src={meeting.src} alt={meeting.alt} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+          </Figure>
+          <Figure n={2} caption={table.caption}>
+            <img src={table.src} alt={table.alt} loading="lazy" className="aspect-[16/9] w-full object-cover md:aspect-[8/9]" />
+          </Figure>
+          <Figure n={3} caption={group.caption}>
+            <img src={group.src} alt={group.alt} loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[8/7]" />
+          </Figure>
+          <Figure n={4} caption={present.caption} className="md:col-span-2">
+            <img src={present.src} alt={present.alt} loading="lazy" className="aspect-[4/3] w-full object-cover object-[50%_40%] md:aspect-[16/7]" />
+          </Figure>
+        </div>
+      </Section>
       <FilmStrip />
     </>
   );

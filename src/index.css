@@ -73,7 +73,16 @@
   --aqua: linear-gradient(180deg, #b8e6ff 0%, #5cc0ff 45%, #1f8cf0 52%, #4fb6ff 100%);
   --title: linear-gradient(180deg, #4f9dff 0%, #1d63e6 45%, #0b47c7 55%, #2a74f0 100%);
   --sky: linear-gradient(180deg, #7fc4ff 0%, #b9dcff 45%, #e8f2ff 100%);
+  /* One shared "film" grade so photos from different phones and rooms look
+     like one set: a touch warmer, brighter and richer, slightly faded blacks. */
+  --photo-fx: sepia(0.14) saturate(1.18) contrast(1.06) brightness(1.04) hue-rotate(-6deg);
   color-scheme: light;
+}
+
+/* Every photo and video on the site gets the grade. Logos opt out with data-raw. */
+main img:not([data-raw]),
+main video {
+  filter: var(--photo-fx);
 }
 
 html {

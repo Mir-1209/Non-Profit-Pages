@@ -1,5 +1,7 @@
 import { Link } from 'wouter';
 import { Accent, PageHero } from '../components/PageHero';
+import { PolaroidWall } from '../components/Photos';
+import { photo } from '../config/gallery';
 import { Arrow, Check, Section, Strike } from '../components/primitives';
 import { priorities } from '../config/content';
 import { applyHref, donateHref, mailto, site } from '../config/site';
@@ -56,6 +58,10 @@ export default function GetInvolved() {
             );
           })}
         </ul>
+      </section>
+
+      <section className="gutter pb-[clamp(60px,8vw,110px)]">
+        <PolaroidWall list={[photo('mentoring.webp'), photo('small-group.webp'), photo('roundtable.webp')]} />
       </section>
 
       <Section n="07.1" title="Where support goes" className="grid-paper py-[clamp(70px,9vw,120px)]" margin="These are plans, not results yet. Boxes get ticked when the work is done.">
