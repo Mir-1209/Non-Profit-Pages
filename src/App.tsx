@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import { Footer } from './components/Footer';
-import { Helper } from './components/Helper';
 import { Nav } from './components/Nav';
 import { EASE_IN_OUT } from './components/primitives';
 import { SmoothScroll, useLenis } from './lib/smooth';
@@ -69,7 +68,7 @@ function Routes() {
         {/* Curtain that wipes across on every route change */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[80] bg-ink"
+          className="pointer-events-none fixed inset-0 z-[80] bg-black"
           variants={{
             initial: { clipPath: 'inset(0 0 0 0)' },
             enter: { clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.75, ease: EASE_IN_OUT, delay: 0.05 } },
@@ -77,7 +76,7 @@ function Routes() {
           }}
         />
         <main id="main">
-          <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+          <Suspense fallback={<div className="min-h-screen bg-void" />}>
             <Switch location={location}>
               <Route path="/" component={Home} />
               <Route path="/about" component={About} />
@@ -105,7 +104,6 @@ export default function App() {
       <SmoothScroll>
         <Nav />
         <Routes />
-        <Helper />
       </SmoothScroll>
     </WouterRouter>
   );

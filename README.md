@@ -49,15 +49,16 @@ Every push to `main` redeploys the live site; other branches get preview links.
 - **Social links:** fill in any of `social.instagram`, `linkedin`, `telegram`, `youtube`, `tiktok`. Empty ones are hidden.
 - **Domain:** the site uses `https://gcl-tm67.vercel.app`. If you connect a custom domain, change `site.url` and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
-## Design — "GCL OS"
+## Design — "Phosphor"
 
-A friendly early-2000s desktop (Y2K), built to stay easy to read and easy to navigate:
-- **Navigation:** a glossy blue menu bar (Home · About ▾ · Olympiad · Team · Get involved · Donate). About opens a drop-down with **Who we are, Research, Chapters and Press**, which also appear as property-sheet tabs at the top of those pages. On phones, the Menu button and the taskbar's Start menu list every page.
-- **Hero:** chrome headline "Money is ~~math~~ a behavior. We teach it.", draggable photo windows, LCD impact counters, clouds, bubbles and a hill — and a **sliding partner strip** (Peshraft labelled Partner; UNICEF, IFC, Freedom Bank and IEO labelled Engagement).
-- **Photo stories:** a slideshow that says what is happening in each photo, Media Player windows with spinning CDs, polaroid walls, a "My Pictures" folder and film strips.
-- **Y2K furniture:** Setup Wizard, Notepad, spreadsheet, profile windows, holographic stickers, a New Connection Wizard, 88×31 badges, and Penny — an original coin guide that points visitors to the right page.
-- **Type:** Archivo for headlines and text, Pixelify Sans for pixel labels and accents. All fonts are self-hosted.
-- **Colors:** sky blues, chrome silver, navy `#0A1633` from the logo, aqua `#3AA9FF`, hot pink `#FF4FC8` and lime `#B9FF4A`.
+Dark, late-90s / early-2000s screen aesthetics, kept legible:
+- **CRT hero:** the end-of-session footage re-rendered in green phosphor, with scanlines, an RGB sub-pixel mask, vignette, a rolling refresh bar, a camcorder overlay (REC · timecode) and glowing headline type with slight RGB fringing.
+- **Hand-drawn ornaments** (`src/components/Ornaments.tsx`, all original SVG): halftone stars, liquid-chrome drips, chrome chain (the stats plaque hangs from it) and a dithered chrome orb.
+- **Win98 frames:** photos sit in greyscale Win98 picture windows; the photo stories run in a paint-program window with tool palette and swatches.
+- **Terminal pieces:** the mission runs as `mission.exe`, research areas as a spreadsheet, decision inputs as a text file.
+- **Type:** Archivo (expanded) for headlines, JetBrains Mono for labels, Pixelify Sans for LCD readouts — all self-hosted.
+- **Colour:** near-black `#050607`, phosphor `#C8FFE2`, mint `#72FFB6`, hot pink `#FF5FC8` for strike-throughs, chrome silver.
+- **Photo grade:** every photo gets the same cool, slightly desaturated grade (`--photo-fx` in `src/index.css`).
 
 ## Adding photos
 

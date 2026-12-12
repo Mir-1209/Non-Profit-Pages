@@ -12,9 +12,9 @@ export const corrections = {
 };
 
 export const principles = [
-  { t: 'Financial education must be accessible.', d: 'No fees, no entry requirements, and outreach that goes beyond major cities.' },
-  { t: 'Financial education must reflect the realities of the communities it serves.', d: 'Money means different things in different cultures. Teaching has to start from there.' },
-  { t: 'Young people must have opportunities to lead educational and societal change.', d: 'Not only as students, but as researchers, educators and organizers.' },
+  { t: 'Accessible.', d: 'No fees, no entry requirements, and outreach beyond the major cities.' },
+  { t: 'Culturally grounded.', d: 'Money means different things in different places. Teaching starts there.' },
+  { t: 'Youth-led.', d: 'Young people lead as researchers, educators and organizers, not only as students.' },
 ];
 
 /** What shapes a financial decision besides knowledge. */
@@ -22,19 +22,19 @@ export const influences = ['Cognitive biases', 'Logical fallacies', 'Cultural ex
 
 /** Barriers the mission removes. */
 export const barriers = [
-  { word: 'Geography', note: 'Remote and rural regions far from specialized instruction' },
-  { word: 'Background', note: 'Socioeconomic circumstances a young person did not choose' },
-  { word: 'Fees', note: 'Participation costs that keep families out' },
-  { word: 'Infrastructure', note: 'Places without schools, teachers or resources for economics' },
+  { word: 'Geography', note: 'Remote and rural regions without specialized instruction.' },
+  { word: 'Background', note: 'Circumstances a young person did not choose.' },
+  { word: 'Fees', note: 'Costs that keep families out.' },
+  { word: 'Infrastructure', note: 'Schools without economics teachers or resources.' },
 ];
 
 export const researchAreas = [
-  { code: 'R-01', t: 'Cognitive biases', d: 'How biases shape perceptions of financial risk and opportunity.' },
-  { code: 'R-02', t: 'Logical fallacies', d: 'The flawed reasoning that leads to poor financial decisions.' },
-  { code: 'R-03', t: 'Cultural differences', d: 'Attitudes toward saving, spending, borrowing and money management across cultures.' },
-  { code: 'R-04', t: 'Social & family expectations', d: 'How the people around us influence what we do with money.' },
-  { code: 'R-05', t: 'Knowledge vs. behavior', d: 'Why knowing what to do so often fails to change what we actually do.' },
-  { code: 'R-06', t: 'Limits of standard curricula', d: 'Where one-size-fits-all financial education breaks down across diverse populations.' },
+  { code: 'R-01', t: 'Cognitive biases', d: 'How bias distorts the perception of risk and opportunity.' },
+  { code: 'R-02', t: 'Logical fallacies', d: 'Flawed reasoning behind poor financial decisions.' },
+  { code: 'R-03', t: 'Cultural differences', d: 'Saving, spending and borrowing norms across cultures.' },
+  { code: 'R-04', t: 'Family & social pressure', d: 'How expectations of others shape money decisions.' },
+  { code: 'R-05', t: 'Knowledge vs. behavior', d: 'Why knowing the right answer rarely changes the action.' },
+  { code: 'R-06', t: 'Limits of standard curricula', d: 'Where one-size-fits-all financial education fails.' },
 ];
 
 export const pillars = [
@@ -57,21 +57,21 @@ export const differentiators = [
 
 /** What young people do inside the chapter network. */
 export const youthRoles = [
-  'Financial literacy education and community outreach',
+  'Teaching and community outreach',
   'Behavioral finance research',
-  'Curriculum development and cultural adaptation',
-  'Educational project management',
+  'Curriculum design and adaptation',
+  'Project management',
   'International collaboration',
   'Local nonprofit leadership',
   'New academic initiatives',
 ];
 
 export const team = [
-  { name: 'Mirzo Abdulloev', role: 'Founder', initials: 'MA', bio: "Established the organization's institutional vision and leads its overarching mission of expanding access to financial and economic education." },
-  { name: 'Madina Ghulomova', role: 'Chief Technology Officer', initials: 'MG', bio: "Leads GCL's technological direction and the digital infrastructure behind its educational and institutional work." },
-  { name: 'Shabnam Jumaeva', role: 'Chief Operating Officer', initials: 'SJ', bio: 'Runs organizational operations and internal coordination, and implements institutional initiatives.' },
-  { name: 'Abdulmusavvir', role: 'Head of Curriculum', initials: 'A', bio: "Develops the curriculum and instructional content, and builds GCL's educational philosophy into every learning resource." },
-  { name: 'Nasima', role: 'Chapter Director', initials: 'N', bio: 'Coordinates chapters, develops the international network and supports locally led initiatives.' },
+  { name: 'Mirzo Abdulloev', role: 'Founder', initials: 'MA', bio: "Set GCL's institutional vision. Leads the mission to widen access to financial and economic education." },
+  { name: 'Madina Ghulomova', role: 'Chief Technology Officer', initials: 'MG', bio: "Leads technology and the digital infrastructure behind GCL's programs." },
+  { name: 'Shabnam Jumaeva', role: 'Chief Operating Officer', initials: 'SJ', bio: 'Runs operations, coordination and the delivery of institutional initiatives.' },
+  { name: 'Abdulmusavvir', role: 'Head of Curriculum', initials: 'A', bio: "Owns the curriculum and every teaching resource built from it." },
+  { name: 'Nasima', role: 'Chapter Director', initials: 'N', bio: 'Coordinates the chapters and grows the international network.' },
 ];
 
 /**
@@ -106,8 +106,8 @@ export const achievements = [
 ];
 
 export const chapterSteps = [
-  { t: 'Register', d: 'Tell us who you are and where you are. We connect you with the chapter team.' },
-  { t: 'Organize', d: 'Plan your first financial literacy event with GCL materials and support.' },
+  { t: 'Register', d: 'Tell us who you are and where. We connect you with the chapter team.' },
+  { t: 'Organize', d: 'Plan a first event with GCL materials and support.' },
   { t: 'Host', d: 'Run it with at least ten verified attendees.' },
-  { t: 'Go live', d: 'Your chapter is officially recognized and joins the network. You become its Chapter Founder.' },
+  { t: 'Launch', d: 'The chapter is recognized and joins the network. You become its Chapter Founder.' },
 ];

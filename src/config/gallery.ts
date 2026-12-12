@@ -66,15 +66,15 @@ export function photo(file: string): Photo {
  * Edit freely; keep each line to something a visitor can see in the photo.
  */
 export const stories: { file: string; kicker: string; title: string; text: string }[] = [
-  { file: 'uniform-lesson.webp', kicker: 'In class', title: 'Desk by desk', text: 'The educator leaves the board and goes from desk to desk, checking each workbook.' },
-  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Starting young', text: 'Some of our students are still in primary school, so these lessons start with the basics.' },
-  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Every desk taken', text: 'A full secondary-school class. The educator at the front is only a few years older than her students.' },
-  { file: 'international-session.webp', kicker: 'Across borders', title: 'Two flags, one table', text: 'Kazakh and Tajik flags on the table at one of our international sessions.' },
-  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'At the whiteboard', text: 'A small workshop: one whiteboard, one long table, everyone writing.' },
-  { file: 'boys-class.webp', kicker: 'In class', title: 'Front row', text: 'A class of schoolboys, with portraits of scholars on the wall behind them.' },
-  { file: 'roundtable.webp', kicker: 'Team meeting', title: 'Planning the term', text: 'The team meets around one table to plan sessions and split up the work.' },
-  { file: 'mentoring.webp', kicker: 'Mentoring', title: 'Three students, one mentor', text: 'Small groups make it easier to ask the questions nobody asks in front of a full class.' },
-  { file: 'team-workroom.webp', kicker: 'Behind the scenes', title: 'Where lessons get written', text: 'Laptops, notebooks and a lot of sticky notes. This is where our curriculum is drafted.' },
-  { file: 'speaker.webp', kicker: 'Workshop', title: 'Types of income', text: 'A workshop on the different ways people earn money.' },
-  { file: 'selfie.webp', kicker: 'After the event', title: 'The volunteers', text: 'The team that ran the session, once it was over.' },
+  { file: 'uniform-lesson.webp', kicker: 'Secondary school', title: 'At the desk', text: 'Instruction moves from the board to the desk. Every workbook is checked.' },
+  { file: 'young-learners.webp', kicker: 'Primary school', title: 'Early foundations', text: 'Money habits form early. So do our lessons.' },
+  { file: 'secondary-class.webp', kicker: 'Secondary school', title: 'Full room', text: 'A full class, led by an educator a few years older than her students.' },
+  { file: 'international-session.webp', kicker: 'International', title: 'Two flags, one table', text: 'Kazakh and Tajik flags at the same session.' },
+  { file: 'whiteboard-lesson.webp', kicker: 'Workshop', title: 'Whiteboard', text: 'Small groups. Every student works the problem.' },
+  { file: 'boys-class.webp', kicker: 'In class', title: 'Front row', text: 'Questions first, answers second.' },
+  { file: 'roundtable.webp', kicker: 'Operations', title: 'The planning table', text: 'Sessions, curriculum and chapters are planned here.' },
+  { file: 'mentoring.webp', kicker: 'Mentoring', title: 'Three students, one mentor', text: 'Small groups get the questions large ones never ask.' },
+  { file: 'team-workroom.webp', kicker: 'Curriculum', title: 'Drafting room', text: 'Where the lessons are written and rewritten.' },
+  { file: 'speaker.webp', kicker: 'Workshop', title: 'Types of income', text: 'A session on the ways people earn.' },
+  { file: 'selfie.webp', kicker: 'Volunteers', title: 'After the session', text: 'The volunteers who ran it.' },
 ];
