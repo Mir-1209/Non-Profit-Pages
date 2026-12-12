@@ -5,7 +5,7 @@ import { Marquee } from './primitives';
 /**
  * Real logo files are picked up automatically from src/assets/partners/,
  * named after the organization: peshraft.png, unicef.svg, ifc.png,
- * freedom-bank.png, ieo.png … Until a file is there, a wordmark plate shows.
+ * freedom-bank.png, ieo.png … Until a file is there, a chrome wordmark shows.
  * Only add a logo you have permission to use.
  */
 const logoFiles = import.meta.glob<string>('../assets/partners/*.{png,svg,webp,jpg,jpeg}', { eager: true, import: 'default' });
@@ -18,49 +18,40 @@ function logoFor(name: string) {
 function Plate({ r }: { r: (typeof relationships)[number] }) {
   const logo = logoFor(r.name);
   return (
-    <div className="plate mr-4 flex h-[64px] shrink-0 items-center gap-3 px-5">
+    <div className="plate mr-3 flex h-[60px] shrink-0 items-center gap-4 px-6">
       {logo ? (
-        <img data-raw src={logo} alt={r.name} className="h-9 w-auto max-w-[150px] object-contain" />
+        <img data-raw src={logo} alt={r.name} className="h-8 w-auto max-w-[150px] object-contain brightness-0 invert" />
       ) : (
-        <span className="display text-[24px] leading-none tracking-[-0.03em] text-ink">{r.name}</span>
+        <span className="display chrome-text text-[22px] leading-none">{r.name}</span>
       )}
-      <span
-        className={`pixel rounded-full border px-2 py-0.5 text-[11px] normal-case ${
-          r.kind === 'partner' ? 'border-[#1d8a1d] bg-[#dcffd6] text-[#145c14]' : 'border-ink/25 bg-white text-mute'
-        }`}
-      >
-        {r.kind === 'partner' ? 'Partner' : 'Engagement'}
-      </span>
+      <span className={`mono text-[9.5px] ${r.kind === 'partner' ? 'text-mint' : 'text-faint'}`}>{r.kind === 'partner' ? '● Partner' : '○ Engagement'}</span>
     </div>
   );
 }
 
 /** A sliding strip of the organizations GCL works with — labelled accurately. */
 export function PartnerSlider() {
-  // Repeat the list so the strip is always wider than the screen.
   const list = [...relationships, ...relationships];
   return (
-    <div className="win relative">
-      <div className="flex flex-col sm:flex-row sm:items-stretch">
-        <div className="win-title flex shrink-0 flex-col justify-center gap-0.5 px-4 py-2.5 sm:w-[210px]">
-          <span className="pixel text-[13px] normal-case">Partners &amp; engagement</span>
-          <Link href="/press#relationships" className="text-[12px] text-white/85 underline underline-offset-2 hover:text-white">
-            How we describe these ▸
-          </Link>
-        </div>
-        <div className="win-body-silver relative min-w-0 flex-1 py-3">
-          <span className="sr-only">
-            Partner: {relationships.filter((r) => r.kind === 'partner').map((r) => r.name).join(', ')}. Institutional engagement with{' '}
-            {relationships.filter((r) => r.kind === 'engagement').map((r) => r.name).join(', ')} — not a formal partnership or endorsement.
-          </span>
-          <Marquee speed={38}>
-            {list.map((r, i) => (
-              <Plate key={`${r.name}-${i}`} r={r} />
-            ))}
-          </Marquee>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#eef2fa] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#eef2fa] to-transparent" />
-        </div>
+    <div className="flex flex-col border-y border-[var(--line)] bg-panel/70 backdrop-blur-sm sm:flex-row sm:items-stretch">
+      <div className="flex shrink-0 flex-col justify-center gap-1 border-b border-[var(--line)] px-5 py-3 sm:w-[220px] sm:border-b-0 sm:border-r">
+        <span className="mono text-[10.5px] text-dim">Partner &amp; engagement</span>
+        <Link href="/press#relationships" className="mono text-[10px] normal-case tracking-[0.02em] text-faint underline underline-offset-2 hover:text-phos">
+          How we describe these
+        </Link>
+      </div>
+      <div className="relative min-w-0 flex-1 py-3">
+        <span className="sr-only">
+          Partner: {relationships.filter((r) => r.kind === 'partner').map((r) => r.name).join(', ')}. Institutional engagement with{' '}
+          {relationships.filter((r) => r.kind === 'engagement').map((r) => r.name).join(', ')}, which is not a formal partnership or endorsement.
+        </span>
+        <Marquee speed={42}>
+          {list.map((r, i) => (
+            <Plate key={`${r.name}-${i}`} r={r} />
+          ))}
+        </Marquee>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-void to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-void to-transparent" />
       </div>
     </div>
   );

@@ -8,18 +8,18 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import logoImg from '../assets/media/gcl-logo.png';
 
 const HIERARCHY = [
-  ['Institutional positioning', site.positioning],
-  ['Educational philosophy', site.philosophy],
-  ['Public mission', site.mission],
-  ['Legacy & youth leadership', site.legacy],
+  ['Positioning', site.positioning],
+  ['Philosophy', site.philosophy],
+  ['Mission', site.mission],
+  ['Legacy', site.legacy],
 ] as const;
 
 function CopyBlock({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="bg-white p-6 ring-1 ring-ink/15 sm:p-8">
-      <div className="mono rule mb-4 flex items-center justify-between border-b pb-3 text-mute">
-        <span>Official boilerplate · {text.split(' ').length} words · use as written</span>
+    <div className="win">
+      <div className="win-title mono flex items-center justify-between px-3 py-2 text-[10.5px]">
+        <span>Boilerplate · {text.split(' ').length} words · use as written</span>
         <button
           type="button"
           onClick={() => {
@@ -28,13 +28,13 @@ function CopyBlock({ text }: { text: string }) {
               window.setTimeout(() => setCopied(false), 2000);
             });
           }}
-          className="border border-ink px-3 py-1.5 text-ink transition-colors hover:bg-ink hover:text-paper"
+          className="pill btn-ghost px-3 py-1 text-[10px]"
         >
-          {copied ? 'Copied ✓' : 'Copy text'}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <p className="text-[clamp(17px,1.4vw,20px)] leading-[1.6]">
-        <strong>About Global Capital League. </strong>
+      <p className="p-6 text-[clamp(16px,1.3vw,19px)] leading-[1.7] text-fg sm:p-8">
+        <strong className="text-phos">About Global Capital League. </strong>
         {text}
       </p>
     </div>
@@ -52,95 +52,100 @@ export default function Press() {
         tabs
         title={
           <>
-            The record, <Accent>ready to quote.</Accent>
+            Press <Accent>kit.</Accent>
           </>
         }
-        intro="Facts, the official description, names and the logo — plus how to describe our partners accurately."
-        aside={<Pill href={mailto('Press enquiry')} variant="ink">Media contact</Pill>}
+        intro="Facts, boilerplate, leadership, photographs and brand assets."
+        aside={
+          <Pill href={mailto('Press enquiry')} variant="ink">
+            Media contact
+          </Pill>
+        }
       />
 
-      <Section n="04.1" title="Key facts" className="py-[clamp(70px,9vw,120px)]">
-        <dl className="grid gap-px bg-ink/20 sm:grid-cols-2 lg:grid-cols-4">
+      <Section n="04.1" title="Facts" className="py-[clamp(60px,8vw,110px)]">
+        <dl className="grid gap-px bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {Object.values(facts).map((f) => (
-            <div key={f.label} className="bg-paper p-6">
-              <dt className="mono text-mute">{f.note}</dt>
+            <div key={f.label} className="bg-void p-6">
+              <dt className="mono text-[10.5px] text-faint">{f.note}</dt>
               <dd className="mt-8">
-                <div className="display text-[clamp(56px,5vw,84px)] leading-none">{f.display}</div>
-                <div className="mt-2 text-[17px] font-[620]">{f.label}</div>
+                <div className="display crt text-[clamp(40px,4vw,64px)]">{f.display}</div>
+                <div className="mt-3 text-[15px] text-dim">{f.label}</div>
               </dd>
             </div>
           ))}
         </dl>
-        <ul className="mt-8 grid gap-x-10 text-[16px] sm:grid-cols-3">
+        <ul className="mt-8 grid gap-x-10 text-[15px] sm:grid-cols-3">
           {[
             ['Founder', site.founder],
+            ['Founded', String(site.founded)],
             ['Type', 'Youth-led nonprofit'],
-            ['Focus', 'Financial & economic education, behavioral finance research'],
           ].map(([k, v]) => (
-            <li key={k} className="rule border-b py-3">
-              <span className="mono mr-3 text-pen">{k}</span>
-              {v}
+            <li key={k} className="flex gap-4 border-b border-[var(--line)] py-3">
+              <span className="mono w-20 text-[10.5px] text-mint">{k}</span>
+              <span className="text-fg">{v}</span>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section n="04.2" title="Boilerplate" className="grid-paper py-[clamp(70px,9vw,120px)]">
+      <Section n="04.2" title="Boilerplate" className="grid-screen py-[clamp(60px,8vw,110px)]">
         <CopyBlock text={boilerplate} />
       </Section>
 
-      <Section n="04.3" title="Messaging" className="py-[clamp(70px,9vw,120px)]">
+      <Section n="04.3" title="Messaging" className="py-[clamp(60px,8vw,110px)]">
         <ol>
           {HIERARCHY.map(([k, v], i) => (
-            <li key={k} className="rule grid gap-2 border-b py-6 md:grid-cols-[260px_1fr] md:items-baseline">
-              <span className="mono text-pen">
-                {i + 1}. {k}
+            <li key={k} className="grid gap-2 border-b border-[var(--line)] py-6 md:grid-cols-[220px_1fr] md:items-baseline">
+              <span className="mono text-[10.5px] text-mint">
+                0{i + 1} · {k}
               </span>
-              <span className="text-[clamp(26px,3vw,48px)] font-[700] leading-tight tracking-[-0.02em]">{v}</span>
+              <span className="display-n text-[clamp(22px,2.6vw,40px)] text-fg">{v}</span>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section n="04.4" title="Leadership" className="py-[clamp(70px,9vw,120px)]">
+      <Section n="04.4" title="Leadership" className="py-[clamp(60px,8vw,110px)]">
         <table className="w-full border-collapse text-left">
           <tbody>
             {team.map((m) => (
-              <tr key={m.name} className="rule border-b">
-                <th scope="row" className="py-4 pr-6 text-[clamp(20px,1.8vw,26px)] font-[680]">{m.name}</th>
-                <td className="py-4 text-[16px] text-mute">{m.role}</td>
+              <tr key={m.name} className="border-b border-[var(--line)]">
+                <th scope="row" className="display-n py-4 pr-6 text-[clamp(18px,1.7vw,24px)] text-fg">
+                  {m.name}
+                </th>
+                <td className="mono py-4 text-[11px] text-dim">{m.role}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </Section>
 
-      <Section id="relationships" n="04.5" title="Partners and engagement" className="py-[clamp(70px,9vw,120px)]">
-        <h2 className="display max-w-[900px] text-[clamp(36px,4.6vw,76px)]">
-          Describe each relationship <Accent>exactly.</Accent>
-        </h2>
+      <Section id="relationships" n="04.5" title="Relationships" className="py-[clamp(60px,8vw,110px)]">
+        <h2 className="display crt max-w-[900px] text-[clamp(32px,4.4vw,72px)]">Describe each relationship exactly.</h2>
         <table className="mt-10 w-full border-collapse text-left">
           <thead>
-            <tr className="mono rule-strong border-y text-mute">
+            <tr className="mono border-y border-[var(--line-strong)] text-[10.5px] text-faint">
               <th scope="col" className="py-2 font-normal">Organization</th>
               <th scope="col" className="py-2 font-normal">Correct description</th>
             </tr>
           </thead>
           <tbody>
             {relationships.map((r) => (
-              <tr key={r.name} className="rule border-b align-baseline">
-                <th scope="row" className="py-4 pr-6 text-[20px] font-[680]">
-                  {r.name}
-                  <div className="text-[14px] font-normal text-mute">{r.detail}</div>
+              <tr key={r.name} className="border-b border-[var(--line)] align-baseline">
+                <th scope="row" className="py-4 pr-6">
+                  <span className="display text-[18px] text-fg">{r.name}</span>
+                  <div className="mt-1 text-[13px] font-normal text-faint">{r.detail}</div>
                 </th>
-                <td className="py-4 text-[16px]">
+                <td className="py-4 text-[15px] text-dim">
                   {r.kind === 'partner' ? (
                     <span>
-                      <strong>Partner</strong> of Global Capital League.
+                      <strong className="text-mint">Partner</strong> of Global Capital League.
                     </span>
                   ) : (
                     <span>
-                      Reported engagement, interaction or recognition<Fn n={1} /> — not a formal partnership.
+                      Engagement, interaction or recognition
+                      <Fn n={1} />. Not a formal partnership.
                     </span>
                   )}
                 </td>
@@ -148,39 +153,26 @@ export default function Press() {
             ))}
           </tbody>
         </table>
-        <Footnotes
-          notes={[
-            'The nature of these relationships varies and some are informal. Please do not describe them as endorsement, sponsorship or affiliation without supporting documentation — contact GCL to confirm the details of any specific relationship.',
-          ]}
-        />
+        <Footnotes notes={['Some of these relationships are informal. Do not describe them as endorsement, sponsorship or affiliation without documentation. Contact GCL to confirm any specific relationship.']} />
       </Section>
 
-      <Section n="04.6" title="Photos" className="grid-paper py-[clamp(70px,9vw,120px)]">
-        <h2 className="display max-w-[900px] text-[clamp(36px,4.6vw,76px)]">
-          Photos from <Accent>our sessions.</Accent>
-        </h2>
-        <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-ink/80">
-          Open any photo to view it full size. For high-resolution files or permission to publish, email us.
-        </p>
-        <div className="mt-10">
-          <PhotoExplorer />
-        </div>
+      <Section n="04.6" title="Photographs" className="grid-screen py-[clamp(60px,8vw,110px)]">
+        <p className="mb-10 max-w-[560px] text-[16px] leading-relaxed text-dim">Select any image to view it full size. For high-resolution files or permission to publish, email us.</p>
+        <PhotoExplorer />
       </Section>
 
-      <Section n="04.7" title="Brand assets" dark className="py-[clamp(70px,9vw,120px)]">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="border border-paper/20 p-10">
-            <img data-raw src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="mx-auto h-auto w-full max-w-[420px]" />
+      <Section n="04.7" title="Brand" className="py-[clamp(60px,8vw,110px)]">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="win grid place-items-center bg-black p-12">
+            <img data-raw src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="h-auto w-full max-w-[420px]" />
           </div>
           <div>
-            <p className="text-[18px] leading-relaxed text-paper/75">
-              The logo is made for dark backgrounds. Please don&apos;t alter, recolor or stretch it.
-            </p>
+            <p className="text-[17px] leading-relaxed text-dim">Made for dark backgrounds. Do not alter, recolor or stretch it.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={logoImg} download="global-capital-league-logo.png" className="bg-signal px-5 py-3.5 text-[15px] font-[650] text-ink transition-colors hover:bg-paper">
+              <a href={logoImg} download="global-capital-league-logo.png" className="pill btn-phos px-6 py-3 text-[12px]">
                 Download logo (PNG)
               </a>
-              <Pill href={mailto('Press enquiry')} variant="ghost-dark">
+              <Pill href={mailto('Press enquiry')} variant="ghost">
                 {site.email}
               </Pill>
             </div>

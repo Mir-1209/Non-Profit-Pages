@@ -1,94 +1,87 @@
+import { HalftoneStar } from '../components/Ornaments';
 import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
-import { Figure, Pill, RevealImage, Rise, Section, Window } from '../components/primitives';
+import { Figure, Pill, RevealImage, Rise, Section } from '../components/primitives';
 import { principles } from '../config/content';
 import { photo } from '../config/gallery';
 import { site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function About() {
-  usePageMeta('About', 'Who Global Capital League is: a youth-led nonprofit teaching young people about money, for free.');
+  usePageMeta('About', 'Global Capital League: a youth-led nonprofit providing free financial education, behavioral research and new academic opportunities.');
+  const lead = photo('secondary-class.webp');
   const reach = [photo('young-learners.webp'), photo('school-kids-1.webp'), photo('classroom-back.webp')];
+  const desk = photo('team-workroom.webp');
 
   return (
     <>
       <PageHero
         n="01"
-        label="About"
+        label="Who we are"
         tabs
         title={
           <>
-            Money lessons for students who <Accent>weren&apos;t getting any.</Accent>
+            Financial education, <Accent>without barriers.</Accent>
           </>
         }
         intro={
           <>
-            Global Capital League (GCL) is a youth-led nonprofit founded by {site.founder} in {site.founded}. We run free money lessons for young people, research how people make money decisions, and organized Tajikistan&apos;s first Economics Olympiad.
+            Global Capital League is a youth-led nonprofit founded by {site.founder} in {site.founded}. We teach financial literacy free of charge, research the behavior behind money, and build academic opportunity where none existed.
           </>
         }
       />
 
-      <section className="gutter pb-20">
-        <Figure n={1} caption="A secondary-school class during a GCL session.">
-          <RevealImage src={photo('secondary-class.webp').src} alt={photo('secondary-class.webp').alt} className="aspect-[16/9] md:aspect-[21/8]" />
+      <section className="gutter py-16">
+        <Figure n={1} caption={lead.caption}>
+          <RevealImage src={lead.src} alt={lead.alt} className="aspect-[16/9] md:aspect-[21/8]" />
         </Figure>
       </section>
 
-      <Section n="01.1" title="Mission and vision" className="py-[clamp(60px,8vw,110px)]">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Rise>
-            <Window title="mission.txt" bodyClassName="bg-white p-6 sm:p-8">
-              <div className="pixel text-[13px] normal-case text-pen">Mission</div>
-              <p className="mt-3 text-[clamp(22px,2.1vw,30px)] font-[650] leading-[1.25] tracking-[-0.015em]">
-                Remove the barriers that keep young people from learning about money, through research, lessons adapted to local culture, and youth-led projects.
-              </p>
-            </Window>
-          </Rise>
-          <Rise delay={0.1}>
-            <Window title="vision.txt" bodyClassName="bg-white p-6 sm:p-8">
-              <div className="pixel text-[13px] normal-case text-pen">Vision</div>
-              <p className="mt-3 text-[clamp(22px,2.1vw,30px)] font-[650] leading-[1.25] tracking-[-0.015em]">
-                Every young person gets the chance to learn how money and economies work.
-              </p>
-            </Window>
-          </Rise>
+      <Section n="01.1" title="Mandate" className="py-[clamp(60px,8vw,110px)]">
+        <div className="grid gap-px bg-[var(--line)] lg:grid-cols-2">
+          {[
+            ['Mission', 'Remove the barriers between young people and financial education, through research, culturally adapted teaching and youth leadership.'],
+            ['Vision', 'Every young person can learn how money and economies work, and use it to change their life and community.'],
+          ].map(([k, v]) => (
+            <Rise key={k} className="h-full">
+              <div className="h-full bg-void p-7 sm:p-10">
+                <div className="mono text-[11px] text-mint">{k}</div>
+                <p className="display-n mt-5 text-[clamp(24px,2.4vw,36px)] text-fg">{v}</p>
+              </div>
+            </Rise>
+          ))}
         </div>
       </Section>
 
-      <Section n="01.2" title="How we work" dark className="py-[clamp(70px,9vw,130px)]">
-        <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-          Our three <span className="serif text-signal">principles.</span>
-        </h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+      <Section n="01.2" title="Principles" className="grid-screen relative overflow-hidden py-[clamp(70px,9vw,130px)]">
+        <HalftoneStar className="pointer-events-none absolute -right-20 top-8 h-[320px] w-[320px] text-[#1a2023]" rotate={20} />
+        <ol className="relative grid gap-4 md:grid-cols-3">
           {principles.map((p, i) => (
             <Rise key={p.t} delay={i * 0.06} className="h-full">
-              <li className="h-full rounded-[10px] border-2 border-paper/20 bg-ink-2 p-6 md:p-8">
-                <div className="lcd inline-block px-3 py-1 text-[34px] leading-none">{i + 1}</div>
-                <div className="mt-6 text-[21px] font-[750] leading-snug">{p.t}</div>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/70">{p.d}</p>
+              <li className="win h-full p-7">
+                <div className="lcd inline-block px-3 py-1 text-[28px] leading-none">0{i + 1}</div>
+                <div className="display crt mt-8 text-[clamp(26px,2.4vw,38px)]">{p.t}</div>
+                <p className="mt-4 text-[15.5px] leading-relaxed text-dim">{p.d}</p>
               </li>
             </Rise>
           ))}
         </ol>
       </Section>
 
-      <Section id="reach" n="01.3" title="Where we teach" className="grid-paper py-[clamp(70px,9vw,130px)]">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <Section id="reach" n="01.3" title="Reach" className="py-[clamp(70px,9vw,130px)]">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div>
-            <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-              Beyond the <Accent>big cities.</Accent>
-            </h2>
-            <div className="mt-8 max-w-[560px] space-y-4 text-[18px] leading-relaxed text-ink/85">
-              <p>Distance, missing teachers and fees keep many young people from ever learning how money works.</p>
-              <p>So we charge nothing and take lessons beyond major cities. Our next goal is to reach more remote and underserved regions.</p>
-            </div>
+            <h2 className="display crt text-[clamp(40px,5.6vw,96px)]">Beyond the major cities.</h2>
+            <p className="mt-8 max-w-[520px] text-[18px] leading-relaxed text-dim">
+              Distance, cost and missing teachers decide who learns about money. We remove the cost and go to the students. Next: more remote and underserved regions.
+            </p>
             <div className="mt-8">
               <Pill href="/get-involved" variant="ink">
-                Help us reach more students
+                Fund the next region
               </Pill>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-5">
             {reach.map((p, i) => (
               <Figure key={p.file} n={i + 2} caption={p.caption} className={i === 0 ? 'col-span-2' : ''}>
                 <img src={p.src} alt={p.alt} loading="lazy" className={`w-full object-cover ${i === 0 ? 'aspect-[16/8]' : 'aspect-[4/3]'}`} />
@@ -98,26 +91,24 @@ export default function About() {
         </div>
       </Section>
 
-      <Section n="01.4" title="Built to last" className="py-[clamp(70px,9vw,130px)]">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+      <Section n="01.4" title="Permanence" className="py-[clamp(70px,9vw,130px)]">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <h2 className="display text-[clamp(42px,5.6vw,96px)]">
-              Built to outlast <Accent>any one event.</Accent>
-            </h2>
-            <p className="mt-8 max-w-[620px] text-[18px] leading-relaxed text-ink/85">
-              The research program, the curriculum, the Olympiad and the chapter network are meant to keep going after a single event or a single team. Young people run each of them.
+            <h2 className="display crt text-[clamp(40px,5.6vw,96px)]">Built to outlast its founders.</h2>
+            <p className="mt-8 max-w-[560px] text-[18px] leading-relaxed text-dim">
+              Research, curriculum, the Olympiad and the chapter network are designed to run beyond any single event or team.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Pill href="/research" variant="ink">
-                Our research
+              <Pill href="/research" variant="ghost">
+                Research
               </Pill>
-              <Pill href="/team" variant="paper">
-                Meet the team
+              <Pill href="/team" variant="ghost">
+                Leadership
               </Pill>
             </div>
           </div>
-          <Figure n={5} caption={photo('team-workroom.webp').caption}>
-            <img src={photo('team-workroom.webp').src} alt={photo('team-workroom.webp').alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          <Figure n={5} caption={desk.caption}>
+            <img src={desk.src} alt={desk.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
           </Figure>
         </div>
       </Section>

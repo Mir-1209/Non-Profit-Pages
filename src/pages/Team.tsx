@@ -1,21 +1,14 @@
+import { HalftoneStar } from '../components/Ornaments';
 import { FilmStrip } from '../components/Photos';
-import { Accent, PageHero } from '../components/PageHero';
+import { PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section } from '../components/primitives';
 import { team } from '../config/content';
 import { photo } from '../config/gallery';
 import { applyHref } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const AVATAR_BG = [
-  'bg-[linear-gradient(135deg,#8fdcff,#1f8cf0)]',
-  'bg-[linear-gradient(135deg,#ffc2ec,#e8249f)]',
-  'bg-[linear-gradient(135deg,#d9ff9a,#3fc13f)]',
-  'bg-[linear-gradient(135deg,#e2d6ff,#7d5cff)]',
-  'bg-[linear-gradient(135deg,#fff3a6,#f0b400)]',
-];
-
 export default function Team() {
-  usePageMeta('Team', 'The youth leadership team of Global Capital League, led by founder Mirzo Abdulloev.');
+  usePageMeta('Team', 'The leadership of Global Capital League, led by founder Mirzo Abdulloev.');
   const group = photo('selfie.webp');
   const meeting = photo('team-meeting.webp');
   const table = photo('roundtable.webp');
@@ -23,56 +16,36 @@ export default function Team() {
 
   return (
     <>
-      <PageHero
-        n="05"
-        label="Team"
-        title={
-          <>
-            The people <Accent>running GCL.</Accent>
-          </>
-        }
-        intro="Five people lead GCL. Many more teach, research and run chapters with them."
-      />
+      <PageHero n="05" label="Leadership" title="Leadership." intro="GCL is run by young people. Five lead it; many more teach, research and run chapters." />
 
-      <Section n="05.1" title="Leadership" className="py-[clamp(60px,8vw,110px)]">
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <Section n="05.1" title="Directory" className="relative overflow-hidden py-[clamp(60px,8vw,110px)]">
+        <HalftoneStar className="pointer-events-none absolute -right-24 top-20 h-[380px] w-[380px] text-[#161c1f]" rotate={12} />
+        <ul className="relative grid gap-px bg-[var(--line)] md:grid-cols-2 lg:grid-cols-3">
           {team.map((m, i) => (
             <Rise key={m.name} delay={(i % 3) * 0.06} className="h-full">
-              <li className="win flex h-full flex-col">
-                <div className="win-title flex items-center justify-between px-2.5 py-1.5">
-                  <span className="pixel truncate text-[13px] normal-case">{m.name} — Profile</span>
+              <li className="flex h-full flex-col bg-void p-7">
+                <div className="flex items-center justify-between">
+                  <span className="mono text-[10.5px] text-mint">0{i + 1}</span>
+                  <span className="lcd px-2.5 py-1 text-[18px] leading-none">{m.initials}</span>
                 </div>
-                <div className="flex flex-1 flex-col bg-white p-5 sm:p-6">
-                  <div className="flex items-center gap-4">
-                    <div className={`grid h-[84px] w-[84px] shrink-0 place-items-center rounded-[10px] border-2 border-ink shadow-[3px_3px_0_#0a1633] ${AVATAR_BG[i % AVATAR_BG.length]}`}>
-                      <span className="display text-[34px] text-white [text-shadow:2px_2px_0_#0a1633]">{m.initials}</span>
-                    </div>
-                    <div>
-                      <span className="pixel block text-[13px] normal-case text-pen">{m.role}</span>
-                      <div className="mt-1 text-[clamp(22px,2vw,28px)] font-[800] leading-tight tracking-[-0.02em]">{m.name}</div>
-                    </div>
-                  </div>
-                  <p className="mt-5 text-[15.5px] leading-relaxed text-ink/80">{m.bio}</p>
-                </div>
+                <div className="display crt mt-10 text-[clamp(24px,2.2vw,32px)]">{m.name}</div>
+                <div className="mono mt-3 text-[10.5px] text-dim">{m.role}</div>
+                <p className="mt-5 text-[15px] leading-relaxed text-dim">{m.bio}</p>
               </li>
             </Rise>
           ))}
-          <li className="win flex flex-col">
-            <div className="win-title px-2.5 py-1.5">
-              <span className="pixel text-[13px] normal-case">You? — New profile</span>
-            </div>
-            <div className="flex flex-1 flex-col justify-between gap-6 bg-ink p-6 text-paper">
-              <p className="text-[19px] leading-snug">Educators, researchers, chapter leads and volunteers make up the rest of GCL. There is room for you.</p>
-              <Pill href={applyHref} variant="signal">
-                Join the team
-              </Pill>
-            </div>
+          <li className="flex flex-col justify-between gap-8 bg-panel p-7">
+            <span className="mono text-[10.5px] text-faint">06 · Open</span>
+            <p className="display-n text-[24px] text-fg">Educators, researchers and chapter leads.</p>
+            <Pill href={applyHref} variant="ink">
+              Join
+            </Pill>
           </li>
         </ul>
       </Section>
 
-      <Section n="05.2" title="At work" className="pb-[clamp(70px,9vw,120px)] pt-4">
-        <div className="grid gap-5 md:grid-cols-3">
+      <Section n="05.2" title="In session" className="pb-[clamp(70px,9vw,120px)] pt-6">
+        <div className="grid gap-6 md:grid-cols-3">
           <Figure n={1} caption={meeting.caption} className="md:col-span-2">
             <img src={meeting.src} alt={meeting.alt} loading="lazy" className="aspect-[16/9] w-full object-cover" />
           </Figure>

@@ -1,47 +1,11 @@
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 export const EASE_IN_OUT = [0.76, 0, 0.24, 1] as const;
 
-/* ─── Lines that slide up from behind a mask ─────────────────────── */
-export function MaskLines({
-  lines,
-  className = '',
-  delay = 0,
-  stagger = 0.08,
-  as: Tag = 'div',
-}: {
-  lines: ReactNode[];
-  className?: string;
-  delay?: number;
-  stagger?: number;
-  as?: 'div' | 'h1' | 'h2' | 'h3' | 'p';
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
-  const reduce = useReducedMotion();
-  const MotionTag = motion[Tag] as typeof motion.div;
-  return (
-    <MotionTag ref={ref} className={className}>
-      {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em] pt-[0.5em] -mt-[0.5em]">
-          <motion.span
-            className="block"
-            initial={reduce ? false : { y: '110%' }}
-            animate={inView || reduce ? { y: '0%' } : { y: '110%' }}
-            transition={{ duration: 1.05, ease: EASE, delay: delay + i * stagger }}
-          >
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </MotionTag>
-  );
-}
-
-/* ─── Simple fade/rise on enter ───────────────────────────────────── */
+/* ─── Fade/rise on enter ──────────────────────────────────────────── */
 export function Rise({ children, delay = 0, className = '', y = 28 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
@@ -56,32 +20,6 @@ export function Rise({ children, delay = 0, className = '', y = 28 }: { children
     >
       {children}
     </motion.div>
-  );
-}
-
-/* ─── Paragraph whose words ink in as you scroll ─────────────────── */
-export function ScrollInk({ text, className = '', accent = [] as string[] }: { text: string; className?: string; accent?: string[] }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] });
-  const words = text.split(' ');
-  return (
-    <p ref={ref} className={className}>
-      {words.map((w, i) => (
-        <InkWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} accent={accent.includes(w.replace(/[.,—:]/g, ''))}>
-          {w}
-        </InkWord>
-      ))}
-    </p>
-  );
-}
-
-function InkWord({ children, progress, range, accent }: { children: string; progress: MotionValue<number>; range: [number, number]; accent: boolean }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const reduce = useReducedMotion();
-  return (
-    <motion.span style={{ opacity: reduce ? 1 : opacity }} className={accent ? 'serif italic text-pen' : ''}>
-      {children}{' '}
-    </motion.span>
   );
 }
 
@@ -127,31 +65,30 @@ export function Arrow({ className = '', dir = 'ne' }: { className?: string; dir?
   );
 }
 
-/* ─── Button: a squared, document-style action ───────────────────── */
+/* ─── Buttons: glowing pills ─────────────────────────────────────── */
 type PillProps = {
   href: string;
   children: ReactNode;
+  /** ink = filled phosphor · signal = chrome · paper/ghost = outline */
   variant?: 'ink' | 'paper' | 'signal' | 'ghost' | 'ghost-dark';
   className?: string;
 };
 
 export function Pill({ href, children, variant = 'ink', className = '' }: PillProps) {
-  const base =
-    'group relative inline-flex items-center justify-between gap-5 rounded-full px-6 py-3 text-[15px] font-[700] tracking-[-0.005em] transition-[filter,transform] duration-150';
   const styles: Record<string, string> = {
-    ink: 'btn-aqua',
-    paper: 'btn-chrome',
-    signal: 'btn-pink',
-    ghost: 'btn-chrome',
-    'ghost-dark': 'btn-chrome',
+    ink: 'btn-phos',
+    signal: 'btn-chrome',
+    paper: 'btn-ghost',
+    ghost: 'btn-ghost',
+    'ghost-dark': 'btn-ghost',
   };
+  const cls = `pill group px-6 py-3 text-[13px] transition-[background,filter,transform] duration-200 active:translate-y-px ${styles[variant]} ${className}`;
   const inner = (
     <>
       <span>{children}</span>
-      <Arrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />
+      <Arrow className="h-3 w-3 transition-transform duration-300 group-hover:rotate-45" />
     </>
   );
-  const cls = `${base} ${styles[variant]} ${className}`;
   if (/^(https?:|mailto:|#)/.test(href)) {
     return (
       <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
@@ -166,13 +103,18 @@ export function Pill({ href, children, variant = 'ink', className = '' }: PillPr
   );
 }
 
-/* ═══ Proof marks ═══════════════════════════════════════════════════ */
+/** A small outline label in the style of the reference pills. */
+export function Tag({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <span className={`pill crt-soft px-4 py-1.5 text-[11px] tracking-[0.06em] ${className}`}>{children}</span>;
+}
+
+/* ═══ Find & replace ════════════════════════════════════════════════ */
 
 /**
- * A misconception, struck through by the editor's pen, with the correction
- * written in above it. Screen readers hear only the corrected sentence.
+ * A misconception struck through in pink, with the correction written above
+ * it. Screen readers hear only the corrected sentence.
  */
-export function Strike({ wrong, right, className = '', delay = 0.2, dark = false }: { wrong: string; right: string; className?: string; delay?: number; dark?: boolean }) {
+export function Strike({ wrong, right, className = '', delay = 0.2 }: { wrong: string; right: string; className?: string; delay?: number; dark?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   const reduce = useReducedMotion();
@@ -181,7 +123,7 @@ export function Strike({ wrong, right, className = '', delay = 0.2, dark = false
     <span ref={ref} className={`relative mt-[0.62em] inline-block ${className}`}>
       <span className="sr-only">{right}</span>
       <span aria-hidden="true" className="strike-wrap">
-        <motion.span className="inline-block" animate={on ? { opacity: 0.32 } : { opacity: 1 }} transition={{ duration: 0.6, delay: delay + 0.4 }}>
+        <motion.span className="inline-block" animate={on ? { opacity: 0.28 } : { opacity: 1 }} transition={{ duration: 0.6, delay: delay + 0.4 }}>
           {wrong}
         </motion.span>
         <motion.span
@@ -194,13 +136,12 @@ export function Strike({ wrong, right, className = '', delay = 0.2, dark = false
       </span>
       <motion.span
         aria-hidden="true"
-        className={`serif absolute bottom-[78%] left-[0.1em] whitespace-nowrap text-[0.62em] italic leading-none tracking-[-0.02em] ${dark ? 'text-signal' : 'text-pen'}`}
+        className="crt absolute bottom-[80%] left-[0.08em] whitespace-nowrap font-mono text-[0.46em] font-[600] normal-case leading-none tracking-[-0.02em]"
         initial={reduce ? false : { opacity: 0, y: 12 }}
         animate={on ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.7, ease: EASE, delay: delay + 0.6 }}
       >
-        <span className="mr-[0.08em] not-italic">‸</span>
-        {right}
+        ‸{right}
       </motion.span>
     </span>
   );
@@ -217,10 +158,10 @@ export function Fn({ n }: { n: number }) {
 
 export function Footnotes({ notes, className = '' }: { notes: ReactNode[]; className?: string }) {
   return (
-    <ol className={`rule mt-12 space-y-2 border-t pt-4 text-[13px] leading-relaxed text-mute ${className}`}>
+    <ol className={`rule mt-12 space-y-2 border-t pt-4 text-[13px] leading-relaxed text-dim ${className}`}>
       {notes.map((n, i) => (
         <li key={i} id={`fn-${i + 1}`} className="grid grid-cols-[36px_1fr]">
-          <span className="mono pt-[2px] text-pen">[{i + 1}]</span>
+          <span className="mono pt-[2px] text-mint">[{i + 1}]</span>
           <span>{n}</span>
         </li>
       ))}
@@ -229,8 +170,8 @@ export function Footnotes({ notes, className = '' }: { notes: ReactNode[]; class
 }
 
 /**
- * A numbered document section: the left rail carries the section number,
- * a title and optional margin notes; the body takes the rest of the measure.
+ * A numbered section: a thin mono header rail ("§ 01 —— TITLE"), then content.
+ * `margin` is kept for compatibility and shown as a short note under the rail.
  */
 export function Section({
   n,
@@ -238,7 +179,6 @@ export function Section({
   margin,
   children,
   className = '',
-  dark = false,
   id,
 }: {
   n: string;
@@ -250,46 +190,36 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`gutter ${dark ? 'on-dark bg-ink text-paper' : ''} ${className}`}>
-      <div className="win-title mb-10 flex items-center justify-between rounded-[8px] border-2 border-[#0b3a9e] px-3 py-1.5">
-        <div className="pixel flex items-center gap-2 text-[13px] normal-case">
-          <Sparkle className="h-3.5 w-3.5 text-lime" />
-          <span>{title.charAt(0).toUpperCase() + title.slice(1)}</span>
-          <span className="hidden opacity-70 sm:inline">— section {n}</span>
-        </div>
-        <div className="flex gap-1" aria-hidden="true">
-          <span className="win-btn">_</span>
-          <span className="win-btn">□</span>
-          <span className="win-btn close">×</span>
-        </div>
+    <section id={id} className={`gutter relative ${className}`}>
+      <div className="mono mb-12 flex items-center gap-4 text-dim">
+        <span className="text-mint">§ {n}</span>
+        <span className="h-px flex-1 bg-[var(--line-strong)]" />
+        <span className="crt-soft">{title}</span>
+        <span className="hidden gap-1 sm:flex" aria-hidden="true">
+          <span className="h-2 w-2 bg-faint" />
+          <span className="h-2 w-2 bg-faint" />
+          <span className="h-2 w-2 bg-mint shadow-[0_0_8px_#72ffb6]" />
+        </span>
       </div>
-      {margin ? (
-        <div className="grid gap-x-10 gap-y-6 md:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
-          <div className="md:sticky md:top-[96px] md:self-start">
-            <div className={`hidden rounded-[8px] border-2 p-4 text-[14px] leading-relaxed md:block ${dark ? 'border-paper/25 text-paper/70' : 'border-ink/15 bg-white/70 text-mute'}`}>
-              <div className={`pixel mb-2 text-[12px] ${dark ? 'text-signal' : 'text-pen'}`}>ⓘ Note</div>
-              {margin}
-            </div>
-          </div>
-          <div className="min-w-0">{children}</div>
-        </div>
-      ) : (
-        <div className="min-w-0">{children}</div>
-      )}
+      {margin ? <p className="mono -mt-8 mb-10 max-w-[560px] normal-case tracking-[0.02em] text-faint">{margin}</p> : null}
+      {children}
     </section>
   );
 }
 
-/** A captioned photo, framed like a picture opened in a 2000s photo viewer. */
+/** A photo in a classic greyscale Win98 picture window. */
 export function Figure({ n, caption, children, className = '' }: { n: number | string; caption: string; children: ReactNode; className?: string }) {
   return (
-    <figure className={`win ${className}`}>
-      <div className="win-title pixel flex items-center justify-between px-2.5 py-1 text-[12px] normal-case">
-        <span className="truncate">photo_{String(n).padStart(3, '0')}.jpg</span>
-        <span className="win-btn close h-4 w-4 text-[10px]" aria-hidden="true">×</span>
+    <figure className={`w98 ${className}`}>
+      <div className="w98-title flex items-center justify-between px-1.5 py-[3px]">
+        <span className="truncate">img_{String(n).padStart(3, '0')}.bmp</span>
+        <span className="flex gap-[2px]" aria-hidden="true">
+          <span className="w98-btn">_</span>
+          <span className="w98-btn">×</span>
+        </span>
       </div>
-      <div className="relative overflow-hidden bg-ink-2">{children}</div>
-      <figcaption className="win-body-silver border-t border-ink/15 px-3 py-2 text-[13px] leading-snug text-mute">{caption}</figcaption>
+      <div className="w98-sunken relative mt-[3px] overflow-hidden bg-black p-[2px]">{children}</div>
+      <figcaption className="w98-sunken mt-[3px] truncate px-2 py-1 font-mono text-[11.5px] text-[#222]">{caption}</figcaption>
     </figure>
   );
 }
@@ -297,7 +227,10 @@ export function Figure({ n, caption, children, className = '' }: { n: number | s
 /** ☑ achieved / ☐ planned — keeps achievements and intentions visibly apart. */
 export function Check({ done }: { done: boolean }) {
   return (
-    <span aria-label={done ? 'Achieved' : 'Planned'} className={`mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-[3px] border-2 ${done ? 'border-[#1d8a1d] bg-[linear-gradient(180deg,#9ff08f,#2fae2f)] text-white' : 'border-dashed border-ink/45 bg-white'}`}>
+    <span
+      aria-label={done ? 'Achieved' : 'Planned'}
+      className={`mt-[3px] grid h-4 w-4 shrink-0 place-items-center border ${done ? 'border-mint bg-mint/15 text-mint shadow-[0_0_8px_rgba(114,255,182,0.5)]' : 'border-dashed border-faint'}`}
+    >
       {done && (
         <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
           <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -315,7 +248,7 @@ export function RevealImage({ src, alt, className = '' }: { src: string; alt: st
   return (
     <motion.div
       ref={ref}
-      className={`relative overflow-hidden bg-ink-2 ${className}`}
+      className={`relative overflow-hidden bg-panel ${className}`}
       initial={reduce ? false : { clipPath: 'inset(12% 8% 12% 8%)' }}
       animate={inView || reduce ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
       transition={{ duration: 1.3, ease: EASE }}
@@ -335,8 +268,6 @@ export function RevealImage({ src, alt, className = '' }: { src: string; alt: st
   );
 }
 
-/* ═══ Y2K furniture ═════════════════════════════════════════════════ */
-
 /** Four-point sparkle star that twinkles. */
 export function Sparkle({ className = '', delay = 0 }: { className?: string; delay?: number }) {
   return (
@@ -346,7 +277,7 @@ export function Sparkle({ className = '', delay = 0 }: { className?: string; del
   );
 }
 
-/** A window with a glossy title bar. */
+/** A dark window with a bevelled title bar. */
 export function Window({
   title,
   children,
@@ -363,14 +294,14 @@ export function Window({
   return (
     <div className={`win ${className}`}>
       <div className="win-title flex items-center justify-between gap-3 px-2.5 py-1.5">
-        <div className="pixel flex min-w-0 items-center gap-2 text-[13px] normal-case">
-          {icon ?? <Sparkle className="h-3.5 w-3.5 shrink-0 text-lime" />}
+        <div className="mono flex min-w-0 items-center gap-2 text-[11px] normal-case tracking-[0.04em]">
+          {icon ?? <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-mint shadow-[0_0_6px_#72ffb6]" />}
           <span className="truncate">{title}</span>
         </div>
         <div className="flex shrink-0 gap-1" aria-hidden="true">
           <span className="win-btn">_</span>
           <span className="win-btn">□</span>
-          <span className="win-btn close">×</span>
+          <span className="win-btn">×</span>
         </div>
       </div>
       <div className={bodyClassName}>{children}</div>

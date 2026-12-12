@@ -12,31 +12,25 @@ Every word on the website, in the order visitors see it. Edit anything and send 
 ---
 
 ## Menus (every page)
-- **Home hero background:** the end-of-session celebration video, slightly transparent, with a camcorder frame (REC · PLAY · timecode)
-- **Top menu bar:** logo · Home · About ▾ · Olympiad · Team · Get involved · ✉ Contact · ♥ Donate
-- **About ▾ drop-down** (also shown as tabs at the top of these four pages):
-  - Who we are — Mission, principles and where we teach
-  - Research — Why people make the money choices they do
-  - Chapters — Start or join a youth-led chapter
-  - Press — Facts, boilerplate, logo, media contact
-- **Bottom taskbar:** "start" (opens every page + quick actions: Donate, Start a chapter, Partner with us, Press kit) · current page · clock
-- **Penny, the coin guide** (bottom-right, says hello once per visit): "Hi, I'm Penny! What brings you here?" → I want to donate · I want to volunteer · I want to start a chapter · I represent an organization · I'm a journalist
+- **Home hero background:** the end-of-session celebration video, rendered as a dark green CRT screen with a camcorder frame (REC · CH 03 · timecode)
+- **Top menu bar:** logo · Home · About ▾ · Olympiad · Team · Get involved · clock · Contact · Donate (phones: Menu)
+- **About ▾ drop-down** (also tabs on those pages): Who we are · Research · Chapters · Press
 
 ## Photo stories (home page slideshow)
 Edit these in `src/config/gallery.ts` → `stories`. Each has a label, a title and one or two sentences:
-- **Desk by desk** (In class, photo uniform-lesson.webp): The educator leaves the board and goes from desk to desk, checking each workbook.
-- **Starting young** (Primary school, photo young-learners.webp): Some of our students are still in primary school, so these lessons start with the basics.
-- **Every desk taken** (Secondary school, photo secondary-class.webp): A full secondary-school class. The educator at the front is only a few years older than her students.
-- **Two flags, one table** (Across borders, photo international-session.webp): Kazakh and Tajik flags on the table at one of our international sessions.
-- **At the whiteboard** (Workshop, photo whiteboard-lesson.webp): A small workshop: one whiteboard, one long table, everyone writing.
-- **Front row** (In class, photo boys-class.webp): A class of schoolboys, with portraits of scholars on the wall behind them.
-- **Planning the term** (Team meeting, photo roundtable.webp): The team meets around one table to plan sessions and split up the work.
-- **Three students, one mentor** (Mentoring, photo mentoring.webp): Small groups make it easier to ask the questions nobody asks in front of a full class.
-- **Where lessons get written** (Behind the scenes, photo team-workroom.webp): Laptops, notebooks and a lot of sticky notes. This is where our curriculum is drafted.
-- **Types of income** (Workshop, photo speaker.webp): A workshop on the different ways people earn money.
-- **The volunteers** (After the event, photo selfie.webp): The team that ran the session, once it was over.
+- **At the desk** (Secondary school, photo uniform-lesson.webp): Instruction moves from the board to the desk. Every workbook is checked.
+- **Early foundations** (Primary school, photo young-learners.webp): Money habits form early. So do our lessons.
+- **Full room** (Secondary school, photo secondary-class.webp): A full class, led by an educator a few years older than her students.
+- **Two flags, one table** (International, photo international-session.webp): Kazakh and Tajik flags at the same session.
+- **Whiteboard** (Workshop, photo whiteboard-lesson.webp): Small groups. Every student works the problem.
+- **Front row** (In class, photo boys-class.webp): Questions first, answers second.
+- **The planning table** (Operations, photo roundtable.webp): Sessions, curriculum and chapters are planned here.
+- **Three students, one mentor** (Mentoring, photo mentoring.webp): Small groups get the questions large ones never ask.
+- **Drafting room** (Curriculum, photo team-workroom.webp): Where the lessons are written and rewritten.
+- **Types of income** (Workshop, photo speaker.webp): A session on the ways people earn.
+- **After the session** (Volunteers, photo selfie.webp): The volunteers who ran it.
 
-All photos get the same soft film filter automatically (warmer, brighter, slightly richer), so photos from different phones look like one set.
+All photos get the same grade automatically (cool, slightly desaturated, deep blacks), so photos from different phones look like one set.
 
 ## Partner slider (home page hero)
 Peshraft — **Partner** · UNICEF, IFC, Freedom Bank, IEO — **Engagement**. Real logos can be added to `src/assets/partners/` (see the README there); until then, names are shown.
@@ -45,238 +39,246 @@ Peshraft — **Partner** · UNICEF, IFC, Freedom Bank, IEO — **Engagement**. R
 ## Home  (/)
 
 REC
-▶ PLAY · SP
-end_of_session.wmv
+CH 03 · SP
+END_OF_SESSION.WMV
 00:00:00
+FINANCIAL LITERACY
+BEHAVIORAL RESEARCH
+MONEY IS
+[~~MATH.~~ → A BEHAVIOR.]
+WE TEACH IT.
 
-Global Capital League · since 2023
+One of Asia's largest youth-led financial literacy nonprofits. Free education for 2,400+ students across 14+ countries.
 
-Money is
-[~~math.~~ → a behavior.]
-We teach it.
-
-Free money lessons for school and university students in 14+ countries, taught by young people and built on our research into how people spend, save and borrow.
-
-Inside our classes
-Donate
-Start a chapter
-impact.exe
+SUPPORT THE WORK
+SEE THE WORK
+EST. 2023
+PARTNER & ENGAGEMENT
+How we describe these
+Partner: Peshraft. Institutional engagement with UNICEF, IFC, Freedom Bank, IEO, which is not a formal partnership or endorsement.
 2,400+
-students taught
+STUDENTS EDUCATED
 14+
-countries
-1st
-economics olympiad in Tajikistan
+COUNTRIES
+1ST
+ECONOMICS OLYMPIAD IN TAJIKISTAN
 $0
-paid by any student
-Partners & engagement
-How we describe these ▸
-Partner: Peshraft. Institutional engagement with UNICEF, IFC, Freedom Bank, IEO — not a formal partnership or endorsement.
-Inside our classes.
+TUITION
+§ 01
+FIELD RECORD
+THE WORK.
 
-Photos from our sessions, each with a note on what was happening.
+SESSIONS, 2023 TO NOW. EACH CAPTION STATES WHAT THE PHOTO SHOWS.
 
-📷 GCL Stories — 1 of 11
-Story 01 · In class
-Desk by desk
+uniform-lesson.bmp — GCL Paint
+A GCL educator in a grey blazer talks with students in school uniform as they write in their workbooks
+01 / 11
+01 — SECONDARY SCHOOL
+AT THE DESK
 
-The educator leaves the board and goes from desk to desk, checking each workbook.
+Instruction moves from the board to the desk. Every workbook is checked.
 
-live_workshop.wmv — GCL Player
-♪ A GCL workshop in progress
-young_learner.wmv — GCL Player
-♪ A young student following a session
-Why behavior
-— section 01
-Knowing
-≠
-doing.
+01
+At the desk
+02
+Early foundations
+03
+Full room
+04
+Two flags, one table
+05
+Whiteboard
+06
+Front row
+07
+The planning table
+08
+Three students, one mentor
+09
+Drafting room
+10
+Types of income
+11
+After the session
+workshop.wmv — media player
+IN PROGRESS
+student.wmv — media player
+A SESSION
+§ 02
+THESIS
+KNOWLEDGE
+≠ BEHAVIOR.
 
-Plenty of people know how interest works and still take on debt they can't afford. So our lessons cover the habits and pressures behind money decisions as well as the facts.
+Most financial education stops at definitions. Ours addresses what drives the decision.
 
-decision.txt — Notepad
-// what goes into a money decision
-knowledge
-+
-cognitive biases
-+
-logical fallacies
-+
-cultural expectations
-+
-social pressures
-+
-individual experience
-▌
-Setup Wizard — Financial education without barriers
-GCL Mission
-Installer v2026
-Our mission
+C:\GCL\decision.txt
+// inputs to a financial decision
+decision = knowledge
++ cognitive biases
++ logical fallacies
++ cultural expectations
++ social pressures
++ individual experience
+C:\GCL\mission.exe
+C:\GCL> mission --remove-barriers
 
-A young person's access to financial education should depend on…
+ACCESS TO FINANCIAL EDUCATION SHOULD DEPEND ON
 
-✓
-Geography
-Removed ✓ Remote and rural regions far from specialized instruction
-✓
-Background
-Removed ✓ Socioeconomic circumstances a young person did not choose
-✓
-Fees
-Removed ✓ Participation costs that keep families out
-✓
-Infrastructure
-Removed ✓ Places without schools, teachers or resources for economics
-Removing barriers…
-100%
-… nothing.
-Done. Financial education without barriers: that's the mission.
-What we run
-— section 02
-Four programs, one mission.
-C:\GCL\Economics Olympiad
-Economics Olympiad
-We organized Tajikistan's first. Now we want to help start more.
-Open ▶
-C:\GCL\Free lessons
-Free lessons
-Classes in schools and communities, including remote regions. Students pay nothing.
-Open ▶
-C:\GCL\Research
-Research
-Why people make the money choices they do. The findings go into our lessons.
-Open ▶
-C:\GCL\Chapters
-Chapters
-Student-run GCL groups. Ten people at a first event is enough to start one.
-Open ▶
-Youth-led
-— section 03
-Young people are
-[~~beneficiaries.~~ → leaders.]
+[ OK ]
+GEOGRAPHY
+Remote and rural regions without specialized instruction.
+[ OK ]
+BACKGROUND
+Circumstances a young person did not choose.
+[ OK ]
+FEES
+Costs that keep families out.
+[ OK ]
+INFRASTRUCTURE
+Schools without economics teachers or resources.
+[████████████████████████████████] 100%
+NOTHING.▌
+§ 03
+PROGRAMS
+FOUR PROGRAMS.
+MILESTONE
+ECONOMICS OLYMPIAD
+Tajikistan's first. Organized by GCL.
+ACCESS
+FREE EDUCATION
+No fees. No entry requirements. Remote regions included.
+INQUIRY
+RESEARCH
+Cognitive bias, culture and financial decisions.
+NETWORK
+CHAPTERS
+Student-run. Locally led. One standard.
+§ 04
+LEADERSHIP
+YOUNG PEOPLE ARE
+[~~BENEFICIARIES.~~ → LEADERS.]
 
-GCL's leadership team is made up of young people. Students teach the classes, write the curriculum and run the chapters.
+Students teach the classes, write the curriculum and run the chapters.
 
-Meet the team
-Volunteer
+LEADERSHIP
+VOLUNTEER
 Planning session
 Team meeting
 Small-group work
 At the front of the room
 Learning online
-New Connection Wizard
-How would you like to help?
-Donate
-Keeps lessons free
-Volunteer
-Teach, research or build
-Partner
-For institutions
-Start a chapter
-In your school or city
-Questions? globalcapitalleague@gmail.com
-All the ways to help
+JOIN THE WORK.
+01
+DONATE
+Fund free education.
+02
+VOLUNTEER
+Teach, research or build.
+03
+PARTNER
+For institutions.
+04
+START A CHAPTER
+Bring GCL to your city.
+
+DIRECT LINE: GLOBALCAPITALLEAGUE@GMAIL.COM
 
 ---
 
 ## About  (/about)
 
-About — Global Capital League
-gcl://about
-Who we are
-Research
-Chapters
-Press
-Money lessons for students who weren't getting any.
-Global Capital League (GCL) is a youth-led nonprofit founded by Mirzo Abdulloev in 2023. We run free money lessons for young people, research how people make money decisions, and organized Tajikistan's first Economics Olympiad.
-A secondary-school class during a GCL session.
-Mission and vision
-— section 01.1
-mission.txt
-Mission
+§ 01
+C:\GCL\ABOUT
+WHO WE ARE
+WHO WE ARE
+RESEARCH
+CHAPTERS
+PRESS
+FINANCIAL EDUCATION, WITHOUT BARRIERS.
+Global Capital League is a youth-led nonprofit founded by Mirzo Abdulloev in 2023. We teach financial literacy free of charge, research the behavior behind money, and build academic opportunity where none existed.
+Every desk taken
+§ 01.1
+MANDATE
+MISSION
 
-Remove the barriers that keep young people from learning about money, through research, lessons adapted to local culture, and youth-led projects.
+Remove the barriers between young people and financial education, through research, culturally adapted teaching and youth leadership.
 
-vision.txt
-Vision
+VISION
 
-Every young person gets the chance to learn how money and economies work.
+Every young person can learn how money and economies work, and use it to change their life and community.
 
-How we work
-— section 01.2
-Our three principles.
-1
-Financial education must be accessible.
+§ 01.2
+PRINCIPLES
+01
+ACCESSIBLE.
 
-No fees, no entry requirements, and outreach that goes beyond major cities.
+No fees, no entry requirements, and outreach beyond the major cities.
 
-2
-Financial education must reflect the realities of the communities it serves.
+02
+CULTURALLY GROUNDED.
 
-Money means different things in different cultures. Teaching has to start from there.
+Money means different things in different places. Teaching starts there.
 
-3
-Young people must have opportunities to lead educational and societal change.
+03
+YOUTH-LED.
 
-Not only as students, but as researchers, educators and organizers.
+Young people lead as researchers, educators and organizers, not only as students.
 
-Where we teach
-— section 01.3
-Beyond the big cities.
+§ 01.3
+REACH
+BEYOND THE MAJOR CITIES.
 
-Distance, missing teachers and fees keep many young people from ever learning how money works.
+Distance, cost and missing teachers decide who learns about money. We remove the cost and go to the students. Next: more remote and underserved regions.
 
-So we charge nothing and take lessons beyond major cities. Our next goal is to reach more remote and underserved regions.
-
-Help us reach more students
+FUND THE NEXT REGION
 Starting young
 First lessons on money
 From the back row
-Built to last
-— section 01.4
-Built to outlast any one event.
+§ 01.4
+PERMANENCE
+BUILT TO OUTLAST ITS FOUNDERS.
 
-The research program, the curriculum, the Olympiad and the chapter network are meant to keep going after a single event or a single team. Young people run each of them.
+Research, curriculum, the Olympiad and the chapter network are designed to run beyond any single event or team.
 
-Our research
-Meet the team
+RESEARCH
+LEADERSHIP
 Where lessons are made
 
 ---
 
 ## Research  (/research)
 
-Research — Global Capital League
-gcl://about/research
-Who we are
-Research
-Chapters
-Press
-Why do smart people make bad money choices?
-That is our research question. We study cognitive biases, logical fallacies and cultural habits, then build our lessons around what we find.
-Try the experiment
-What we study
-— section 02.1
-What we study.
-research_areas.xls
-	A · Code	B · Area	C · What we look at
-1	R-01	Cognitive biases	How biases shape perceptions of financial risk and opportunity.
-2	R-02	Logical fallacies	The flawed reasoning that leads to poor financial decisions.
-3	R-03	Cultural differences	Attitudes toward saving, spending, borrowing and money management across cultures.
-4	R-04	Social & family expectations	How the people around us influence what we do with money.
-5	R-05	Knowledge vs. behavior	Why knowing what to do so often fails to change what we actually do.
-6	R-06	Limits of standard curricula	Where one-size-fits-all financial education breaks down across diverse populations.
-From research to lessons
-— section 02.2
-One curriculum for [~~everyone.~~ → every culture.]
+§ 02
+C:\GCL\ABOUT\RESEARCH
+RESEARCH
+WHO WE ARE
+RESEARCH
+CHAPTERS
+PRESS
+WHY PEOPLE DECIDE.
+We study the cognitive, cultural and social forces behind financial decisions. The curriculum is built on the findings.
+TEST YOURSELF
+§ 02.1
+AREAS
+C:\GCL\research_areas.xls
+CODE	AREA	QUESTION
+R-01	COGNITIVE BIASES	How bias distorts the perception of risk and opportunity.
+R-02	LOGICAL FALLACIES	Flawed reasoning behind poor financial decisions.
+R-03	CULTURAL DIFFERENCES	Saving, spending and borrowing norms across cultures.
+R-04	FAMILY & SOCIAL PRESSURE	How expectations of others shape money decisions.
+R-05	KNOWLEDGE VS. BEHAVIOR	Why knowing the right answer rarely changes the action.
+R-06	LIMITS OF STANDARD CURRICULA	Where one-size-fits-all financial education fails.
+§ 02.2
+METHOD
+ONE CURRICULUM FOR [~~EVERYONE.~~ → EVERY CULTURE.]
 
-Saving, borrowing and family money mean different things in different places. A lesson that works in one country can fail in the next, so we adapt each one to the culture it is taught in.
+Saving, borrowing and family money carry different meanings in different places. Each lesson is adapted to the culture it is taught in.
 
 Presenting a project
-EXHIBIT A — TRY IT YOURSELF
-Your brain on money.
+EXHIBIT A — TEST YOURSELF
+YOUR BRAIN ON MONEY.
 
-Three classic decisions from behavioral economics. Answer honestly — there is no score, only a mirror. This is the kind of reasoning GCL studies and teaches.
+Three classic decisions from behavioral economics. Answer honestly.
 
 01 ○
 02 ○
@@ -289,163 +291,165 @@ OPTION A
 $100 today
 OPTION B
 $110 next week
-Collaborate
-— section 02.3
-Researchers and institutions: work with us.
-Propose a collaboration
+§ 02.3
+COLLABORATE
+RESEARCHERS AND INSTITUTIONS: WORK WITH US.
+PROPOSE A COLLABORATION
 
 ---
 
 ## Olympiad  (/olympiad)
 
-Economics Olympiad — Global Capital League
-gcl://olympiad
-Tajikistan's first Economics Olympiad.
-Organized by GCL. A national academic competition in economics, in a country that did not have one.
+§ 06
+C:\GCL\OLYMPIAD
+ECONOMICS OLYMPIAD
+TAJIKISTAN'S FIRST ECONOMICS OLYMPIAD.
+A national academic competition in economics, organized by GCL.
 A full classroom
-The record
-— section 06.1
-Achievement unlocked!
-National milestone
-First Economics Olympiad in Tajikistan
+§ 06.1
+RECORD
+NATIONAL MILESTONE
+FIRST OF ITS KIND
 01
-The gap
+THE GAP
 
-Students in Tajikistan had few ways to compete in economics or show what they knew beyond school grades.
+Students in Tajikistan had few routes into competitive economics.
 
 02
-What we built
+THE BUILD
 
-The country's first Economics Olympiad: a national stage for economics outside the classroom.
+GCL organized the country's first Economics Olympiad.
 
 03
-Why it matters
+THE SHIFT
 
-It took GCL from teaching personal finance to opening academic paths in economics.
+From teaching personal finance to opening academic paths in economics.
 
-What's next
-— section 06.2
-The next Olympiad could be [~~nowhere.~~ → in your country.]
+§ 06.2
+NEXT
+THE NEXT OLYMPIAD COULD BE [~~NOWHERE.~~ → IN YOUR COUNTRY.]
 
-We plan to help start or support economics olympiads in more countries where students have few academic opportunities in economics and finance. If that sounds like yours, talk to us.
+We intend to help establish olympiads where economics competitions and resources are scarce.
 
-Bring an Olympiad to your country
+BRING IT TO YOUR COUNTRY
 Questions from the front row
 
 ---
 
 ## Chapters  (/chapters)
 
-Chapters — Global Capital League
-gcl://about/chapters
-Who we are
-Research
-Chapters
-Press
-Start GCL in your city.
-Chapters are local GCL groups run by students. Each one teaches its own community, using our materials and with our support.
-Start a chapter
-What members do
-— section 03.1
-What members do.
-member_tasks.txt
-Financial literacy education and community outreach
+§ 03
+C:\GCL\ABOUT\CHAPTERS
+CHAPTERS
+WHO WE ARE
+RESEARCH
+CHAPTERS
+PRESS
+START A CHAPTER.
+Chapters take GCL to new cities. Student-run, supported by the central team, held to one standard.
+APPLY
+§ 03.1
+REMIT
+WHAT MEMBERS DO.
+C:\GCL\remit.txt
+Teaching and community outreach
 Behavioral finance research
-Curriculum development and cultural adaptation
-Educational project management
+Curriculum design and adaptation
+Project management
 International collaboration
 Local nonprofit leadership
 New academic initiatives
 Volunteers after class
 Small-group work
-Start a chapter
-— section 03.2
-One room. Ten people. A chapter.
+§ 03.2
+PROTOCOL
+ONE ROOM. TEN PEOPLE. A CHAPTER.
 
-You don't need funding, permission or a finance degree. Four steps:
+No funding, permission or finance degree required.
 
-1
-Register
+01
+REGISTER
 
-Tell us who you are and where you are. We connect you with the chapter team.
+Tell us who you are and where. We connect you with the chapter team.
 
-2
-Organize
+02
+ORGANIZE
 
-Plan your first financial literacy event with GCL materials and support.
+Plan a first event with GCL materials and support.
 
-3
-Host
+03
+HOST
 
 Run it with at least ten verified attendees.
 
-4
-Go live
+04
+LAUNCH
 
-Your chapter is officially recognized and joins the network. You become its Chapter Founder.
+The chapter is recognized and joins the network. You become its Chapter Founder.
 
-Chapter Founder
+CHAPTER FOUNDER
 
-A permanent title for whoever opens a chapter.
+Permanent title for whoever opens a chapter.
 
-Chapter Reviver
+CHAPTER REVIVER
 
-A chapter with no verified event for six months goes dormant. Whoever revives it with a new event earns this title.
+For whoever revives a chapter dormant six months or more, with a new verified event.
 
-Apply to start a chapter
+APPLY TO START A CHAPTER
 
 ---
 
 ## Team  (/team)
 
-Team — Global Capital League
-gcl://team
-The people running GCL.
-Five people lead GCL. Many more teach, research and run chapters with them.
-Leadership
-— section 05.1
-Mirzo Abdulloev — Profile
+§ 05
+C:\GCL\TEAM
+LEADERSHIP
+LEADERSHIP.
+GCL is run by young people. Five lead it; many more teach, research and run chapters.
+§ 05.1
+DIRECTORY
+01
 MA
-Founder
-Mirzo Abdulloev
+MIRZO ABDULLOEV
+FOUNDER
 
-Established the organization's institutional vision and leads its overarching mission of expanding access to financial and economic education.
+Set GCL's institutional vision. Leads the mission to widen access to financial and economic education.
 
-Madina Ghulomova — Profile
+02
 MG
-Chief Technology Officer
-Madina Ghulomova
+MADINA GHULOMOVA
+CHIEF TECHNOLOGY OFFICER
 
-Leads GCL's technological direction and the digital infrastructure behind its educational and institutional work.
+Leads technology and the digital infrastructure behind GCL's programs.
 
-Shabnam Jumaeva — Profile
+03
 SJ
-Chief Operating Officer
-Shabnam Jumaeva
+SHABNAM JUMAEVA
+CHIEF OPERATING OFFICER
 
-Runs organizational operations and internal coordination, and implements institutional initiatives.
+Runs operations, coordination and the delivery of institutional initiatives.
 
-Abdulmusavvir — Profile
+04
 A
-Head of Curriculum
-Abdulmusavvir
+ABDULMUSAVVIR
+HEAD OF CURRICULUM
 
-Develops the curriculum and instructional content, and builds GCL's educational philosophy into every learning resource.
+Owns the curriculum and every teaching resource built from it.
 
-Nasima — Profile
+05
 N
-Chapter Director
-Nasima
+NASIMA
+CHAPTER DIRECTOR
 
-Coordinates chapters, develops the international network and supports locally led initiatives.
+Coordinates the chapters and grows the international network.
 
-You? — New profile
+06 · OPEN
 
-Educators, researchers, chapter leads and volunteers make up the rest of GCL. There is room for you.
+Educators, researchers and chapter leads.
 
-Join the team
-At work
-— section 05.2
+JOIN
+§ 05.2
+IN SESSION
 Team meeting
 Every voice at the table
 The team after an event
@@ -455,17 +459,18 @@ Presenting a project
 
 ## Press  (/press)
 
-Press — Global Capital League
-gcl://about/press
-Who we are
-Research
-Chapters
-Press
-The record, ready to quote.
-Facts, the official description, names and the logo — plus how to describe our partners accurately.
-Media contact
-Key facts
-— section 04.1
+§ 04
+C:\GCL\ABOUT\PRESS
+PRESS
+WHO WE ARE
+RESEARCH
+CHAPTERS
+PRESS
+PRESS KIT.
+Facts, boilerplate, leadership, photographs and brand assets.
+MEDIA CONTACT
+§ 04.1
+FACTS
 DIRECT EDUCATIONAL REACH — NOT IMPRESSIONS
 2,400+
 Young people educated
@@ -473,141 +478,107 @@ INTERNATIONAL EDUCATIONAL PRESENCE
 14+
 Countries reached
 NATIONAL ACADEMIC MILESTONE
-First
+FIRST
 Economics Olympiad in Tajikistan
 INCLUDING REMOTE AND UNDERSERVED REGIONS
-Free
+FREE
 Financial education
-FOUNDERMirzo Abdulloev
-TYPEYouth-led nonprofit
-FOCUSFinancial & economic education, behavioral finance research
-Boilerplate
-— section 04.2
-OFFICIAL BOILERPLATE · 84 WORDS · USE AS WRITTEN
-Copy text
+FOUNDER
+Mirzo Abdulloev
+FOUNDED
+2023
+TYPE
+Youth-led nonprofit
+§ 04.2
+BOILERPLATE
+BOILERPLATE · 84 WORDS · USE AS WRITTEN
+COPY
 
 About Global Capital League. Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits. Founded by Mirzo Abdulloev, the organization has provided free financial education to more than 2,400 young people across 14+ countries, organized Tajikistan's first Economics Olympiad, and conducted research into cognitive biases, logical fallacies, and cultural influences on financial behavior. Through culturally adapted education, international chapters, and outreach to underserved communities, GCL works to expand access to financial and economic knowledge while creating opportunities for young people to lead lasting societal change.
 
-Messaging
-— section 04.3
-1. INSTITUTIONAL POSITIONING
+§ 04.3
+MESSAGING
+01 · POSITIONING
 One of Asia's largest youth-led financial literacy nonprofits.
-2. EDUCATIONAL PHILOSOPHY
+02 · PHILOSOPHY
 Money is a behavior. We teach it.
-3. PUBLIC MISSION
+03 · MISSION
 Financial education without barriers.
-4. LEGACY & YOUTH LEADERSHIP
+04 · LEGACY
 Giving young people the opportunity to shape the world.
-Leadership
-— section 04.4
-Mirzo Abdulloev	Founder
-Madina Ghulomova	Chief Technology Officer
-Shabnam Jumaeva	Chief Operating Officer
-Abdulmusavvir	Head of Curriculum
-Nasima	Chapter Director
-Partners and engagement
-— section 04.5
-Describe each relationship exactly.
+§ 04.4
+LEADERSHIP
+Mirzo Abdulloev	FOUNDER
+Madina Ghulomova	CHIEF TECHNOLOGY OFFICER
+Shabnam Jumaeva	CHIEF OPERATING OFFICER
+Abdulmusavvir	HEAD OF CURRICULUM
+Nasima	CHAPTER DIRECTOR
+§ 04.5
+RELATIONSHIPS
+DESCRIBE EACH RELATIONSHIP EXACTLY.
 ORGANIZATION	CORRECT DESCRIPTION
-Peshraft
+PESHRAFT
 British-Tajik charitable organization
 	Partner of Global Capital League.
 UNICEF
 United Nations Children's Fund
-	Reported engagement, interaction or recognition[1] — not a formal partnership.
+	Engagement, interaction or recognition[1]. Not a formal partnership.
 IFC
 International Finance Corporation, World Bank Group
-	Reported engagement, interaction or recognition[1] — not a formal partnership.
-Freedom Bank
+	Engagement, interaction or recognition[1]. Not a formal partnership.
+FREEDOM BANK
 Financial sector
-	Reported engagement, interaction or recognition[1] — not a formal partnership.
+	Engagement, interaction or recognition[1]. Not a formal partnership.
 IEO
 International Economics Olympiad
-	Reported engagement, interaction or recognition[1] — not a formal partnership.
+	Engagement, interaction or recognition[1]. Not a formal partnership.
 [1]
-The nature of these relationships varies and some are informal. Please do not describe them as endorsement, sponsorship or affiliation without supporting documentation — contact GCL to confirm the details of any specific relationship.
-Photos
-— section 04.6
-Photos from our sessions.
+Some of these relationships are informal. Do not describe them as endorsement, sponsorship or affiliation without documentation. Contact GCL to confirm any specific relationship.
+§ 04.6
+PHOTOGRAPHS
 
-Open any photo to view it full size. For high-resolution files or permission to publish, email us.
+Select any image to view it full size. For high-resolution files or permission to publish, email us.
 
-📁
-My Pictures — Impact
-C:\GCL\My Pictures\Impact
-Large icons
-Thumbnails
-Picture tasks
-▶ View as a slideshow
-✉ Send us your photos
-Details
-25 pictures from GCL sessions
-Every photo is a real classroom, workshop or team moment.
-At the whiteboard
-Questions from the front row
-Planning session
-Every voice at the table
-A conversation, not a lecture
-Team meeting
-Presenting a project
-Small-group work
-Desk by desk
-Starting young
-Every desk taken
-An international session
-Where lessons are made
-Teaching the types of income
-Secondary school session
-The team after an event
-A full classroom
-Volunteers after class
-Workshop in progress
-First lessons on money
-Learning online
-At the front of the room
-Classroom outreach
-From the back row
-Every seat taken
-+
-More photos coming soon
-25 objects
-Click any picture to open it
-Brand assets
-— section 04.7
+C:\GCL\archive — 25 objects
++ SEND PHOTOS
+§ 04.7
+BRAND
 
-The logo is made for dark backgrounds. Please don't alter, recolor or stretch it.
+Made for dark backgrounds. Do not alter, recolor or stretch it.
 
-Download logo (PNG)
-globalcapitalleague@gmail.com
+DOWNLOAD LOGO (PNG)
+GLOBALCAPITALLEAGUE@GMAIL.COM
 
 ---
 
 ## Get involved  (/get-involved)
 
-Get involved — Global Capital League
-gcl://get-involved
-Help us reach more students.
-Volunteers build GCL and supporters keep it free. Pick how you'd like to help.
+§ 07
+C:\GCL\GET-INVOLVED
+GET INVOLVED
+JOIN THE WORK.
+Four ways to support free financial education.
 01
-Donate
-Keep every lesson free, including in remote regions.
+DONATE
+Fund free education, including in remote regions.
 02
-Volunteer
-Teach, research, write curriculum, or help with operations and technology.
+VOLUNTEER
+Teach, research, write curriculum, or run operations and technology.
 03
-Partner
+PARTNER
 For schools, charities, development and financial institutions.
 04
-Found
-Start a chapter at your school, university or city.
+FOUND
+Open a chapter at your school, university or city.
 A conversation, not a lecture
 Small-group work
 Every voice at the table
-Where support goes
-— section 07.1
-Ⓘ NOTE
-These are plans, not results yet. Boxes get ticked when the work is done.
-Education for those who [~~can afford it.~~ → need it.]
+§ 07.1
+PRIORITIES
+
+Planned, not yet achieved.
+
+WHERE SUPPORT GOES.
 Expand free financial education into more remote and underserved regions.
 Establish or support economics olympiads in countries with limited academic opportunities in economics and finance.
 Advance research into cognitive biases, logical fallacies, cultural differences and financial behavior.
@@ -615,47 +586,46 @@ Develop culturally responsive financial literacy curricula.
 Strengthen the international chapter network and youth leadership opportunities.
 Expand collaboration with educational, charitable and development institutions.
 Establish sustainable educational initiatives that benefit future generations.
-Contact
-— section 07.2
-ONE INBOX
+§ 07.2
+CONTACT
 globalcapitalleague@gmail.com
 
-Donations, partnerships, chapters, volunteering, research and press all go here. The right person will reply.
+Donations, partnerships, chapters, volunteering, research and press.
 
 ---
 
 ## Privacy  (/privacy)
 
-Privacy policy — Global Capital League
 § L1
-gcl://privacy
-Privacy.
+C:\GCL\PRIVACY
+PRIVACY POLICY
+PRIVACY.
 Short version: this website has no accounts, no sign-in, no advertising and no tracking cookies. We only know what you choose to email us.
 LAST UPDATED · DECEMBER 2026
 01
-What we collect
+WHAT WE COLLECT
 
 This site does not ask you to create an account and does not use analytics, advertising or social-media tracking scripts. Fonts, images and code are served from our own domain — no third-party requests are made when you browse.
 
 Our hosting provider keeps short-lived technical logs (such as IP address and pages requested) to keep the service secure and running. We do not use these logs to identify you.
 
 02
-When you email us
+WHEN YOU EMAIL US
 
 Buttons such as “Donate”, “Apply to start a chapter” or “Media contact” open your own email app. If you send the message, we receive your email address and whatever you choose to include. We use it only to reply and to handle your request.
 
 03
-Cookies & storage
+COOKIES & STORAGE
 
 This site does not store cookies or anything else on your device.
 
 04
-Children and young people
+CHILDREN AND YOUNG PEOPLE
 
 Many of our students are under 18. We never publish a student’s personal details. If you — or a young person in your care — appear in a photo on this site and would like it removed, email us and we will take it down promptly.
 
 05
-Your rights
+YOUR RIGHTS
 
 You can ask us what we hold about you, and ask us to correct or delete it, at any time. Write to globalcapitalleague@gmail.com.
 
@@ -663,39 +633,39 @@ You can ask us what we hold about you, and ask us to correct or delete it, at an
 
 ## Terms  (/terms)
 
-Terms of use — Global Capital League
 § L2
-gcl://terms
-Terms.
+C:\GCL\TERMS
+TERMS OF USE
+TERMS.
 The plain-language rules for using this website.
 LAST UPDATED · DECEMBER 2026
 01
-Education, not advice
+EDUCATION, NOT ADVICE
 
 Everything on this site and in our programs is general educational material about behavioral economics and personal finance. It is not financial, investment, tax or legal advice. Please consult a qualified professional before making financial decisions.
 
 02
-Using our content
+USING OUR CONTENT
 
 You are welcome to share links to this site. Text, curriculum, photographs and the GCL name and logo belong to Global Capital League or the people pictured; please ask before re-using them. Chapters and partners may use materials under the terms of their agreement with us.
 
 03
-Events
+EVENTS
 
 Event details can change. Registration by email is a request, not a guaranteed place; we will confirm by reply. Please follow the code of conduct shared with your confirmation.
 
 04
-Donations
+DONATIONS
 
 Donations are voluntary and support our programs. For receipts, restricted gifts or questions, write to globalcapitalleague@gmail.com.
 
 05
-Liability
+LIABILITY
 
 We work hard to keep this site accurate and available, but provide it “as is”. To the extent permitted by law, Global Capital League is not liable for losses arising from its use.
 
 06
-Contact
+CONTACT
 
 Questions about these terms: globalcapitalleague@gmail.com.
 
@@ -703,30 +673,26 @@ Questions about these terms: globalcapitalleague@gmail.com.
 
 ## Page not found  (any wrong link)
 
-§ 404 — ERRATUM
-This page [~~exists.~~ → doesn't exist.]
+ERROR 404 · FILE NOT FOUND
+NO SIGNAL.
 
-The link may be old or mistyped. Every corrected record has a few of these.
+The link is broken or the page has moved.
 
-Back to the beginning
+RETURN HOME
 
 ---
 
 ## Footer (on every page)
 
-★ 3 years of GCL · est. 2023 ★
-Giving young people the opportunity to shape the world.
-Support the mission
-Get involved
+GIVING YOUNG PEOPLE THE OPPORTUNITY TO SHAPE THE WORLD.
+DONATE
+GET INVOLVED
 
-A youth-led nonprofit. Free financial education for young people.
+One of Asia's largest youth-led financial literacy nonprofits.
 
 CONTACT
 globalcapitalleague@gmail.com
-
-One inbox for everything.
-
-CONTENTS
+INDEX
 Home
 Who we are
 Research
@@ -740,6 +706,6 @@ Privacy
 Terms
 Back to top ↑
 © 2023–2026 GLOBAL CAPITAL LEAGUE
-BEST VIEWED IN ANY BROWSER
-100% FREE EDUCATION
-YOUTH-LED ★
+FREE EDUCATION
+YOUTH-LED
+NO TRACKERS
