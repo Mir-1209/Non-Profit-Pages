@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
-@import '@fontsource-variable/pixelify-sans/index.css';
 @import 'lenis/dist/lenis.css';
 
 /*
@@ -14,7 +13,6 @@
   --font-display: 'Archivo Variable', 'Arial Black', Arial, sans-serif;
   --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-pixel: 'Pixelify Sans Variable', 'Courier New', monospace;
 
   --color-void: #050607;
   --color-panel: #0b0e10;
@@ -28,6 +26,9 @@
   --color-pink: #ff5fc8;
   --color-cyan: #74e8ff;
   --color-chrome: #cfd5dc;
+  --color-ice: #b9d4ff;
+  --color-elec: #3f6bff;
+  --color-violet: #8a6cff;
   --color-win: #c3c6ca;
   --color-win-2: #9a9ea3;
   --color-win-3: #6c7075;
@@ -45,29 +46,41 @@
     0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.35; }
     50% { transform: scale(1) rotate(45deg); opacity: 1; }
   }
-  @keyframes flicker {
-    0%, 100% { opacity: 1; }
-    3% { opacity: 0.86; }
-    6% { opacity: 1; }
-    41% { opacity: 0.95; }
-    43% { opacity: 1; }
-    77% { opacity: 0.9; }
-    78% { opacity: 1; }
-  }
-  @keyframes roll {
-    from { transform: translateY(-30%); }
-    to { transform: translateY(130vh); }
-  }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-  @keyframes sway {
-    0%, 100% { transform: rotate(-1.2deg); }
-    50% { transform: rotate(1.2deg); }
-  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  3% { opacity: 0.86; }
+  6% { opacity: 1; }
+  41% { opacity: 0.95; }
+  43% { opacity: 1; }
+  77% { opacity: 0.9; }
+  78% { opacity: 1; }
+}
+@keyframes roll {
+  from { transform: translateY(-30%); }
+  to { transform: translateY(130vh); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+@keyframes marquee-rev {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
 }
 
 :root {
@@ -164,9 +177,33 @@ main video:not([data-raw]) {
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  .pixel {
-    font-family: var(--font-pixel);
-    letter-spacing: 0.02em;
+  /* Tall condensed broadcast type */
+  .cond {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 62%;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  /* Type rendered through a CRT aperture grille */
+  .grille-text {
+    background:
+      repeating-linear-gradient(90deg, rgb(220 255 240) 0 3px, rgb(120 210 190) 3px 4px, rgb(30 60 60 / 0.9) 4px 5px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgb(140 255 220 / 0.45)) drop-shadow(-2px 0 0 rgb(255 60 160 / 0.45)) drop-shadow(2px 0 0 rgb(60 200 255 / 0.45));
+  }
+  /* Printed halftone screen laid over photos */
+  .halftone-screen {
+    background-image: radial-gradient(rgb(0 0 0 / 0.55) 0.9px, transparent 1.3px);
+    background-size: 4px 4px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .animate-marquee-rev {
+    animation: marquee-rev var(--marquee-speed, 40s) linear infinite;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -376,7 +413,8 @@ main video:not([data-raw]) {
 
   /* LCD readout */
   .lcd {
-    font-family: var(--font-pixel);
+    font-family: var(--font-mono);
+    font-weight: 600;
     background: #020403;
     color: var(--color-mint);
     border: 1px solid #000;

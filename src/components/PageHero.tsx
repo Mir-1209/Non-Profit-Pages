@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { aboutTabs } from '../config/site';
-import { HalftoneStar } from './Ornaments';
+import { StarField } from './Fx';
 import { EASE, Sparkle } from './primitives';
 
 /**
@@ -30,10 +30,10 @@ export function PageHero({
   const path = `C:\\GCL\\${tabs && location !== '/about' ? `ABOUT\\${location.slice(1).toUpperCase()}` : location.slice(1).toUpperCase() || 'HOME'}`;
 
   return (
-    <section className="grid-screen relative overflow-hidden pt-[60px]">
-      <div className="vignette absolute inset-0" aria-hidden="true" />
-      <div className="scanlines absolute inset-0 opacity-50" aria-hidden="true" />
-      <HalftoneStar className="pointer-events-none absolute -right-16 top-10 h-[300px] w-[300px] text-[#1b2226] sm:h-[420px] sm:w-[420px]" rotate={16} />
+    <section className="relative isolate overflow-hidden pt-[60px]">
+      <StarField className="absolute inset-0 -z-10 h-full w-full opacity-60" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#050607_0%,rgba(5,6,7,0.85)_45%,rgba(5,6,7,0.35)_100%)]" aria-hidden="true" />
+      <div className="scanlines absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
 
       <motion.div
         className="gutter relative pb-16 pt-14 md:pb-20 md:pt-20"
