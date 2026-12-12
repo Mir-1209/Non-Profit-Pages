@@ -28,7 +28,7 @@ export default function GetInvolved() {
             const inner = (
               <>
                 <span className="mono w-10 shrink-0 self-start pt-3 text-[11px] text-mint">0{i + 1}</span>
-                <span className="display text-[clamp(44px,9vw,150px)] text-fg transition-colors group-hover:text-phos group-hover:[text-shadow:0_0_24px_rgba(150,255,200,0.5)]">{w.verb}</span>
+                <span className="display min-w-0 text-[clamp(30px,9vw,150px)] text-fg transition-colors group-hover:text-phos group-hover:[text-shadow:0_0_24px_rgba(150,255,200,0.5)]">{w.verb}</span>
                 <span className="ml-auto hidden max-w-[320px] text-[15px] leading-relaxed text-dim md:block">{w.line}</span>
                 <span className="ml-auto grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[var(--line-strong)] text-dim transition-all duration-300 group-hover:rotate-45 group-hover:border-mint group-hover:text-mint md:ml-0">
                   <Arrow className="h-4 w-4" />

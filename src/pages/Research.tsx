@@ -1,4 +1,5 @@
 import { BiasLab } from '../components/BiasLab';
+import { GlassGlyphs } from '../components/Screens';
 import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section, Strike, Window } from '../components/primitives';
@@ -17,6 +18,7 @@ export default function Research() {
         n="02"
         label="Research"
         tabs
+        backdrop={<GlassGlyphs />}
         title={
           <>
             Why people <Accent>decide.</Accent>

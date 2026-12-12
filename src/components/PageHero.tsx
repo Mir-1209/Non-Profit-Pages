@@ -16,6 +16,7 @@ export function PageHero({
   intro,
   aside,
   tabs = false,
+  backdrop,
 }: {
   n: string;
   label: string;
@@ -24,6 +25,8 @@ export function PageHero({
   aside?: ReactNode;
   /** Show the About tabs (Who we are · Research · Chapters · Press). */
   tabs?: boolean;
+  /** Replace the star field with another live background. */
+  backdrop?: ReactNode;
 }) {
   const reduce = useReducedMotion();
   const [location] = useLocation();
@@ -31,8 +34,8 @@ export function PageHero({
 
   return (
     <section className="relative isolate overflow-hidden pt-[60px]">
-      <StarField className="absolute inset-0 -z-10 h-full w-full opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#050607_0%,rgba(5,6,7,0.85)_45%,rgba(5,6,7,0.35)_100%)]" aria-hidden="true" />
+      {backdrop ? <div className="absolute inset-0 -z-10">{backdrop}</div> : <StarField className="absolute inset-0 -z-10 h-full w-full opacity-60" />}
+      <div className={`absolute inset-0 -z-10 ${backdrop ? 'bg-[linear-gradient(90deg,#050607_0%,rgba(5,6,7,0.7)_38%,rgba(5,6,7,0.05)_100%)]' : 'bg-[linear-gradient(90deg,#050607_0%,rgba(5,6,7,0.85)_45%,rgba(5,6,7,0.35)_100%)]'}`} aria-hidden="true" />
       <div className="scanlines absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
 
       <motion.div
