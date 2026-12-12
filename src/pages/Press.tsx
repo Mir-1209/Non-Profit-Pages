@@ -162,8 +162,8 @@ export default function Press() {
       </Section>
 
       <Section n="04.7" title="Brand" className="py-[clamp(60px,8vw,110px)]">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="win grid place-items-center bg-black p-12">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center [&>*]:min-w-0">
+          <div className="win grid place-items-center bg-black p-8 sm:p-12">
             <img data-raw src={logoImg} alt={`${site.name} logo`} width={720} height={278} className="h-auto w-full max-w-[420px]" />
           </div>
           <div>
@@ -172,7 +172,7 @@ export default function Press() {
               <a href={logoImg} download="global-capital-league-logo.png" className="pill btn-phos px-6 py-3 text-[12px]">
                 Download logo (PNG)
               </a>
-              <Pill href={mailto('Press enquiry')} variant="ghost">
+              <Pill href={mailto('Press enquiry')} variant="ghost" className="max-w-full normal-case [overflow-wrap:anywhere]">
                 {site.email}
               </Pill>
             </div>

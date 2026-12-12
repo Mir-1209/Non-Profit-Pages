@@ -16,6 +16,9 @@ Every word on the website, in the order visitors see it. Edit anything and send 
 - **Top menu bar:** logo · Home · About ▾ · Olympiad · Team · Get involved · clock · Contact · Donate (phones: Menu)
 - **About ▾ drop-down** (also tabs on those pages): Who we are · Research · Chapters · Press
 
+## The record (home page, scroll section)
+As you scroll, the frame multiplies from one photo to 2,400. The line above it changes: One student. → One classroom. → One city at a time. → Fourteen countries. → Every one of them, free. Counter label: "students taught".
+
 ## Photo stories (home page slideshow)
 Edit these in `src/config/gallery.ts` → `stories`. Each has a label, a title and one or two sentences:
 - **At the desk** (Secondary school, photo uniform-lesson.webp): Instruction moves from the board to the desk. Every workbook is checked.

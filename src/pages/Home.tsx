@@ -4,10 +4,12 @@ import { Link } from 'wouter';
 import { Barriers } from '../components/Barriers';
 import { ColorBars, CompactDisc, Foil, HoloCard, InkSparkle, StarField, Static, TV } from '../components/Fx';
 import { PartnerSlider } from '../components/Partners';
-import { PhotoStories, PhotoWall, useViewer } from '../components/Photos';
+import { Multiplier } from '../components/Multiplier';
+import { PhotoStories, useViewer } from '../components/Photos';
+import { LiveChart, WireGlobe } from '../components/Screens';
 import { Arrow, Counter, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
 import { influences } from '../config/content';
-import { photo, photos } from '../config/gallery';
+import { photo } from '../config/gallery';
 import { applyHref, donateHref, mailto, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -187,28 +189,6 @@ function Hero() {
   );
 }
 
-/* ═══ The record: scale, shown as a wall of photographs ═════════════════ */
-function Record() {
-  return (
-    <section id="record" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <div className="gutter mb-12 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <h2 className="display crt text-[clamp(40px,6.6vw,118px)]">
-          <Counter value={2400} suffix="+" /> students.
-          <br />
-          <span className="chrome-text [text-shadow:none]">
-            <Counter value={14} suffix="+" /> countries.
-          </span>
-        </h2>
-        <div className="lg:justify-self-end">
-          <p className="max-w-[380px] text-[16px] leading-relaxed text-dim">Direct educational reach, not impressions. Every frame below is a GCL session.</p>
-          <p className="mono mt-4 text-[10.5px] text-faint">{photos.length} photographs · 2023 to now · hover to see each</p>
-        </div>
-      </div>
-      <PhotoWall rows={4} />
-    </section>
-  );
-}
-
 /* ═══ Ledger: a holographic card on a spray-painted star field ══════════ */
 function Ledger() {
   const year = new Date().getFullYear();
@@ -229,6 +209,26 @@ function Ledger() {
           <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-ice/80">
             {site.founded}–{year}. Counted by students taught, not by audience reached.
           </p>
+          <div className="relative mt-10 aspect-[16/10] max-w-[560px] overflow-hidden border border-[#2a7cff]/40 bg-[#020611]/90 shadow-[0_0_40px_rgba(40,120,255,0.25)]">
+            <WireGlobe />
+            <div className="mono pointer-events-none absolute left-3 top-3 text-[10px] leading-[1.6] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">
+              GCL Network
+              <br />
+              ver {year}
+            </div>
+            <div className="mono pointer-events-none absolute right-3 top-3 text-right text-[10px] leading-[1.6] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">
+              Countries 14+
+              <br />
+              Students 2,400+
+            </div>
+            <div className="mono pointer-events-none absolute bottom-3 left-3 text-[10px] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">Status · all green</div>
+            <div className="mono pointer-events-none absolute bottom-3 right-3 space-y-1 text-right text-[10px] text-[#d8ff5a]">
+              <div>■ Teaching</div>
+              <div className="bg-[#d8ff5a] px-1 text-black">■ Research</div>
+              <div>■ Chapters</div>
+            </div>
+            <div className="scanlines pointer-events-none absolute inset-0 opacity-40" />
+          </div>
         </div>
         <Rise>
           <HoloCard className="mx-auto w-full max-w-[560px]">
@@ -352,8 +352,8 @@ function Thesis() {
     <section className="relative isolate overflow-hidden py-[clamp(80px,10vw,150px)]">
       <StarField tone="violet" className="absolute inset-0 -z-10 h-full w-full opacity-70" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#050607,rgba(5,6,7,0.4)_30%,rgba(5,6,7,0.4)_70%,#050607)]" aria-hidden="true" />
-      <div className="gutter grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <h2 className="display min-w-0 text-[clamp(34px,6.2vw,112px)] leading-[0.86] text-white [text-shadow:0_0_40px_rgba(170,140,255,0.5)]">
+      <div className="gutter grid gap-12 xl:grid-cols-[0.85fr_1.15fr] xl:items-center">
+        <h2 className="display min-w-0 text-[clamp(34px,6.2vw,104px)] xl:text-[clamp(34px,4.6vw,96px)] leading-[0.86] text-white [text-shadow:0_0_40px_rgba(170,140,255,0.5)]">
           Knowledge
           <br />
           <span className="text-pink [text-shadow:0_0_24px_rgba(255,95,200,0.7)]">≠</span> behavior.
@@ -361,18 +361,18 @@ function Thesis() {
         <div className="min-w-0">
           <p className="max-w-[520px] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-fg">Most financial education stops at definitions. Ours addresses what drives the decision.</p>
           <Rise className="mt-10">
-            <Window title="C:\GCL\decision.txt" bodyClassName="bg-black/85 p-5 font-mono sm:p-6">
-              <div className="text-[12px] text-faint">// inputs to a financial decision</div>
-              <div className="mt-4 space-y-1.5 text-[clamp(13px,1.15vw,15px)]">
-                <div>
-                  <span className="text-dim">decision</span> <span className="text-mint">=</span> knowledge
-                </div>
-                {influences.map((f) => (
-                  <div key={f} className="pl-[5.6em]">
-                    <span className="text-mint">+</span> {f.toLowerCase()}
-                  </div>
-                ))}
-                <span className="blink text-mint">▌</span>
+            <Window title="C:\GCL\decision.chart — live" bodyClassName="bg-black">
+              <div className="aspect-[16/10]">
+                <LiveChart />
+              </div>
+              <div className="mono flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#2b3238] px-4 py-2.5 text-[10px] text-dim">
+                <span className="flex items-center gap-2">
+                  <span className="h-[2px] w-5 bg-[#ff3d5e] shadow-[0_0_6px_#ff3d5e]" /> Knowledge
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-[2px] w-5 bg-white shadow-[0_0_6px_#fff]" /> Behavior
+                </span>
+                <span className="text-faint normal-case tracking-[0.02em]">Driven by {influences.slice(0, 3).map((x) => x.toLowerCase()).join(', ')} and more.</span>
               </div>
             </Window>
           </Rise>
@@ -490,7 +490,7 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Record />
+      <Multiplier />
       <Ledger />
       <Work />
       <Channels />

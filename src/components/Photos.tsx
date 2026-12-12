@@ -98,8 +98,8 @@ export function PhotoExplorer({ children }: { title?: string; children?: ReactNo
             </button>
           </li>
         ))}
-        <li className="bg-panel">
-          <a href={mailto('Photos for the GCL website')} className="grid aspect-[4/3] h-full place-items-center p-3 text-center text-[12px] text-dim hover:text-phos">
+        <li className="min-w-0 bg-panel">
+          <a href={mailto('Photos for the GCL website')} className="grid h-full min-h-[120px] w-full place-items-center p-3 text-center text-[12px] text-dim hover:text-phos">
             <span className="mono text-[10.5px]">+ Send photos</span>
           </a>
         </li>

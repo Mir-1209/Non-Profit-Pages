@@ -1,4 +1,5 @@
 import { HalftoneStar } from '../components/Ornaments';
+import { WireGlobe } from '../components/Screens';
 import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Check, Figure, Pill, Rise, Section, Window } from '../components/primitives';
@@ -27,9 +28,14 @@ export default function Chapters() {
         }
         intro="Chapters take GCL to new cities. Student-run, supported by the central team, held to one standard."
         aside={
-          <Pill href="#start" variant="ink">
-            Apply
-          </Pill>
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <div className="h-[200px] w-[260px] sm:h-[240px] sm:w-[320px]">
+              <WireGlobe />
+            </div>
+            <Pill href="#start" variant="ink">
+              Apply
+            </Pill>
+          </div>
         }
       />
 

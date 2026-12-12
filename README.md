@@ -53,7 +53,8 @@ Every push to `main` redeploys the live site; other branches get preview links.
 
 Dark, late-90s / early-2000s broadcast and print materials, rendered live in the browser (`src/components/Fx.tsx`, no stock images):
 - **CRT hero:** the end-of-session footage playing clearly on a curved CRT screen (aperture grille, scanlines, rolling bar, glass reflection, on-screen REC and timecode). The headline word cuts fast through what drives money decisions — habit, bias, culture, pressure, emotion — and lands on *behavior*, in tall condensed type shown through the grille.
-- **Photo wall:** every photograph in four sliding rows, with a printed halftone screen that lifts on hover — the scale of the work at a glance.
+- **The record (scroll):** a pinned frame starts on one photo; scrolling pulls back across an endless grid of GCL photos until each is a single pixel and the counter reaches 2,400+ (`src/components/Multiplier.tsx`).
+- **Live screens** (`src/components/Screens.tsx`): a glowing market chart (knowledge vs. behavior), a wireframe GPS globe for the network, a striped neon sun over a moving sea in the footer, and ribbed glass over flowing figures behind the Research header.
 - **Holographic card:** the key numbers on holographic foil that tilts and shifts colour with the pointer, over a spray-painted halftone star field.
 - **TV wall:** programs shown on CRT television sets — photos, video, live static and colour bars — with a spinning compact disc.
 - **Crumpled mylar:** the Join section sits on a faceted foil surface lit in real time; facets flash as the pointer moves.
