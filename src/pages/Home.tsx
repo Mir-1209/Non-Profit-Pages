@@ -1,14 +1,13 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { Barriers } from '../components/Barriers';
-import { DeskIcon, type IconName } from '../components/Icons';
-import { Chain, ChromeDrip, ChromeOrb, HalftoneStar } from '../components/Ornaments';
+import { ColorBars, CompactDisc, Foil, HoloCard, InkSparkle, StarField, Static, TV } from '../components/Fx';
 import { PartnerSlider } from '../components/Partners';
-import { PhotoStories, useViewer } from '../components/Photos';
-import { Arrow, Counter, EASE, Pill, Rise, Section, Sparkle, Strike, Tag, Window } from '../components/primitives';
+import { PhotoStories, PhotoWall, useViewer } from '../components/Photos';
+import { Arrow, Counter, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
 import { influences } from '../config/content';
-import { photo } from '../config/gallery';
+import { photo, photos } from '../config/gallery';
 import { applyHref, donateHref, mailto, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -64,155 +63,285 @@ function useTimecode() {
   return `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`;
 }
 
-/* ═══ Hero: a CRT screen playing the end-of-session footage ═══════════ */
+/* The word after "Money is": struck "math", a fast run through what really
+   drives money decisions, then it lands on "behavior". */
+const WORDS: { w: string; ms: number }[] = [
+  { w: 'Math', ms: 1100 },
+  { w: 'Habit', ms: 170 },
+  { w: 'Bias', ms: 170 },
+  { w: 'Culture', ms: 170 },
+  { w: 'Pressure', ms: 170 },
+  { w: 'Emotion', ms: 170 },
+  { w: 'Behavior', ms: 3600 },
+];
+
+function FastWord() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(reduce ? WORDS.length - 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = window.setTimeout(() => setI((n) => (n + 1) % WORDS.length), WORDS[i].ms);
+    return () => window.clearTimeout(t);
+  }, [i, reduce]);
+  const word = WORDS[i].w;
+  const struck = word === 'Math';
+  const final = word === 'Behavior';
+  return (
+    <span className="relative block h-[0.84em] overflow-visible" aria-hidden="true">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={`${word}-${i}`}
+          className={`cond grille-text absolute left-0 top-0 whitespace-nowrap ${struck ? 'opacity-60' : ''} ${final ? '' : ''}`}
+          initial={reduce ? false : { opacity: 0, x: -14, skewX: -10, filter: 'blur(6px)' }}
+          animate={{ opacity: struck ? 0.55 : 1, x: 0, skewX: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, x: 18, transition: { duration: 0.06 } }}
+          transition={{ duration: final ? 0.28 : 0.09, ease: EASE }}
+        >
+          {word}
+          {struck && (
+            <motion.span
+              className="strike-line"
+              style={{ rotate: -3 }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.45, delay: 0.3, ease: EASE }}
+            />
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/* ═══ Hero: the footage on a CRT screen, words cutting fast over it ══════ */
 function Hero() {
   const reduce = useReducedMotion();
   const timecode = useTimecode();
   const fade = (d: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 20, filter: 'blur(6px)' },
-    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-    transition: { duration: 1, ease: EASE, delay: d },
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, ease: EASE, delay: d },
   });
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black pt-[60px]">
-      {/* Footage, re-rendered as green phosphor */}
-      <Reel
-        raw
-        src={reelGroup}
-        poster={reelGroupPoster}
-        label="Students celebrating at the end of a GCL session"
-        className="absolute inset-0 -z-20 h-full w-full object-cover opacity-60"
-        style={{ filter: 'grayscale(1) sepia(1) hue-rotate(95deg) saturate(1.5) brightness(0.55) contrast(1.35)' }}
-      />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_50%,rgba(0,0,0,0.25),rgba(0,0,0,0.75))]" aria-hidden="true" />
-      <div className="rgb-mask absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="scanlines absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="vignette absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="rollbar -z-10" aria-hidden="true" />
+    <section className="relative flex min-h-[100svh] flex-col bg-black pt-[60px]">
+      <div className="gutter flex flex-1 flex-col pb-4 pt-3">
+        {/* The screen */}
+        <div className="relative isolate flex min-h-[560px] flex-1 flex-col overflow-hidden rounded-[26px/34px] bg-black shadow-[0_0_0_1px_#1d2125,0_0_0_10px_#0c0e10,0_0_0_11px_#2a2f34,0_40px_120px_rgba(80,160,255,0.12)]">
+          <Reel
+            raw
+            src={reelGroup}
+            poster={reelGroupPoster}
+            label="Students celebrating at the end of a GCL session"
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+            style={{ filter: 'contrast(1.12) saturate(0.82) brightness(0.88) hue-rotate(-6deg)' }}
+          />
+          {/* Legibility, CRT optics, glass */}
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.55)_38%,rgba(0,0,0,0.05)_72%)]" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(0,0,0,0.75)_0%,transparent_40%)]" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 z-10 [background:repeating-linear-gradient(90deg,rgba(255,0,60,0.06)_0_1px,rgba(0,255,120,0.06)_1px_2px,rgba(0,90,255,0.06)_2px_3px)]" aria-hidden="true" />
+          <div className="scanlines pointer-events-none absolute inset-0 z-10 opacity-40" aria-hidden="true" />
+          <div className="rollbar z-10" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 z-10 rounded-[26px/34px] shadow-[inset_0_0_120px_30px_rgba(0,0,0,0.85)]" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(160deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.02)_30%,transparent_42%)]" aria-hidden="true" />
 
-      <HalftoneStar className="pointer-events-none absolute -bottom-20 -left-24 -z-10 h-[340px] w-[340px] text-[#23302a] sm:h-[460px] sm:w-[460px]" rotate={-18} />
-      <HalftoneStar className="pointer-events-none absolute right-[6%] top-[16%] -z-10 hidden h-[120px] w-[120px] text-phos/30 md:block" rotate={10} />
+          {/* On-screen display */}
+          <div className="mono crt-soft pointer-events-none absolute left-6 top-5 z-20 flex items-center gap-2 text-[11.5px]" aria-hidden="true">
+            <span className="blink h-2.5 w-2.5 rounded-full bg-[#ff3b5c] shadow-[0_0_8px_#ff3b5c]" /> REC · GCL-TV
+          </div>
+          <div className="mono crt-soft pointer-events-none absolute right-6 top-5 z-20 text-[11.5px] tabular-nums" aria-hidden="true">
+            CH 01 · {timecode}
+          </div>
 
-      {/* Camcorder overlay */}
-      <div className="pointer-events-none absolute inset-x-[var(--gutter)] bottom-[132px] top-[84px] hidden md:block" aria-hidden="true">
-        {['left-0 top-0 border-l-2 border-t-2', 'right-0 top-0 border-r-2 border-t-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((c) => (
-          <span key={c} className={`absolute h-8 w-8 border-phos/70 ${c}`} />
-        ))}
-        <span className="mono crt-soft absolute left-5 top-4 flex items-center gap-2 text-[12px]">
-          <span className="blink h-2.5 w-2.5 rounded-full bg-[#ff3b5c] shadow-[0_0_8px_#ff3b5c]" /> REC
-        </span>
-        <span className="mono crt-soft absolute right-5 top-4 text-[12px]">CH 03 · SP</span>
-        <span className="mono crt-soft absolute bottom-4 left-5 text-[12px]">end_of_session.wmv</span>
-        <span className="mono crt-soft absolute bottom-4 right-5 text-[12px] tabular-nums">{timecode}</span>
-      </div>
-
-      <div className="gutter relative flex flex-1 flex-col items-center justify-center py-14 text-center">
-        <motion.div {...fade(0.05)} className="flex items-center gap-3 sm:gap-5">
-          <Tag className="hidden sm:inline-flex">Financial literacy</Tag>
-          <ChromeOrb className="h-14 w-14 sm:h-[72px] sm:w-[72px]" />
-          <Tag className="hidden sm:inline-flex">Behavioral research</Tag>
-        </motion.div>
-
-        <motion.h1 {...fade(0.15)} className="display crt flicker mt-8 text-[clamp(46px,9vw,168px)] leading-[0.88]">
-          <span className="block">Money is</span>
-          <span className="block">
-            <Strike wrong="math." right="a behavior." delay={1.5} />
-          </span>
-          <span className="block">We teach it.</span>
-        </motion.h1>
-
-        <motion.p {...fade(0.35)} className="mt-8 max-w-[620px] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-dim">
-          {site.positioning} Free education for 2,400+ students across 14+ countries.
-        </motion.p>
-
-        <motion.div {...fade(0.45)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Pill href={donateHref} variant="ink">
-            Support the work
-          </Pill>
-          <Pill href="#work" variant="ghost">
-            See the work
-          </Pill>
-        </motion.div>
-
-        <motion.div {...fade(0.55)} className="mt-10 flex items-center gap-4">
-          <Sparkle className="h-5 w-5 text-phos" />
-          <span className="mono text-[11px] text-faint">Est. {site.founded}</span>
-          <Sparkle className="h-5 w-5 text-phos" delay={1.3} />
-        </motion.div>
-      </div>
-
-      <motion.div {...fade(0.7)} className="relative">
-        <PartnerSlider />
-      </motion.div>
-    </section>
-  );
-}
-
-/* ═══ Ledger: the numbers, hung from chrome chain ══════════════════════ */
-function Ledger() {
-  const stats = [
-    { v: <Counter value={2400} suffix="+" />, l: 'Students educated' },
-    { v: <Counter value={14} suffix="+" />, l: 'Countries' },
-    { v: '1st', l: 'Economics Olympiad in Tajikistan' },
-    { v: '$0', l: 'Tuition' },
-  ];
-  return (
-    <section className="relative bg-void pb-[clamp(70px,9vw,120px)]">
-      <ChromeDrip />
-      <div className="gutter relative -mt-6">
-        <div className="sway relative mx-auto max-w-[1100px] pt-[110px] sm:pt-[130px]">
-          <Chain links={6} className="absolute left-[14%] top-0 h-[120px] w-6 sm:h-[140px] sm:w-7" />
-          <Chain links={6} className="absolute right-[14%] top-0 h-[120px] w-6 sm:h-[140px] sm:w-7" />
-          <div className="relative border border-[#3a4248] bg-[linear-gradient(180deg,#14191c,#070909)] p-[3px] shadow-[0_30px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)]">
-            <dl className="grid grid-cols-2 gap-px bg-[var(--line)] md:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.l} className="bg-black px-5 py-7 sm:px-7">
-                  <dd className="display crt text-[clamp(38px,4.6vw,72px)]">{s.v}</dd>
-                  <dt className="mono mt-3 text-[10.5px] text-dim">{s.l}</dt>
-                </div>
-              ))}
-            </dl>
+          <div className="relative z-20 flex flex-1 flex-col justify-end p-6 pb-8 pt-16 sm:p-10 sm:pt-20 lg:p-14">
+            <h1>
+              <span className="sr-only">Money is a behavior. We teach it.</span>
+              <motion.span {...fade(0.1)} className="display block text-[clamp(26px,3.8vw,62px)] text-white" aria-hidden="true">
+                Money is
+              </motion.span>
+              <motion.span {...fade(0.2)} className="block text-[clamp(84px,17vw,310px)]" aria-hidden="true">
+                <FastWord />
+              </motion.span>
+              <motion.span {...fade(0.3)} className="display mt-3 block text-[clamp(26px,3.8vw,62px)] text-white" aria-hidden="true">
+                We teach it.
+              </motion.span>
+            </h1>
+            <motion.div {...fade(0.45)} className="mt-8 flex flex-wrap items-end justify-between gap-6">
+              <p className="max-w-[520px] text-[clamp(15px,1.2vw,18px)] leading-[1.55] text-fg/85">
+                {site.positioning} Free education for 2,400+ students across 14+ countries.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Pill href={donateHref} variant="ink">
+                  Support the work
+                </Pill>
+                <Pill href="#record" variant="ghost">
+                  The record
+                </Pill>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
+      <PartnerSlider />
     </section>
   );
 }
 
-/* ═══ The work: photo stories ══════════════════════════════════════════ */
+/* ═══ The record: scale, shown as a wall of photographs ═════════════════ */
+function Record() {
+  return (
+    <section id="record" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
+      <div className="gutter mb-12 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <h2 className="display crt text-[clamp(40px,6.6vw,118px)]">
+          <Counter value={2400} suffix="+" /> students.
+          <br />
+          <span className="chrome-text [text-shadow:none]">
+            <Counter value={14} suffix="+" /> countries.
+          </span>
+        </h2>
+        <div className="lg:justify-self-end">
+          <p className="max-w-[380px] text-[16px] leading-relaxed text-dim">Direct educational reach, not impressions. Every frame below is a GCL session.</p>
+          <p className="mono mt-4 text-[10.5px] text-faint">{photos.length} photographs · 2023 to now · hover to see each</p>
+        </div>
+      </div>
+      <PhotoWall rows={4} />
+    </section>
+  );
+}
+
+/* ═══ Ledger: a holographic card on a spray-painted star field ══════════ */
+function Ledger() {
+  const year = new Date().getFullYear();
+  const stats: { v: ReactNode; l: string }[] = [
+    { v: <Counter value={2400} suffix="+" />, l: 'Students educated' },
+    { v: <Counter value={14} suffix="+" />, l: 'Countries reached' },
+    { v: '1st', l: 'Economics Olympiad in Tajikistan' },
+    { v: '$0', l: 'Tuition, always' },
+  ];
+  return (
+    <section className="relative isolate overflow-hidden py-[clamp(80px,10vw,150px)]">
+      <StarField className="absolute inset-0 -z-10 h-full w-full" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#050607_0%,transparent_18%,transparent_82%,#050607_100%)]" aria-hidden="true" />
+      <div className="gutter grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <div className="mono text-[11px] text-ice">§ Ledger</div>
+          <h2 className="display mt-6 text-[clamp(38px,5.4vw,92px)] text-white [text-shadow:0_0_30px_rgba(120,170,255,0.45)]">The numbers, on the record.</h2>
+          <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-ice/80">
+            {site.founded}–{year}. Counted by students taught, not by audience reached.
+          </p>
+        </div>
+        <Rise>
+          <HoloCard className="mx-auto w-full max-w-[560px]">
+            <div className="relative p-7 text-[#07090b] sm:p-9">
+              <InkSparkle className="absolute -right-4 -top-4 h-20 w-20 rotate-12" />
+              <InkSparkle className="absolute bottom-6 right-24 h-9 w-9 -rotate-12" />
+              <div className="mono flex justify-between text-[10.5px] text-[#07090b]/70">
+                <span>Global Capital League</span>
+                <span>
+                  № {site.founded}/{String(year).slice(2)}
+                </span>
+              </div>
+              <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
+                {stats.map((s) => (
+                  <div key={s.l}>
+                    <dd className="display text-[clamp(34px,4.2vw,58px)] [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">{s.v}</dd>
+                    <dt className="mono mt-2 text-[10px] text-[#07090b]/75">{s.l}</dt>
+                  </div>
+                ))}
+              </dl>
+              <div className="mono mt-10 border-t border-[#07090b]/25 pt-3 text-[9.5px] text-[#07090b]/60">Youth-led · Free · Research-based</div>
+            </div>
+          </HoloCard>
+        </Rise>
+      </div>
+    </section>
+  );
+}
+
+/* ═══ Field record: photo stories ══════════════════════════════════════ */
 function Work() {
   return (
-    <Section id="work" n="01" title="Field record" className="overflow-hidden py-[clamp(70px,9vw,130px)]">
+    <Section id="work" n="01" title="Field notes" className="overflow-hidden py-[clamp(70px,9vw,130px)]">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <h2 className="display crt text-[clamp(44px,7vw,128px)]">The work.</h2>
-        <p className="mono max-w-[340px] text-[11px] leading-relaxed text-faint">Sessions, 2023 to now. Each caption states what the photo shows.</p>
+        <p className="mono max-w-[340px] text-[11px] leading-relaxed text-faint">Each caption states what the photo shows.</p>
       </div>
       <PhotoStories />
+    </Section>
+  );
+}
 
-      <div className="relative mx-auto mt-24 grid max-w-[980px] gap-8 sm:grid-cols-2">
-        <HalftoneStar className="pointer-events-none absolute -right-20 -top-16 h-[220px] w-[220px] text-[#1b2226]" rotate={22} />
-        {[
-          { src: reelClassroom, poster: reelClassroomPoster, t: 'workshop.wmv', l: 'A GCL workshop in progress', cls: 'sm:-rotate-2' },
-          { src: reelKid, poster: reelKidPoster, t: 'student.wmv', l: 'A young student following a session', cls: 'sm:mt-28 sm:rotate-2' },
-        ].map((v, i) => (
-          <Rise key={v.t} delay={i * 0.1} className={`relative min-w-0 ${v.cls}`}>
-            <Window title={`${v.t} — media player`} bodyClassName="bg-black">
-              <div className="relative aspect-[4/5]">
-                <Reel src={v.src} poster={v.poster} label={v.l} className="h-full w-full object-cover" />
-                <span className="scanlines absolute inset-0 opacity-40" aria-hidden="true" />
-              </div>
-              <div className="flex items-center gap-3 border-t border-[#2b3238] px-3 py-2">
-                <span className="mono text-[10px] text-mint">▶</span>
-                <span className="h-[3px] flex-1 bg-[var(--line)]">
-                  <span className="block h-full w-2/3 bg-mint shadow-[0_0_8px_#72ffb6]" />
-                </span>
-                <span className="mono text-[10px] text-faint">{v.l.split(' ').slice(-2).join(' ')}</span>
-              </div>
-            </Window>
-          </Rise>
-        ))}
+/* ═══ Channels: programs on a wall of television sets ══════════════════ */
+type Channel = { ch: string; node: ReactNode; title?: string; d?: string; href?: string };
+
+function Channels() {
+  const pic = (file: string) => {
+    const p = photo(file);
+    return <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />;
+  };
+  const channels: Channel[] = [
+    { ch: '01', node: pic('school-panorama-1.webp'), title: 'Olympiad', d: "Tajikistan's first Economics Olympiad, organized by GCL.", href: '/olympiad' },
+    { ch: '02', node: <Reel src={reelClassroom} poster={reelClassroomPoster} label="A GCL workshop in progress" className="h-full w-full object-cover" /> },
+    { ch: '03', node: pic('presentation.webp'), title: 'Research', d: 'Cognitive bias, culture and financial decisions.', href: '/research' },
+    { ch: '04', node: <ColorBars label="GCL · 2023" /> },
+    { ch: '05', node: pic('school-kids-3.webp'), title: 'Free education', d: 'No fees. No entry requirements. Remote regions included.', href: '/about#reach' },
+    {
+      ch: '06',
+      node: (
+        <div className="relative h-full w-full">
+          <Static />
+          <span className="mono absolute inset-x-0 top-1/2 -translate-y-1/2 bg-black/80 py-2 text-center text-[11px] text-white">No signal: your city</span>
+        </div>
+      ),
+      title: 'Start a chapter',
+      d: 'Ten people and one room. We supply the rest.',
+      href: '/chapters#start',
+    },
+    { ch: '07', node: <Reel src={reelKid} poster={reelKidPoster} label="A young student following a session" className="h-full w-full object-cover" /> },
+    { ch: '08', node: pic('trio.webp'), title: 'Chapters', d: 'Student-run. Locally led. One standard.', href: '/chapters' },
+  ];
+
+  return (
+    <Section n="02" title="Programs" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
+      <div className="mb-14 flex flex-wrap items-center justify-between gap-8">
+        <h2 className="display crt text-[clamp(44px,7vw,128px)]">On every channel.</h2>
+        <CompactDisc className="w-[120px] sm:w-[160px]" />
       </div>
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+        {channels.map((c, i) => {
+          const set = (
+            <TV channel={c.ch} className="aspect-[4/3.1]">
+              <div className="relative h-full w-full">
+                {c.node}
+                {c.title && (
+                  <span className="cond absolute bottom-[8%] left-[7%] right-[7%] text-[clamp(30px,3.2vw,48px)] leading-[0.85] text-white [text-shadow:0_0_16px_rgba(190,255,235,0.55),0_2px_0_rgba(0,0,0,0.6)]">
+                    {c.title}
+                  </span>
+                )}
+                {c.title && <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.7))]" />}
+                {c.title && <span className="grain absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-60" />}
+              </div>
+            </TV>
+          );
+          return (
+            <Rise key={c.ch} delay={(i % 4) * 0.06}>
+              <li className={i % 2 ? 'xl:translate-y-6' : ''}>
+                {c.href ? (
+                  <Link href={c.href} className="group block">
+                    {set}
+                    <span className="mt-4 flex items-start justify-between gap-4">
+                      <span className="text-[14.5px] leading-snug text-dim group-hover:text-fg">{c.d}</span>
+                      <Arrow className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform group-hover:rotate-45 group-hover:text-phos" />
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="group">{set}</div>
+                )}
+              </li>
+            </Rise>
+          );
+        })}
+      </ul>
     </Section>
   );
 }
@@ -220,19 +349,19 @@ function Work() {
 /* ═══ Thesis ═══════════════════════════════════════════════════════════ */
 function Thesis() {
   return (
-    <Section n="02" title="Thesis" className="grid-screen overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <h2 className="display crt min-w-0 text-[clamp(34px,8vw,150px)] leading-[0.86]">
+    <section className="relative isolate overflow-hidden py-[clamp(80px,10vw,150px)]">
+      <StarField tone="violet" className="absolute inset-0 -z-10 h-full w-full opacity-70" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#050607,rgba(5,6,7,0.4)_30%,rgba(5,6,7,0.4)_70%,#050607)]" aria-hidden="true" />
+      <div className="gutter grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+        <h2 className="display min-w-0 text-[clamp(34px,6.2vw,112px)] leading-[0.86] text-white [text-shadow:0_0_40px_rgba(170,140,255,0.5)]">
           Knowledge
           <br />
-          <span className="text-pink [text-shadow:0_0_24px_rgba(255,95,200,0.6)]">≠</span> behavior.
+          <span className="text-pink [text-shadow:0_0_24px_rgba(255,95,200,0.7)]">≠</span> behavior.
         </h2>
         <div className="min-w-0">
-          <p className="max-w-[520px] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-fg">
-            Most financial education stops at definitions. Ours addresses what drives the decision.
-          </p>
+          <p className="max-w-[520px] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-fg">Most financial education stops at definitions. Ours addresses what drives the decision.</p>
           <Rise className="mt-10">
-            <Window title="C:\GCL\decision.txt" bodyClassName="bg-black p-5 font-mono sm:p-6">
+            <Window title="C:\GCL\decision.txt" bodyClassName="bg-black/85 p-5 font-mono sm:p-6">
               <div className="text-[12px] text-faint">// inputs to a financial decision</div>
               <div className="mt-4 space-y-1.5 text-[clamp(13px,1.15vw,15px)]">
                 <div>
@@ -249,50 +378,7 @@ function Thesis() {
           </Rise>
         </div>
       </div>
-    </Section>
-  );
-}
-
-/* ═══ Programs (bento) ═════════════════════════════════════════════════ */
-const PROGRAMS: { href: string; icon: IconName; k: string; t: string; d: string; img: string; cls: string }[] = [
-  { href: '/olympiad', icon: 'trophy', k: 'Milestone', t: 'Economics Olympiad', d: "Tajikistan's first. Organized by GCL.", img: 'school-panorama-1.webp', cls: 'lg:col-span-2 lg:row-span-2' },
-  { href: '/about#reach', icon: 'heart', k: 'Access', t: 'Free education', d: 'No fees. No entry requirements. Remote regions included.', img: 'school-kids-3.webp', cls: 'lg:col-span-2' },
-  { href: '/research', icon: 'doc', k: 'Inquiry', t: 'Research', d: 'Cognitive bias, culture and financial decisions.', img: 'presentation.webp', cls: '' },
-  { href: '/chapters', icon: 'globe', k: 'Network', t: 'Chapters', d: 'Student-run. Locally led. One standard.', img: 'trio.webp', cls: '' },
-];
-
-function Programs() {
-  return (
-    <Section n="03" title="Programs" className="py-[clamp(70px,9vw,130px)]">
-      <h2 className="display crt text-[clamp(44px,7vw,128px)]">Four programs.</h2>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:auto-rows-[300px] lg:grid-cols-4">
-        {PROGRAMS.map((p, i) => {
-          const img = photo(p.img);
-          return (
-            <Rise key={p.t} delay={i * 0.06} className={`h-full ${p.cls}`}>
-              <li className="h-full">
-                <Link href={p.href} className="win group relative flex h-full min-h-[300px] flex-col overflow-hidden">
-                  <img src={img.src} alt={img.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-70 grayscale transition duration-700 group-hover:scale-105 group-hover:opacity-90 group-hover:grayscale-0" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.92)_100%)]" />
-                  <span className="scanlines absolute inset-0 opacity-50" aria-hidden="true" />
-                  <div className="relative flex items-center justify-between p-4">
-                    <span className="mono flex items-center gap-2 text-[10.5px] text-mint">
-                      <DeskIcon name={p.icon} className="h-4 w-4" />
-                      {p.k}
-                    </span>
-                    <Arrow className="h-4 w-4 text-dim transition-transform duration-300 group-hover:rotate-45 group-hover:text-phos" />
-                  </div>
-                  <div className="relative mt-auto p-5">
-                    <span className={`display block text-fg ${i === 0 ? 'crt text-[clamp(32px,3.6vw,60px)]' : 'text-[22px]'}`}>{p.t}</span>
-                    <span className="mt-2 block max-w-[420px] text-[14.5px] leading-snug text-dim">{p.d}</span>
-                  </div>
-                </Link>
-              </li>
-            </Rise>
-          );
-        })}
-      </ul>
-    </Section>
+    </section>
   );
 }
 
@@ -309,8 +395,7 @@ function Youth() {
   const list = COLLAGE.map((c) => photo(c.file));
   const { openAt, viewer } = useViewer(list);
   return (
-    <Section n="04" title="Leadership" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <HalftoneStar className="pointer-events-none absolute -left-28 top-[40%] h-[420px] w-[420px] text-[#161c1f]" rotate={-8} />
+    <Section n="03" title="Leadership" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
       <h2 className="display crt relative text-[clamp(38px,6.4vw,112px)] leading-[1.02]">
         Young people are
         <br />
@@ -350,7 +435,7 @@ function Youth() {
   );
 }
 
-/* ═══ Join ═════════════════════════════════════════════════════════════ */
+/* ═══ Join: on crumpled foil ═══════════════════════════════════════════ */
 function Join() {
   const options = [
     { t: 'Donate', d: 'Fund free education.', href: donateHref },
@@ -359,24 +444,23 @@ function Join() {
     { t: 'Start a chapter', d: 'Bring GCL to your city.', href: '/chapters#start' },
   ];
   return (
-    <section className="grid-screen gutter relative overflow-hidden py-[clamp(80px,10vw,150px)]">
-      <div className="vignette absolute inset-0" aria-hidden="true" />
-      <HalftoneStar className="pointer-events-none absolute -right-16 bottom-0 h-[360px] w-[360px] text-[#1b2226]" rotate={8} />
-      <div className="relative mx-auto max-w-[1100px]">
-        <h2 className="display crt text-[clamp(44px,7vw,128px)]">Join the work.</h2>
-        <ul className="mt-12 border-t border-[var(--line-strong)]">
+    <Foil className="py-[clamp(80px,10vw,150px)]">
+      <div className="gutter relative mx-auto max-w-[1200px] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+        <div className="mono text-[11px] text-white/80">§ Join</div>
+        <h2 className="display mt-6 text-[clamp(48px,8vw,140px)] [text-shadow:0_4px_30px_rgba(0,0,0,0.9)]">Join the work.</h2>
+        <ul className="mt-12 border-t-2 border-white/80">
           {options.map((o, i) => {
-            const cls = 'group grid grid-cols-[44px_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-[rgb(200_255_226/0.04)] sm:grid-cols-[64px_1fr_1fr_auto] sm:py-7';
+            const cls = 'group grid grid-cols-[40px_1fr_auto] items-center gap-4 bg-black/35 px-3 py-5 backdrop-blur-[2px] transition-colors hover:bg-black/60 sm:grid-cols-[64px_1fr_1fr_auto] sm:py-6';
             const inner = (
               <>
                 <span className="mono text-[11px] text-mint">0{i + 1}</span>
-                <span className="display text-[clamp(24px,3.4vw,52px)] text-fg transition-colors group-hover:text-phos">{o.t}</span>
-                <span className="hidden text-[15px] text-dim sm:block">{o.d}</span>
-                <Arrow className="h-5 w-5 text-dim transition-transform duration-300 group-hover:rotate-45 group-hover:text-phos" />
+                <span className="display text-[clamp(24px,3.4vw,52px)]">{o.t}</span>
+                <span className="hidden text-[15px] font-[600] text-white/85 sm:block">{o.d}</span>
+                <Arrow className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
               </>
             );
             return (
-              <li key={o.t} className="border-b border-[var(--line-strong)]">
+              <li key={o.t} className="border-b border-white/25">
                 {o.href.startsWith('/') ? (
                   <Link href={o.href} className={cls}>
                     {inner}
@@ -390,11 +474,14 @@ function Join() {
             );
           })}
         </ul>
-        <p className="mono mt-8 text-[11px] text-faint">
-          Direct line: <a className="link-u text-dim" href={mailto()}>{site.email}</a>
+        <p className="mono mt-8 text-[11px] text-white/80">
+          Direct line:{' '}
+          <a className="underline underline-offset-4" href={mailto()}>
+            {site.email}
+          </a>
         </p>
       </div>
-    </section>
+    </Foil>
   );
 }
 
@@ -403,11 +490,12 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Record />
       <Ledger />
       <Work />
+      <Channels />
       <Thesis />
       <Barriers />
-      <Programs />
       <Youth />
       <Join />
     </>

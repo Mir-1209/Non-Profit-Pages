@@ -49,16 +49,17 @@ Every push to `main` redeploys the live site; other branches get preview links.
 - **Social links:** fill in any of `social.instagram`, `linkedin`, `telegram`, `youtube`, `tiktok`. Empty ones are hidden.
 - **Domain:** the site uses `https://gcl-tm67.vercel.app`. If you connect a custom domain, change `site.url` and the URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
-## Design — "Phosphor"
+## Design — "Broadcast"
 
-Dark, late-90s / early-2000s screen aesthetics, kept legible:
-- **CRT hero:** the end-of-session footage re-rendered in green phosphor, with scanlines, an RGB sub-pixel mask, vignette, a rolling refresh bar, a camcorder overlay (REC · timecode) and glowing headline type with slight RGB fringing.
-- **Hand-drawn ornaments** (`src/components/Ornaments.tsx`, all original SVG): halftone stars, liquid-chrome drips, chrome chain (the stats plaque hangs from it) and a dithered chrome orb.
-- **Win98 frames:** photos sit in greyscale Win98 picture windows; the photo stories run in a paint-program window with tool palette and swatches.
-- **Terminal pieces:** the mission runs as `mission.exe`, research areas as a spreadsheet, decision inputs as a text file.
-- **Type:** Archivo (expanded) for headlines, JetBrains Mono for labels, Pixelify Sans for LCD readouts — all self-hosted.
-- **Colour:** near-black `#050607`, phosphor `#C8FFE2`, mint `#72FFB6`, hot pink `#FF5FC8` for strike-throughs, chrome silver.
-- **Photo grade:** every photo gets the same cool, slightly desaturated grade (`--photo-fx` in `src/index.css`).
+Dark, late-90s / early-2000s broadcast and print materials, rendered live in the browser (`src/components/Fx.tsx`, no stock images):
+- **CRT hero:** the end-of-session footage playing clearly on a curved CRT screen (aperture grille, scanlines, rolling bar, glass reflection, on-screen REC and timecode). The headline word cuts fast through what drives money decisions — habit, bias, culture, pressure, emotion — and lands on *behavior*, in tall condensed type shown through the grille.
+- **Photo wall:** every photograph in four sliding rows, with a printed halftone screen that lifts on hover — the scale of the work at a glance.
+- **Holographic card:** the key numbers on holographic foil that tilts and shifts colour with the pointer, over a spray-painted halftone star field.
+- **TV wall:** programs shown on CRT television sets — photos, video, live static and colour bars — with a spinning compact disc.
+- **Crumpled mylar:** the Join section sits on a faceted foil surface lit in real time; facets flash as the pointer moves.
+- **Type:** Archivo (expanded and condensed) for headlines, JetBrains Mono for labels. Self-hosted.
+- **Photo grade:** one shared grade for all photos (`--photo-fx` in `src/index.css`).
+- Animations respect "reduce motion".
 
 ## Adding photos
 

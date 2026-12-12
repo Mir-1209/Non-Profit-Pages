@@ -43,11 +43,11 @@ export function Counter({ value, suffix = '', className = '', duration = 2 }: { 
 }
 
 /* ─── Infinite marquee (CSS-driven) ──────────────────────────────── */
-export function Marquee({ children, speed = 40, className = '' }: { children: ReactNode; speed?: number; className?: string }) {
+export function Marquee({ children, speed = 40, className = '', reverse = false }: { children: ReactNode; speed?: number; className?: string; reverse?: boolean }) {
   const items = Children.toArray(children);
   return (
     <div className={`flex overflow-hidden select-none ${className}`} aria-hidden="true">
-      <div className="flex shrink-0 animate-marquee will-change-transform" style={{ ['--marquee-speed' as string]: `${speed}s` }}>
+      <div className={`flex shrink-0 will-change-transform ${reverse ? 'animate-marquee-rev' : 'animate-marquee'}`} style={{ ['--marquee-speed' as string]: `${speed}s` }}>
         {items}
         {items}
       </div>

@@ -328,3 +328,32 @@ export function PhotoStories() {
     </div>
   );
 }
+
+/* ─── The wall: every photo at once, in sliding rows ────────────── */
+export function PhotoWall({ rows = 4 }: { rows?: number }) {
+  // Deal photos into rows so neighbours differ; alternate direction and pace.
+  const lanes = Array.from({ length: rows }, (_, r) => {
+    const half = photos.filter((_, i) => i % 2 === r % 2);
+    const k = (r * 5) % Math.max(1, half.length);
+    return [...half.slice(k), ...half.slice(0, k)];
+  });
+  const widths = ['w-[210px] sm:w-[260px]', 'w-[160px] sm:w-[190px]', 'w-[240px] sm:w-[320px]', 'w-[180px] sm:w-[220px]'];
+  return (
+    <div className="relative space-y-3" aria-hidden="true">
+      {lanes.map((lane, r) => (
+        <Marquee key={r} speed={70 + r * 18} reverse={r % 2 === 1} className="hover:[&>div]:[animation-play-state:paused]">
+          {lane.map((p, i) => (
+            <figure key={`${p.file}-${i}`} className={`group relative mr-3 h-[130px] shrink-0 overflow-hidden bg-panel sm:h-[170px] ${widths[(i + r) % widths.length]}`}>
+              <img src={p.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span className="halftone-screen absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-0" />
+              <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.75))] opacity-0 transition-opacity group-hover:opacity-100" />
+              <figcaption className="mono absolute bottom-2 left-2 right-2 truncate text-[9.5px] text-phos opacity-0 transition-opacity group-hover:opacity-100">{p.caption}</figcaption>
+            </figure>
+          ))}
+        </Marquee>
+      ))}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[12vw] bg-gradient-to-r from-void to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[12vw] bg-gradient-to-l from-void to-transparent" />
+    </div>
+  );
+}

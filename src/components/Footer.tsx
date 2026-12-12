@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import logoImg from '../assets/media/gcl-logo.png';
 import { donateHref, mailto, pages, site } from '../config/site';
 import { scrollToTarget, useLenis } from '../lib/smooth';
-import { ChromeDrip, HalftoneStar } from './Ornaments';
+import { StarField } from './Fx';
 import { Pill } from './primitives';
 
 export function Footer() {
@@ -11,10 +11,10 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-void text-fg">
-      <ChromeDrip />
-      <HalftoneStar className="pointer-events-none absolute -right-24 top-24 h-[380px] w-[380px] text-[#1a2024]" rotate={14} />
+      <StarField className="absolute inset-0 h-full w-full opacity-45" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#050607_0%,rgba(5,6,7,0.55)_35%,#050607_100%)]" aria-hidden="true" />
 
-      <div className="gutter relative grid gap-10 pb-16 pt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <div className="gutter relative grid gap-10 pb-16 pt-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h2 className="display crt text-[clamp(40px,6.4vw,112px)]">
           Giving young people the opportunity to shape the world.
         </h2>

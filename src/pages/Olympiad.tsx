@@ -1,5 +1,5 @@
 import { DeskIcon } from '../components/Icons';
-import { Chain, HalftoneStar } from '../components/Ornaments';
+import { HalftoneStar } from '../components/Ornaments';
 import { FilmStrip } from '../components/Photos';
 import { Accent, PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section, Strike } from '../components/primitives';
@@ -39,9 +39,7 @@ export default function Olympiad() {
 
       <Section n="06.1" title="Record" className="relative overflow-hidden py-[clamp(60px,8vw,110px)]">
         <HalftoneStar className="pointer-events-none absolute -left-24 top-0 h-[340px] w-[340px] text-[#161c1f]" rotate={-20} />
-        <div className="relative mx-auto max-w-[1100px] pt-[100px]">
-          <Chain links={5} className="absolute left-[10%] top-0 h-[110px] w-6" />
-          <Chain links={5} className="absolute right-[10%] top-0 h-[110px] w-6" />
+        <div className="relative mx-auto max-w-[1100px]">
           <Rise>
             <div className="win p-7 sm:p-10">
               <div className="flex flex-wrap items-center gap-5">
