@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jost/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import 'lenis/dist/lenis.css';
 
@@ -10,7 +11,9 @@
  * Win98 frames around real photographs. Body copy stays clean and legible.
  */
 @theme {
-  --font-display: 'Archivo Variable', 'Arial Black', Arial, sans-serif;
+  /* Bold type: Futura where installed (Apple devices), else Jost, a free Futura-style face. */
+  --font-display: 'Futura', 'Futura PT', 'Jost Variable', 'Century Gothic', sans-serif;
+  --font-archivo: 'Archivo Variable', 'Arial Black', Arial, sans-serif;
   --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -135,6 +138,12 @@ body::after {
   mix-blend-mode: overlay;
 }
 
+strong,
+b {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
 ::selection {
   background: var(--color-mint);
   color: var(--color-void);
@@ -165,18 +174,16 @@ main video:not([data-raw]) {
   /* ─── Type ──────────────────────────────────────────────────────── */
   .display {
     font-family: var(--font-display);
-    font-weight: 850;
-    font-stretch: 125%;
+    font-weight: 700;
     line-height: 0.92;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     text-transform: uppercase;
   }
   .display-n {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 110%;
+    font-weight: 700;
     line-height: 0.98;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
   }
   .mono {
     font-family: var(--font-mono);
@@ -187,7 +194,7 @@ main video:not([data-raw]) {
   }
   /* Tall condensed broadcast type */
   .cond {
-    font-family: var(--font-display);
+    font-family: var(--font-archivo);
     font-weight: 900;
     font-stretch: 62%;
     line-height: 0.82;
@@ -304,10 +311,9 @@ main video:not([data-raw]) {
     border: 1.5px solid currentColor;
     border-radius: 999px;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 125%;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.05em;
     box-shadow:
       0 0 14px rgb(150 255 200 / 0.18),
       inset 0 0 10px rgb(150 255 200 / 0.12);

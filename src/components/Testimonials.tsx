@@ -67,14 +67,14 @@ function Card({ q, i }: { q: Testimonial; i: number }) {
         <blockquote className={short ? 'display-n text-[clamp(20px,1.6vw,25px)] leading-[1.18] text-fg' : 'text-[15.5px] leading-[1.65] text-fg/90'}>{q.text}</blockquote>
         <figcaption className="mt-5 flex items-center gap-3">
           <span
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-[800] text-void"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-display font-[700] text-void"
             style={{ background: `linear-gradient(135deg, #ffffff, ${tint.edge.replace(/[\d.]+\)$/, '1)')})` }}
             aria-hidden="true"
           >
             {initials(q.name)}
           </span>
           <span className="min-w-0 text-[13px] leading-tight">
-            <span className="block truncate font-[700] text-fg">{q.name}</span>
+            <span className="block truncate font-display font-[700] text-fg">{q.name}</span>
             <span className="block truncate text-dim">
               {q.country}
               {q.lang ? ' · translated' : ''}
