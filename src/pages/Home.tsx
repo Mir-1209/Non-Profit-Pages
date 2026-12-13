@@ -201,31 +201,30 @@ function Programs() {
         <h2 className="display crt text-[clamp(32px,4.1vw,72px)]">Four programs.</h2>
         <PhotoBox className="w-[min(100%,260px)] rotate-[1.5deg]" />
       </div>
-      <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-        {PROGRAMS.map((p, i) => {
-          const img = photo(p.img);
-          return (
-            <li key={p.t} className="min-w-0">
-              <Link
-                href={p.href}
-                className="group flex items-center gap-4 rounded-[14px] border border-[var(--line)] bg-panel/70 p-2.5 pr-4 transition-colors hover:border-[var(--line-strong)] hover:bg-panel-2"
-              >
-                <span className="h-[64px] w-[88px] shrink-0 overflow-hidden rounded-[10px]">
-                  <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline gap-2">
-                    <span className="mono text-[10px] text-mint">0{i + 1}</span>
-                    <span className="display text-[17px] text-fg group-hover:text-phos">{p.t}</span>
+      <Window title={`C:\\GCL\\programs — ${PROGRAMS.length} objects`} className="mt-10" bodyClassName="bg-black">
+        <div className="mono grid grid-cols-[1fr_auto] border-b border-[#2b3238] bg-panel-2 px-3 py-1.5 text-[10px] text-faint sm:grid-cols-[220px_1fr_auto]">
+          <span>Name</span>
+          <span className="hidden sm:block">Description</span>
+          <span />
+        </div>
+        <ul>
+          {PROGRAMS.map((p) => {
+            const img = photo(p.img);
+            return (
+              <li key={p.t} className="min-w-0 border-b border-[#161b1f] last:border-0">
+                <Link href={p.href} className="group grid grid-cols-[1fr_auto] items-center gap-x-4 px-3 py-2.5 transition-colors hover:bg-[rgb(200_255_226/0.06)] sm:grid-cols-[220px_1fr_auto]">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <img src={img.src} alt="" loading="lazy" className="h-9 w-12 shrink-0 rounded-[2px] object-cover" />
+                    <span className="display truncate text-[15px] text-fg group-hover:text-phos">{p.t}</span>
                   </span>
-                  <span className="mt-1 block truncate text-[13.5px] text-dim">{p.d}</span>
-                </span>
-                <Arrow className="h-4 w-4 shrink-0 text-faint transition-transform group-hover:rotate-45 group-hover:text-phos" />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+                  <span className="col-span-2 row-start-2 mt-1 text-[13.5px] text-dim sm:col-span-1 sm:row-start-auto sm:mt-0">{p.d}</span>
+                  <span className="mono col-start-2 row-start-1 text-[10.5px] text-faint group-hover:text-mint sm:col-start-auto sm:row-start-auto">Open ▸</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Window>
     </Section>
   );
 }

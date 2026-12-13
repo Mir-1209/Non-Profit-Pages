@@ -15,7 +15,7 @@ function useLocalClock() {
   return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
-const linkCls = 'menu-item mono flex h-9 items-center rounded-full px-3.5 text-[11px] text-dim transition-colors hover:text-phos';
+const linkCls = 'tb-btn mono flex h-8 items-center px-3 text-[11px] text-dim transition-colors';
 
 /** The "About" drop-down: Who we are, Research, Chapters, Olympiad. */
 function AboutMenu({ location }: { location: string }) {
@@ -104,14 +104,12 @@ export function Nav() {
   const lenis = useLenis();
   const time = useLocalClock();
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   // Tuck the bar away while scrolling down; bring it back on the way up.
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
       if (Math.abs(y - last) > 6) setHidden(y > last && y > 240);
       last = y;
     };
@@ -137,24 +135,16 @@ export function Nav() {
         Skip to content
       </a>
 
-      <header
-        className={`fixed inset-x-0 top-0 z-[70] px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-5 ${hidden && !open ? '-translate-y-[130%]' : ''}`}
-      >
-        <div
-          className={`mx-auto flex h-[56px] max-w-[1280px] items-center gap-3 rounded-full p-[1px] pl-5 pr-2 transition-[background,box-shadow] duration-300 ${
-            scrolled ? 'bg-black/70' : 'bg-black/35'
-          } backdrop-blur-xl`}
-          style={{
-            boxShadow: `inset 0 0 0 1px rgba(200,255,226,0.14), inset 0 1px 0 rgba(255,255,255,0.08)${scrolled ? ', 0 18px 50px rgba(0,0,0,0.55)' : ''}`,
-          }}
-        >
-          <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center">
+      <header className={`bevel-bar fixed inset-x-0 top-0 z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${hidden && !open ? '-translate-y-full' : ''}`}>
+        <div className="gutter flex h-[56px] items-center gap-2">
+          <Link href="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center pr-2">
             <img data-raw src={logoImg} alt={site.name} width={720} height={278} className="h-[28px] w-auto" />
           </Link>
 
-          <span className="mx-2 hidden h-5 w-px bg-[var(--line-strong)] lg:block" aria-hidden="true" />
+          {/* Grooved divider */}
+          <span className="mx-1 hidden h-7 w-[2px] border-l border-black border-r-[rgba(255,255,255,0.12)] [border-right-width:1px] lg:block" aria-hidden="true" />
 
-          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) =>
               item.children ? (
                 <AboutMenu key={item.href} location={location} />
@@ -166,18 +156,21 @@ export function Nav() {
             )}
           </nav>
 
-          <div className="ml-auto flex items-center gap-1.5">
-            <span className="mono hidden items-center gap-2 px-3 text-[10.5px] text-faint xl:flex" aria-hidden="true">
-              <span className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_6px_#72ffb6]" />
-              {time}
+          <div className="ml-auto flex items-center gap-2">
+            <span className="bevel-sunken mono hidden h-8 items-center gap-3 px-3 text-[10.5px] text-dim md:flex">
+              <a href={mailto()} className="hover:text-phos">
+                Contact
+              </a>
+              <span className="h-3 w-px bg-[var(--line-strong)]" aria-hidden="true" />
+              <span className="flex items-center gap-1.5 tabular-nums" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_6px_#72ffb6]" />
+                {time}
+              </span>
             </span>
-            <a href={mailto()} className={`${linkCls} hidden md:flex`}>
-              Contact
-            </a>
-            <a href={donateHref} className="pill btn-chrome px-5 py-2 text-[11.5px]">
+            <a href={donateHref} className="bevel-btn flex h-8 items-center px-4 text-[11px]">
               Donate
             </a>
-            <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-menu" className="pill btn-ghost px-4 py-2 text-[11.5px] lg:hidden">
+            <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-menu" className="bevel-raised mono flex h-8 items-center px-3 text-[11px] text-fg lg:hidden">
               Menu
             </button>
           </div>
