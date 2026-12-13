@@ -42,7 +42,7 @@ export default function Chapters() {
       <Section n="03.1" title="Remit" className="py-[clamp(60px,8vw,110px)]">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="display crt text-[clamp(40px,5.6vw,96px)]">What members do.</h2>
+            <h2 className="display crt text-[clamp(32px,4.1vw,60px)]">What members do.</h2>
             <Window title="C:\GCL\remit.txt" className="mt-10" bodyClassName="bg-black p-2 font-mono">
               <ul>
                 {youthRoles.map((r) => (
@@ -67,7 +67,7 @@ export default function Chapters() {
 
       <Section id="start" n="03.2" title="Protocol" className="grid-screen relative overflow-hidden py-[clamp(70px,9vw,130px)]">
         <HalftoneStar className="pointer-events-none absolute -right-20 -top-10 h-[340px] w-[340px] text-[#1a2023]" rotate={-14} />
-        <h2 className="display crt relative max-w-[1100px] text-[clamp(40px,6.2vw,108px)]">One room. Ten people. A chapter.</h2>
+        <h2 className="display crt relative max-w-[1100px] text-[clamp(32px,4.1vw,67px)]">One room. Ten people. A chapter.</h2>
         <p className="relative mt-6 max-w-[520px] text-[18px] leading-relaxed text-dim">No funding, permission or finance degree required.</p>
         <ol className="relative mt-12 grid gap-4 md:grid-cols-4">
           {chapterSteps.map((s, i) => (

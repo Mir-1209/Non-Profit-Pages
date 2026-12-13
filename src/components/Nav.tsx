@@ -17,7 +17,7 @@ function useLocalClock() {
 
 const linkCls = 'menu-item mono flex h-9 items-center px-3 text-[11.5px] text-dim transition-colors hover:text-phos';
 
-/** The "About" drop-down: Who we are, Research, Chapters, Press. */
+/** The "About" drop-down: Who we are, Research, Chapters, Olympiad. */
 function AboutMenu({ location }: { location: string }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);

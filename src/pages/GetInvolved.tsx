@@ -28,7 +28,7 @@ export default function GetInvolved() {
             const inner = (
               <>
                 <span className="mono w-10 shrink-0 self-start pt-3 text-[11px] text-mint">0{i + 1}</span>
-                <span className="display min-w-0 text-[clamp(30px,9vw,150px)] text-fg transition-colors group-hover:text-phos group-hover:[text-shadow:0_0_24px_rgba(150,255,200,0.5)]">{w.verb}</span>
+                <span className="display min-w-0 text-[clamp(28px,6vw,84px)] text-fg transition-colors group-hover:text-phos group-hover:[text-shadow:0_0_24px_rgba(150,255,200,0.5)]">{w.verb}</span>
                 <span className="ml-auto hidden max-w-[320px] text-[15px] leading-relaxed text-dim md:block">{w.line}</span>
                 <span className="ml-auto grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[var(--line-strong)] text-dim transition-all duration-300 group-hover:rotate-45 group-hover:border-mint group-hover:text-mint md:ml-0">
                   <Arrow className="h-4 w-4" />
@@ -60,7 +60,7 @@ export default function GetInvolved() {
       </section>
 
       <Section n="07.1" title="Priorities" className="grid-screen py-[clamp(60px,8vw,110px)]" margin="Planned, not yet achieved.">
-        <h2 className="display crt max-w-[1000px] text-[clamp(36px,5vw,84px)]">Where support goes.</h2>
+        <h2 className="display crt max-w-[1000px] text-[clamp(30px,4.4vw,64px)]">Where support goes.</h2>
         <ul className="mt-10">
           {priorities.map((p) => (
             <li key={p} className="flex gap-4 border-b border-[var(--line)] py-4 text-[16.5px] leading-snug text-fg">

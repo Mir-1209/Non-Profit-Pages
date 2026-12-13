@@ -11,7 +11,7 @@ export default function NotFound() {
       <HalftoneStar className="pointer-events-none absolute -right-20 top-20 h-[380px] w-[380px] text-[#1a2023]" rotate={12} />
       <div className="relative">
         <div className="mono text-[11px] text-mint">Error 404 · file not found</div>
-        <h1 className="display crt flicker mt-8 text-[clamp(56px,12vw,220px)]">No signal.</h1>
+        <h1 className="display crt flicker mt-8 text-[clamp(48px,9vw,110px)]">No signal.</h1>
         <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
           <p className="max-w-[480px] text-[17px] leading-relaxed text-dim">The link is broken or the page has moved.</p>
           <Pill href="/" variant="ink">

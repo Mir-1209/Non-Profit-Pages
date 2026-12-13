@@ -15,7 +15,7 @@ export const site = {
   mission: 'Financial education without barriers.',
   legacy: 'Giving young people the opportunity to shape the world.',
   description:
-    "Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits — free financial education for 2,400+ young people across 14+ countries, Tajikistan's first Economics Olympiad, and research into the behavior behind money.",
+    "Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits — free financial education for 2,400+ young people across 14+ countries, and research into the behavior behind money.",
 
   /** One inbox for everything. */
   email: 'globalcapitalleague@gmail.com',
@@ -72,13 +72,12 @@ export const aboutTabs: NavLink[] = [
   { href: '/about', label: 'Who we are', desc: 'Mission, principles and where we teach' },
   { href: '/research', label: 'Research', desc: 'Why people make the money choices they do' },
   { href: '/chapters', label: 'Chapters', desc: 'Start or join a youth-led chapter' },
-  { href: '/press', label: 'Press', desc: 'Facts, boilerplate, logo, media contact' },
+  { href: '/olympiad', label: 'Olympiad', desc: 'Our economics olympiad initiative' },
 ];
 
 export const nav: NavItem[] = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About', children: aboutTabs },
-  { href: '/olympiad', label: 'Olympiad' },
   { href: '/team', label: 'Team' },
   { href: '/get-involved', label: 'Get involved' },
 ];

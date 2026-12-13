@@ -63,7 +63,7 @@ export function BiasLab() {
     <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
         <div className="mono mb-6 text-mint">Exhibit A — Test yourself</div>
-        <h2 className="display crt text-[clamp(40px,5vw,84px)]">Your brain on money.</h2>
+        <h2 className="display crt text-[clamp(32px,4.1vw,52px)]">Your brain on money.</h2>
         <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-dim">Three classic decisions from behavioral economics. Answer honestly.</p>
         <div className="mt-10 flex gap-2" role="tablist" aria-label="Questions">
           {QUESTIONS.map((x, i) => (

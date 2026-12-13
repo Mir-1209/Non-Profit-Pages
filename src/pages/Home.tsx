@@ -6,7 +6,7 @@ import { Foil, StarField } from '../components/Fx';
 import { PartnerSlider } from '../components/Partners';
 import { ImpactReel } from '../components/ImpactReel';
 import { Testimonials } from '../components/Testimonials';
-import { PhotoStories } from '../components/Photos';
+import { PhotoBox } from '../components/Photos';
 import { LiveChart } from '../components/Screens';
 import { Arrow, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
 import { influences } from '../config/content';
@@ -186,31 +186,21 @@ function Hero() {
   );
 }
 
-/* ═══ Field record: photo stories ══════════════════════════════════════ */
-function Work() {
-  return (
-    <Section id="work" n="01" title="Field notes" className="overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <h2 className="display crt text-[clamp(44px,7vw,128px)]">The work.</h2>
-        <p className="mono max-w-[340px] text-[11px] leading-relaxed text-faint">Each caption states what the photo shows.</p>
-      </div>
-      <PhotoStories />
-    </Section>
-  );
-}
-
 /* ═══ Programs: four rows, one line each ═══════════════════════════════ */
 const PROGRAMS = [
   { href: '/about#reach', t: 'Free education', d: 'No fees, no entry requirements. Remote regions included.', img: 'school-kids-3.webp' },
   { href: '/research', t: 'Research', d: 'Why people make the money decisions they do.', img: 'presentation.webp' },
-  { href: '/olympiad', t: 'Economics Olympiad', d: "Tajikistan's first, organized by GCL.", img: 'school-panorama-1.webp' },
   { href: '/chapters', t: 'Chapters', d: 'Student-run GCL groups in new cities.', img: 'trio.webp' },
+  { href: '/olympiad', t: 'Olympiad', d: 'A side initiative in economics competitions.', img: 'school-panorama-1.webp' },
 ];
 
 function Programs() {
   return (
-    <Section n="02" title="Programs" className="py-[clamp(70px,9vw,130px)]">
-      <h2 className="display crt text-[clamp(40px,6.4vw,112px)]">Four programs.</h2>
+    <Section n="01" title="Programs" className="py-[clamp(70px,9vw,130px)]">
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <h2 className="display crt text-[clamp(32px,4.1vw,72px)]">Four programs.</h2>
+        <PhotoBox className="w-[min(100%,340px)] rotate-[1.5deg]" />
+      </div>
       <ul className="mt-12 border-t border-[var(--line-strong)]">
         {PROGRAMS.map((p, i) => {
           const img = photo(p.img);
@@ -240,7 +230,7 @@ function Thesis() {
       <StarField tone="violet" className="absolute inset-0 -z-10 h-full w-full opacity-70" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#050607,rgba(5,6,7,0.4)_30%,rgba(5,6,7,0.4)_70%,#050607)]" aria-hidden="true" />
       <div className="gutter grid gap-12 xl:grid-cols-[0.85fr_1.15fr] xl:items-center">
-        <h2 className="display min-w-0 text-[clamp(34px,6.2vw,104px)] xl:text-[clamp(34px,4.6vw,96px)] leading-[0.86] text-white [text-shadow:0_0_40px_rgba(170,140,255,0.5)]">
+        <h2 className="display min-w-0 text-[clamp(32px,4.1vw,64px)] xl:text-[clamp(32px,3.8vw,60px)] leading-[0.86] text-white [text-shadow:0_0_40px_rgba(170,140,255,0.5)]">
           Knowledge
           <br />
           <span className="text-pink [text-shadow:0_0_24px_rgba(255,95,200,0.7)]">≠</span> behavior.
@@ -347,7 +337,7 @@ function Join() {
     <Foil className="py-[clamp(80px,10vw,150px)]">
       <div className="gutter relative mx-auto max-w-[1200px] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
         <div className="mono text-[11px] text-white/80">§ Join</div>
-        <h2 className="display mt-6 text-[clamp(48px,8vw,140px)] [text-shadow:0_4px_30px_rgba(0,0,0,0.9)]">Join the work.</h2>
+        <h2 className="display mt-6 text-[clamp(32px,4.1vw,72px)] [text-shadow:0_4px_30px_rgba(0,0,0,0.9)]">Join the work.</h2>
         <ul className="mt-12 border-t-2 border-white/80">
           {options.map((o, i) => {
             const cls = 'group grid grid-cols-[40px_1fr_auto] items-center gap-4 bg-black/35 px-3 py-5 backdrop-blur-[2px] transition-colors hover:bg-black/60 sm:grid-cols-[64px_1fr_1fr_auto] sm:py-6';
@@ -391,7 +381,6 @@ export function Home() {
     <>
       <Hero />
       <ImpactReel />
-      <Work />
       <Programs />
       <Thesis />
       <Barriers />

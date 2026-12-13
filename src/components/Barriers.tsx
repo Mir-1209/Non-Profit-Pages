@@ -71,8 +71,8 @@ export function Barriers() {
                 transition={{ duration: 0.5, ease: EASE }}
                 aria-live="polite"
               >
-                <span className="display crt text-[clamp(40px,6.5vw,104px)]">Nothing.</span>
-                <span className="blink ml-2 text-[clamp(40px,6.5vw,104px)] text-mint">▌</span>
+                <span className="display crt text-[clamp(32px,4.1vw,64px)]">Nothing.</span>
+                <span className="blink ml-2 text-[clamp(32px,4.1vw,64px)] text-mint">▌</span>
               </motion.div>
             </div>
           </div>

@@ -357,3 +357,49 @@ export function PhotoWall({ rows = 4 }: { rows?: number }) {
     </div>
   );
 }
+
+/* ─── A small paint-window slideshow, no captions ───────────────── */
+export function PhotoBox({ className = '' }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const list = stories.map((s) => photo(s.file));
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = window.setTimeout(() => setI((n) => (n + 1) % list.length), 3200);
+    return () => window.clearTimeout(t);
+  }, [i, reduce, list.length]);
+  const p = list[i];
+  return (
+    <div className={`w98 ${className}`}>
+      <div className="w98-title flex items-center justify-between px-1.5 py-[3px]">
+        <span className="truncate">{bmp(p.file)} — GCL Paint</span>
+        <span className="flex gap-[2px]" aria-hidden="true">
+          <span className="w98-btn">_</span>
+          <span className="w98-btn">×</span>
+        </span>
+      </div>
+      <div className="w98-sunken relative mt-[3px] overflow-hidden bg-black p-[2px]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <AnimatePresence initial={false} mode="popLayout">
+            <motion.img
+              key={p.file}
+              src={p.src}
+              alt={p.alt}
+              className="absolute inset-0 h-full w-full object-cover"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: EASE }}
+            />
+          </AnimatePresence>
+          <span className="scanlines absolute inset-0 opacity-30" aria-hidden="true" />
+        </div>
+      </div>
+      <div className="mt-[3px] flex justify-end gap-[2px] px-[2px] pb-[1px]" aria-hidden="true">
+        {list.map((_, k) => (
+          <span key={k} className={`h-[7px] w-[7px] ${k === i ? 'bg-[#2d3136]' : 'w98-sunken'}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
