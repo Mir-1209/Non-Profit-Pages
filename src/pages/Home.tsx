@@ -1,14 +1,14 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { Barriers } from '../components/Barriers';
-import { ColorBars, CompactDisc, Foil, HoloCard, InkSparkle, StarField, Static, TV } from '../components/Fx';
+import { Foil, StarField } from '../components/Fx';
 import { PartnerSlider } from '../components/Partners';
-import { Multiplier } from '../components/Multiplier';
+import { ImpactReel } from '../components/ImpactReel';
 import { Testimonials } from '../components/Testimonials';
-import { PhotoStories, useViewer } from '../components/Photos';
-import { LiveChart, WireGlobe } from '../components/Screens';
-import { Arrow, Counter, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
+import { PhotoStories } from '../components/Photos';
+import { LiveChart } from '../components/Screens';
+import { Arrow, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
 import { influences } from '../config/content';
 import { photo } from '../config/gallery';
 import { applyHref, donateHref, mailto, site } from '../config/site';
@@ -16,10 +16,6 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 import reelGroup from '../assets/media/reel-group.mp4';
 import reelGroupPoster from '../assets/media/reel-group-poster.webp';
-import reelClassroom from '../assets/media/reel-classroom.mp4';
-import reelClassroomPoster from '../assets/media/reel-classroom-poster.webp';
-import reelKid from '../assets/media/reel-kid.mp4';
-import reelKidPoster from '../assets/media/reel-kid-poster.webp';
 
 /* ─── Autoplaying, muted, inline video (never steals focus or audio) ─── */
 export function Reel({
@@ -190,75 +186,6 @@ function Hero() {
   );
 }
 
-/* ═══ Ledger: a holographic card on a spray-painted star field ══════════ */
-function Ledger() {
-  const year = new Date().getFullYear();
-  const stats: { v: ReactNode; l: string }[] = [
-    { v: <Counter value={2400} suffix="+" />, l: 'Students educated' },
-    { v: <Counter value={14} suffix="+" />, l: 'Countries reached' },
-    { v: '1st', l: 'Economics Olympiad in Tajikistan' },
-    { v: '$0', l: 'Tuition, always' },
-  ];
-  return (
-    <section className="relative isolate overflow-hidden py-[clamp(80px,10vw,150px)]">
-      <StarField className="absolute inset-0 -z-10 h-full w-full" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#050607_0%,transparent_18%,transparent_82%,#050607_100%)]" aria-hidden="true" />
-      <div className="gutter grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-        <div>
-          <div className="mono text-[11px] text-ice">§ Ledger</div>
-          <h2 className="display mt-6 text-[clamp(38px,5.4vw,92px)] text-white [text-shadow:0_0_30px_rgba(120,170,255,0.45)]">The numbers, on the record.</h2>
-          <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-ice/80">
-            {site.founded}–{year}. Counted by students taught, not by audience reached.
-          </p>
-          <div className="relative mt-10 aspect-[16/10] max-w-[560px] overflow-hidden border border-[#2a7cff]/40 bg-[#020611]/90 shadow-[0_0_40px_rgba(40,120,255,0.25)]">
-            <WireGlobe />
-            <div className="mono pointer-events-none absolute left-3 top-3 text-[10px] leading-[1.6] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">
-              GCL Network
-              <br />
-              ver {year}
-            </div>
-            <div className="mono pointer-events-none absolute right-3 top-3 text-right text-[10px] leading-[1.6] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">
-              Countries 14+
-              <br />
-              Students 2,400+
-            </div>
-            <div className="mono pointer-events-none absolute bottom-3 left-3 text-[10px] text-[#d8ff5a] [text-shadow:0_0_8px_rgba(216,255,90,0.6)]">Status · all green</div>
-            <div className="mono pointer-events-none absolute bottom-3 right-3 space-y-1 text-right text-[10px] text-[#d8ff5a]">
-              <div>■ Teaching</div>
-              <div className="bg-[#d8ff5a] px-1 text-black">■ Research</div>
-              <div>■ Chapters</div>
-            </div>
-            <div className="scanlines pointer-events-none absolute inset-0 opacity-40" />
-          </div>
-        </div>
-        <Rise>
-          <HoloCard className="mx-auto w-full max-w-[560px]">
-            <div className="relative p-7 text-[#07090b] sm:p-9">
-              <InkSparkle className="absolute -right-4 -top-4 h-20 w-20 rotate-12" />
-              <InkSparkle className="absolute bottom-6 right-24 h-9 w-9 -rotate-12" />
-              <div className="mono flex justify-between text-[10.5px] text-[#07090b]/70">
-                <span>Global Capital League</span>
-                <span>
-                  № {site.founded}/{String(year).slice(2)}
-                </span>
-              </div>
-              <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
-                {stats.map((s) => (
-                  <div key={s.l}>
-                    <dd className="display text-[clamp(34px,4.2vw,58px)] [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">{s.v}</dd>
-                    <dt className="mono mt-2 text-[10px] text-[#07090b]/75">{s.l}</dt>
-                  </div>
-                ))}
-              </dl>
-              <div className="mono mt-10 border-t border-[#07090b]/25 pt-3 text-[9.5px] text-[#07090b]/60">Youth-led · Free · Research-based</div>
-            </div>
-          </HoloCard>
-        </Rise>
-      </div>
-    </section>
-  );
-}
-
 /* ═══ Field record: photo stories ══════════════════════════════════════ */
 function Work() {
   return (
@@ -272,74 +199,33 @@ function Work() {
   );
 }
 
-/* ═══ Channels: programs on a wall of television sets ══════════════════ */
-type Channel = { ch: string; node: ReactNode; title?: string; d?: string; href?: string };
+/* ═══ Programs: four rows, one line each ═══════════════════════════════ */
+const PROGRAMS = [
+  { href: '/about#reach', t: 'Free education', d: 'No fees, no entry requirements. Remote regions included.', img: 'school-kids-3.webp' },
+  { href: '/research', t: 'Research', d: 'Why people make the money decisions they do.', img: 'presentation.webp' },
+  { href: '/olympiad', t: 'Economics Olympiad', d: "Tajikistan's first, organized by GCL.", img: 'school-panorama-1.webp' },
+  { href: '/chapters', t: 'Chapters', d: 'Student-run GCL groups in new cities.', img: 'trio.webp' },
+];
 
-function Channels() {
-  const pic = (file: string) => {
-    const p = photo(file);
-    return <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />;
-  };
-  const channels: Channel[] = [
-    { ch: '01', node: pic('school-panorama-1.webp'), title: 'Olympiad', d: "Tajikistan's first Economics Olympiad, organized by GCL.", href: '/olympiad' },
-    { ch: '02', node: <Reel src={reelClassroom} poster={reelClassroomPoster} label="A GCL workshop in progress" className="h-full w-full object-cover" /> },
-    { ch: '03', node: pic('presentation.webp'), title: 'Research', d: 'Cognitive bias, culture and financial decisions.', href: '/research' },
-    { ch: '04', node: <ColorBars label="GCL · 2023" /> },
-    { ch: '05', node: pic('school-kids-3.webp'), title: 'Free education', d: 'No fees. No entry requirements. Remote regions included.', href: '/about#reach' },
-    {
-      ch: '06',
-      node: (
-        <div className="relative h-full w-full">
-          <Static />
-          <span className="mono absolute inset-x-0 top-1/2 -translate-y-1/2 bg-black/80 py-2 text-center text-[11px] text-white">No signal: your city</span>
-        </div>
-      ),
-      title: 'Start a chapter',
-      d: 'Ten people and one room. We supply the rest.',
-      href: '/chapters#start',
-    },
-    { ch: '07', node: <Reel src={reelKid} poster={reelKidPoster} label="A young student following a session" className="h-full w-full object-cover" /> },
-    { ch: '08', node: pic('trio.webp'), title: 'Chapters', d: 'Student-run. Locally led. One standard.', href: '/chapters' },
-  ];
-
+function Programs() {
   return (
-    <Section n="02" title="Programs" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <div className="mb-14 flex flex-wrap items-center justify-between gap-8">
-        <h2 className="display crt text-[clamp(44px,7vw,128px)]">On every channel.</h2>
-        <CompactDisc className="w-[120px] sm:w-[160px]" />
-      </div>
-      <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
-        {channels.map((c, i) => {
-          const set = (
-            <TV channel={c.ch} className="aspect-[4/3.1]">
-              <div className="relative h-full w-full">
-                {c.node}
-                {c.title && (
-                  <span className="cond absolute bottom-[8%] left-[7%] right-[7%] text-[clamp(30px,3.2vw,48px)] leading-[0.85] text-white [text-shadow:0_0_16px_rgba(190,255,235,0.55),0_2px_0_rgba(0,0,0,0.6)]">
-                    {c.title}
-                  </span>
-                )}
-                {c.title && <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.7))]" />}
-                {c.title && <span className="grain absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-60" />}
-              </div>
-            </TV>
-          );
+    <Section n="02" title="Programs" className="py-[clamp(70px,9vw,130px)]">
+      <h2 className="display crt text-[clamp(40px,6.4vw,112px)]">Four programs.</h2>
+      <ul className="mt-12 border-t border-[var(--line-strong)]">
+        {PROGRAMS.map((p, i) => {
+          const img = photo(p.img);
           return (
-            <Rise key={c.ch} delay={(i % 4) * 0.06}>
-              <li className={i % 2 ? 'xl:translate-y-6' : ''}>
-                {c.href ? (
-                  <Link href={c.href} className="group block">
-                    {set}
-                    <span className="mt-4 flex items-start justify-between gap-4">
-                      <span className="text-[14.5px] leading-snug text-dim group-hover:text-fg">{c.d}</span>
-                      <Arrow className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform group-hover:rotate-45 group-hover:text-phos" />
-                    </span>
-                  </Link>
-                ) : (
-                  <div className="group">{set}</div>
-                )}
-              </li>
-            </Rise>
+            <li key={p.t} className="border-b border-[var(--line-strong)]">
+              <Link href={p.href} className="group grid grid-cols-[36px_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[56px_1fr_1fr_160px] sm:gap-8 lg:grid-cols-[64px_1fr_1fr_220px]">
+                <span className="mono text-[11px] text-mint">0{i + 1}</span>
+                <span className="display text-[clamp(26px,3.6vw,56px)] text-fg transition-colors group-hover:text-phos">{p.t}</span>
+                <span className="col-span-2 col-start-2 text-[15.5px] leading-relaxed text-dim sm:col-span-1 sm:col-start-auto">{p.d}</span>
+                <span className="col-start-3 row-start-1 overflow-hidden rounded-[6px] sm:col-start-auto sm:row-start-auto">
+                  <img src={img.src} alt={img.alt} loading="lazy" className="hidden aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105 sm:block" />
+                  <Arrow className="h-5 w-5 text-dim transition-transform group-hover:rotate-45 group-hover:text-phos sm:hidden" />
+                </span>
+              </Link>
+            </li>
           );
         })}
       </ul>
@@ -383,56 +269,69 @@ function Thesis() {
   );
 }
 
-/* ═══ Youth-led (broken-grid collage) ══════════════════════════════════ */
-const COLLAGE = [
-  { file: 'strategy-table.webp', cls: 'lg:col-span-5 lg:-rotate-2', ratio: 'aspect-[16/10]' },
-  { file: 'team-meeting.webp', cls: 'lg:col-span-4 lg:mt-24 lg:rotate-2', ratio: 'aspect-[16/10]' },
-  { file: 'small-group.webp', cls: 'col-span-2 sm:col-span-1 lg:col-span-3 lg:row-span-2 lg:-rotate-1', ratio: 'aspect-[3/4]' },
-  { file: 'session-wide.webp', cls: 'lg:col-span-4 lg:col-start-2 lg:-mt-4 lg:rotate-1', ratio: 'aspect-[4/3]' },
-  { file: 'laptop-student.webp', cls: 'lg:col-span-4 lg:mt-12 lg:-rotate-2', ratio: 'aspect-[4/3]' },
+/* ═══ Youth-led: photos arrive one at a time, then settle on a pile ═══ */
+const PILE = [
+  { file: 'strategy-table.webp', rot: -6, x: -18, y: 10 },
+  { file: 'team-meeting.webp', rot: 4, x: 14, y: -6 },
+  { file: 'small-group.webp', rot: -2, x: -6, y: -14 },
+  { file: 'session-wide.webp', rot: 7, x: 20, y: 12 },
+  { file: 'laptop-student.webp', rot: -4, x: 0, y: 2 },
 ];
 
-function Youth() {
-  const list = COLLAGE.map((c) => photo(c.file));
-  const { openAt, viewer } = useViewer(list);
+function PileCard({ i, n, progress, file, rot, x, y }: { i: number; n: number; progress: MotionValue<number>; file: string; rot: number; x: number; y: number }) {
+  const p = photo(file);
+  const a = i / n;
+  const w = 1 / n;
+  // Enter from below → hold centred and large → drop onto the pile.
+  const ty = useTransform(progress, [a - w * 0.1, a + w * 0.35, a + w * 0.7, a + w * 1.05], ['110vh', '0vh', '0vh', `${y}px`]);
+  const tx = useTransform(progress, [a + w * 0.7, a + w * 1.05], ['0px', `${x}px`]);
+  const sc = useTransform(progress, [a + w * 0.7, a + w * 1.05], [1, 0.62]);
+  const rt = useTransform(progress, [a - w * 0.1, a + w * 0.35, a + w * 0.7, a + w * 1.05], [rot * 2, 0, 0, rot]);
   return (
-    <Section n="03" title="Leadership" className="relative overflow-hidden py-[clamp(70px,9vw,130px)]">
-      <h2 className="display crt relative text-[clamp(38px,6.4vw,112px)] leading-[1.02]">
-        Young people are
-        <br />
-        <Strike wrong="beneficiaries." right="leaders." />
-      </h2>
-      <div className="relative mt-8 flex flex-wrap items-end justify-between gap-6">
-        <p className="max-w-[480px] text-[18px] leading-relaxed text-dim">Students teach the classes, write the curriculum and run the chapters.</p>
-        <div className="flex flex-wrap gap-3">
-          <Pill href="/team" variant="ghost">
-            Leadership
-          </Pill>
-          <Pill href={applyHref} variant="ink">
-            Volunteer
-          </Pill>
+    <motion.figure style={{ y: ty, x: tx, scale: sc, rotate: rt, zIndex: i + 1 }} className="polaroid absolute left-1/2 top-1/2 w-[min(78vw,560px)] -translate-x-1/2 -translate-y-1/2">
+      <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full object-cover" />
+      <figcaption className="mt-3 text-center font-mono text-[12px] text-[#333]">{p.caption}</figcaption>
+    </motion.figure>
+  );
+}
+
+function Youth() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  return (
+    <section ref={ref} className="relative" style={{ height: reduce ? 'auto' : `${PILE.length * 70 + 100}vh` }} aria-label="Youth-led">
+      <div className={`${reduce ? 'py-20' : 'sticky top-0 h-[100svh]'} gutter grid grid-rows-[auto_1fr] gap-6 overflow-hidden pb-8 pt-[90px] lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-1 lg:items-center`}>
+        <div>
+          <h2 className="display crt text-[clamp(34px,4.6vw,80px)] leading-[1.02]">
+            Young people are
+            <br />
+            <Strike wrong="beneficiaries." right="leaders." />
+          </h2>
+          <p className="mt-6 max-w-[420px] text-[17px] leading-relaxed text-dim">Students teach the classes, write the curriculum and run the chapters.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Pill href="/team" variant="ghost">
+              Leadership
+            </Pill>
+            <Pill href={applyHref} variant="ink">
+              Volunteer
+            </Pill>
+          </div>
+        </div>
+        <div className="relative min-h-[300px]">
+          {reduce
+            ? PILE.map((c, i) => {
+                const p = photo(c.file);
+                return (
+                  <figure key={c.file} className="polaroid absolute left-1/2 top-1/2 w-[min(70vw,420px)]" style={{ transform: `translate(calc(-50% + ${c.x}px), calc(-50% + ${c.y}px)) rotate(${c.rot}deg)`, zIndex: i }}>
+                    <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full object-cover" />
+                  </figure>
+                );
+              })
+            : PILE.map((c, i) => <PileCard key={c.file} i={i} n={PILE.length} progress={scrollYProgress} {...c} />)}
         </div>
       </div>
-      <ul className="relative mt-16 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-12">
-        {COLLAGE.map((c, i) => (
-          <motion.li
-            key={c.file}
-            className={c.cls}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.03, zIndex: 10 }}
-            viewport={{ once: true, margin: '-10%' }}
-            transition={{ duration: 0.6, ease: EASE, delay: (i % 3) * 0.08 }}
-          >
-            <button type="button" onClick={() => openAt(i)} className="polaroid block w-full text-left" aria-label={`Open photo: ${list[i].caption}`}>
-              <img src={list[i].src} alt={list[i].alt} loading="lazy" className={`w-full object-cover ${c.ratio}`} />
-              <span className="mt-2.5 block truncate text-center font-mono text-[11.5px] text-[#333]">{list[i].caption}</span>
-            </button>
-          </motion.li>
-        ))}
-      </ul>
-      {viewer}
-    </Section>
+    </section>
   );
 }
 
@@ -491,10 +390,9 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Multiplier />
-      <Ledger />
+      <ImpactReel />
       <Work />
-      <Channels />
+      <Programs />
       <Thesis />
       <Barriers />
       <Youth />
