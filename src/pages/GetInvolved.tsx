@@ -6,7 +6,7 @@ import { Arrow, Check, Section } from '../components/primitives';
 import { priorities } from '../config/content';
 import { photo } from '../config/gallery';
 import { applyHref, donateHref, mailto, site } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 const WAYS = [
   { verb: 'Donate', line: 'Fund free education, including in remote regions.', href: donateHref },
@@ -16,7 +16,7 @@ const WAYS = [
 ];
 
 export default function GetInvolved() {
-  usePageMeta('Get involved', `Donate, volunteer, partner or found a chapter with ${site.name}.`);
+  usePageMeta(...pageMeta('/get-involved'));
 
   return (
     <>

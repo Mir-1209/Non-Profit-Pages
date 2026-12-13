@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { PageHero } from '../components/PageHero';
 import { mailto, site } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 const UPDATED = 'December 2026';
 
@@ -23,7 +23,7 @@ function Doc({ sections }: { sections: [string, ReactNode][] }) {
 }
 
 export function Privacy() {
-  usePageMeta('Privacy', `How ${site.name} handles your information — in short: we collect almost nothing.`);
+  usePageMeta(...pageMeta('/privacy'));
   return (
     <>
       <PageHero n="L1" label="Privacy policy" title="Privacy." intro={<>Short version: this website has no accounts, no sign-in, no advertising and no tracking cookies. We only know what you choose to email us.</>} />
@@ -41,7 +41,7 @@ export function Privacy() {
 }
 
 export function Terms() {
-  usePageMeta('Terms', `Terms of use for the ${site.name} website.`);
+  usePageMeta(...pageMeta('/terms'));
   return (
     <>
       <PageHero n="L2" label="Terms of use" title="Terms." intro={<>The plain-language rules for using this website.</>} />

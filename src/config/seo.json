@@ -1,0 +1,11 @@
+{
+  "/": { "title": "", "description": "Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits: free financial education for 2,400+ young people across 14+ countries, and research into the behavior behind money." },
+  "/about": { "title": "About", "description": "Global Capital League is a youth-led nonprofit providing free financial education and researching the behavior behind money decisions." },
+  "/research": { "title": "Research", "description": "Behavioral finance research at Global Capital League: cognitive biases, logical fallacies, culture and financial decisions." },
+  "/chapters": { "title": "Chapters", "description": "Start or join a youth-led Global Capital League chapter in your city." },
+  "/olympiad": { "title": "Economics Olympiad", "description": "A side initiative of Global Capital League: Tajikistan's first Economics Olympiad." },
+  "/team": { "title": "Team", "description": "The leadership of Global Capital League, led by founder Mirzo Abdulloev." },
+  "/get-involved": { "title": "Get involved", "description": "Donate, volunteer, partner or start a chapter with Global Capital League." },
+  "/privacy": { "title": "Privacy", "description": "How Global Capital League handles your information. In short: we collect almost nothing." },
+  "/terms": { "title": "Terms", "description": "Terms of use for the Global Capital League website." }
+}

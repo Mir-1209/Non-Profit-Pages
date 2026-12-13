@@ -6,12 +6,12 @@ import { Check, Figure, Pill, Rise, Section, Window } from '../components/primit
 import { chapterSteps, youthRoles } from '../config/content';
 import { photo } from '../config/gallery';
 import { mailto } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 const applyChapter = mailto('Starting a GCL chapter', 'City:\nCountry:\nSchool / university (if any):\nWhy I want to start a chapter:');
 
 export default function Chapters() {
-  usePageMeta('Chapters', 'Start or join a youth-led Global Capital League chapter.');
+  usePageMeta(...pageMeta('/chapters'));
   const a = photo('trio.webp');
   const b = photo('small-group.webp');
 

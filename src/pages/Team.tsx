@@ -5,10 +5,10 @@ import { Figure, Pill, Rise, Section } from '../components/primitives';
 import { team } from '../config/content';
 import { photo } from '../config/gallery';
 import { applyHref } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 export default function Team() {
-  usePageMeta('Team', 'The leadership of Global Capital League, led by founder Mirzo Abdulloev.');
+  usePageMeta(...pageMeta('/team'));
   const group = photo('selfie.webp');
   const meeting = photo('team-meeting.webp');
   const table = photo('roundtable.webp');

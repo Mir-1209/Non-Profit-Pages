@@ -5,7 +5,7 @@ import { Accent, PageHero } from '../components/PageHero';
 import { Figure, Pill, Rise, Section, Strike } from '../components/primitives';
 import { photo } from '../config/gallery';
 import { mailto } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 const RECORD = [
   ['The gap', 'Students in Tajikistan had few routes into competitive economics.'],
@@ -14,7 +14,7 @@ const RECORD = [
 ] as const;
 
 export default function Olympiad() {
-  usePageMeta('Economics Olympiad', "Global Capital League organized Tajikistan's first Economics Olympiad.");
+  usePageMeta(...pageMeta('/olympiad'));
   const hero = photo('school-panorama-1.webp');
   const side = photo('boys-class.webp');
 

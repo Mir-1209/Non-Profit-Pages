@@ -12,7 +12,7 @@ import { Arrow, EASE, Pill, Rise, Section, Strike, Window } from '../components/
 import { influences } from '../config/content';
 import { photo } from '../config/gallery';
 import { applyHref, donateHref, mailto, site } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 import reelGroup from '../assets/media/reel-group.mp4';
 import reelGroupPoster from '../assets/media/reel-group-poster.webp';
@@ -382,7 +382,7 @@ function Join() {
 }
 
 export function Home() {
-  usePageMeta('');
+  usePageMeta(...pageMeta('/'));
   return (
     <>
       <Hero />
