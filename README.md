@@ -42,6 +42,7 @@ Every push to `main` redeploys the live site; other branches get preview links.
 | `src/assets/gallery/` | **Photos — drop new ones here** |
 | `src/config/gallery.ts` | Photo captions and the home-page **photo stories** |
 | `src/assets/partners/` | Optional partner logo files for the hero slider |
+| `src/config/testimonials.ts` | Testimonials for "In their words". Only `status: "approved"` quotes show on the live site; `placeholder` ones show on preview links only |
 | `src/assets/media/` | Videos and the GCL logo |
 
 - **Donations:** set `donateUrl` to a hosted donation page (Stripe Payment Link, Givebutter, Donorbox…). Until then, Donate buttons email `globalcapitalleague@gmail.com`.

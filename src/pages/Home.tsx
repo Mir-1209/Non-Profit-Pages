@@ -5,6 +5,7 @@ import { Barriers } from '../components/Barriers';
 import { ColorBars, CompactDisc, Foil, HoloCard, InkSparkle, StarField, Static, TV } from '../components/Fx';
 import { PartnerSlider } from '../components/Partners';
 import { Multiplier } from '../components/Multiplier';
+import { Testimonials } from '../components/Testimonials';
 import { PhotoStories, useViewer } from '../components/Photos';
 import { LiveChart, WireGlobe } from '../components/Screens';
 import { Arrow, Counter, EASE, Pill, Rise, Section, Strike, Window } from '../components/primitives';
@@ -497,6 +498,7 @@ export function Home() {
       <Thesis />
       <Barriers />
       <Youth />
+      <Testimonials />
       <Join />
     </>
   );
