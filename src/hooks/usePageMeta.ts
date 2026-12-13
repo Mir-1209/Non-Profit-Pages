@@ -1,5 +1,14 @@
 import { useEffect } from 'react';
+import seo from '../config/seo.json';
 import { site } from '../config/site';
+
+type Meta = { title: string; description: string };
+
+/** Title + description for a route, from src/config/seo.json (also used at build time). */
+export function pageMeta(path: keyof typeof seo): [string, string] {
+  const m = (seo as Record<string, Meta>)[path];
+  return [m.title, m.description];
+}
 
 function setMeta(selector: string, attr: 'content' | 'href', value: string) {
   const el = document.head.querySelector(selector);

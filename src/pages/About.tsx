@@ -5,10 +5,10 @@ import { Figure, Pill, RevealImage, Rise, Section } from '../components/primitiv
 import { principles } from '../config/content';
 import { photo } from '../config/gallery';
 import { site } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 export default function About() {
-  usePageMeta('About', 'Global Capital League: a youth-led nonprofit providing free financial education, behavioral research and new academic opportunities.');
+  usePageMeta(...pageMeta('/about'));
   const lead = photo('secondary-class.webp');
   const reach = [photo('young-learners.webp'), photo('school-kids-1.webp'), photo('classroom-back.webp')];
   const desk = photo('team-workroom.webp');

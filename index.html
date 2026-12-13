@@ -6,12 +6,15 @@
     <title>Global Capital League (GCL) — Money is a behavior. We teach it.</title>
     <meta name="description" content="Global Capital League (GCL) is one of Asia's largest youth-led financial literacy nonprofits — free financial education for 2,400+ young people across 14+ countries, and research into the behavior behind money." />
     <meta name="theme-color" content="#050607" />
-    <meta name="color-scheme" content="light" />
-    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Global Capital League" />
+    <meta name="keywords" content="financial literacy, youth-led nonprofit, behavioral finance, financial education, Global Capital League, GCL" />
     <link rel="canonical" href="https://gcl-tm67.vercel.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Global Capital League" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Global Capital League (GCL) — Money is a behavior. We teach it." />
     <meta property="og:description" content="One of Asia's largest youth-led financial literacy nonprofits. 2,400+ young people educated free across 14+ countries." />
     <meta property="og:url" content="https://gcl-tm67.vercel.app/" />
@@ -24,7 +27,7 @@
     <meta name="twitter:description" content="One of Asia's largest youth-led financial literacy nonprofits. 2,400+ young people educated free across 14+ countries." />
     <meta name="twitter:image" content="https://gcl-tm67.vercel.app/og.jpg" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -32,16 +35,34 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "NGO",
-        "name": "Global Capital League",
-        "alternateName": "GCL",
-        "url": "https://gcl-tm67.vercel.app",
-        "logo": "https://gcl-tm67.vercel.app/icon-512.png",
-        "description": "One of Asia's largest youth-led financial literacy nonprofits. GCL has provided free financial education to more than 2,400 young people across 14+ countries and conducts research into cognitive biases, logical fallacies and cultural influences on financial behavior.",
-        "founder": { "@type": "Person", "name": "Mirzo Abdulloev" },
-        "email": "globalcapitalleague@gmail.com",
-        "nonprofitStatus": "Nonprofit",
-        "areaServed": "Worldwide"
+        "@graph": [
+          {
+            "@type": "NGO",
+            "@id": "https://gcl-tm67.vercel.app/#org",
+            "name": "Global Capital League",
+            "alternateName": "GCL",
+            "url": "https://gcl-tm67.vercel.app",
+            "logo": { "@type": "ImageObject", "url": "https://gcl-tm67.vercel.app/icon-512.png", "width": 512, "height": 512 },
+            "image": "https://gcl-tm67.vercel.app/og.jpg",
+            "description": "One of Asia's largest youth-led financial literacy nonprofits. GCL has provided free financial education to more than 2,400 young people across 14+ countries and conducts research into cognitive biases, logical fallacies and cultural influences on financial behavior.",
+            "slogan": "Money is a behavior. We teach it.",
+            "foundingDate": "2023",
+            "founder": { "@type": "Person", "name": "Mirzo Abdulloev" },
+            "email": "globalcapitalleague@gmail.com",
+            "contactPoint": { "@type": "ContactPoint", "email": "globalcapitalleague@gmail.com", "contactType": "general enquiries" },
+            "nonprofitStatus": "Nonprofit",
+            "knowsAbout": ["Financial literacy", "Behavioral finance", "Economics education"],
+            "areaServed": "Worldwide"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://gcl-tm67.vercel.app/#website",
+            "url": "https://gcl-tm67.vercel.app",
+            "name": "Global Capital League",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://gcl-tm67.vercel.app/#org" }
+          }
+        ]
       }
     </script>
     <style>

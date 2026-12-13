@@ -6,10 +6,10 @@ import { Figure, Pill, Rise, Section, Strike, Window } from '../components/primi
 import { researchAreas } from '../config/content';
 import { photo } from '../config/gallery';
 import { mailto } from '../config/site';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { pageMeta, usePageMeta } from '../hooks/usePageMeta';
 
 export default function Research() {
-  usePageMeta('Research', 'Behavioral finance research at Global Capital League: cognitive biases, logical fallacies, culture and financial decisions.');
+  usePageMeta(...pageMeta('/research'));
   const img = photo('presentation.webp');
 
   return (
