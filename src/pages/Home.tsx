@@ -199,21 +199,28 @@ function Programs() {
     <Section n="01" title="Programs" className="py-[clamp(70px,9vw,130px)]">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <h2 className="display crt text-[clamp(32px,4.1vw,72px)]">Four programs.</h2>
-        <PhotoBox className="w-[min(100%,340px)] rotate-[1.5deg]" />
+        <PhotoBox className="w-[min(100%,260px)] rotate-[1.5deg]" />
       </div>
-      <ul className="mt-12 border-t border-[var(--line-strong)]">
+      <ul className="mt-10 grid gap-3 sm:grid-cols-2">
         {PROGRAMS.map((p, i) => {
           const img = photo(p.img);
           return (
-            <li key={p.t} className="border-b border-[var(--line-strong)]">
-              <Link href={p.href} className="group grid grid-cols-[36px_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[56px_1fr_1fr_160px] sm:gap-8 lg:grid-cols-[64px_1fr_1fr_220px]">
-                <span className="mono text-[11px] text-mint">0{i + 1}</span>
-                <span className="display text-[clamp(26px,3.6vw,56px)] text-fg transition-colors group-hover:text-phos">{p.t}</span>
-                <span className="col-span-2 col-start-2 text-[15.5px] leading-relaxed text-dim sm:col-span-1 sm:col-start-auto">{p.d}</span>
-                <span className="col-start-3 row-start-1 overflow-hidden rounded-[6px] sm:col-start-auto sm:row-start-auto">
-                  <img src={img.src} alt={img.alt} loading="lazy" className="hidden aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105 sm:block" />
-                  <Arrow className="h-5 w-5 text-dim transition-transform group-hover:rotate-45 group-hover:text-phos sm:hidden" />
+            <li key={p.t} className="min-w-0">
+              <Link
+                href={p.href}
+                className="group flex items-center gap-4 rounded-[14px] border border-[var(--line)] bg-panel/70 p-2.5 pr-4 transition-colors hover:border-[var(--line-strong)] hover:bg-panel-2"
+              >
+                <span className="h-[64px] w-[88px] shrink-0 overflow-hidden rounded-[10px]">
+                  <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="mono text-[10px] text-mint">0{i + 1}</span>
+                    <span className="display text-[17px] text-fg group-hover:text-phos">{p.t}</span>
+                  </span>
+                  <span className="mt-1 block truncate text-[13.5px] text-dim">{p.d}</span>
+                </span>
+                <Arrow className="h-4 w-4 shrink-0 text-faint transition-transform group-hover:rotate-45 group-hover:text-phos" />
               </Link>
             </li>
           );
