@@ -1,4 +1,3 @@
-import { Link } from 'wouter';
 import { relationships } from '../config/content';
 import { Marquee } from './primitives';
 
@@ -36,9 +35,7 @@ export function PartnerSlider() {
     <div className="flex flex-col border-y border-[var(--line)] bg-panel/70 backdrop-blur-sm sm:flex-row sm:items-stretch">
       <div className="flex shrink-0 flex-col justify-center gap-1 border-b border-[var(--line)] px-5 py-3 sm:w-[220px] sm:border-b-0 sm:border-r">
         <span className="mono text-[10.5px] text-dim">Partner &amp; engagement</span>
-        <Link href="/press#relationships" className="mono text-[10px] normal-case tracking-[0.02em] text-faint underline underline-offset-2 hover:text-phos">
-          How we describe these
-        </Link>
+        <span className="mono text-[10px] normal-case tracking-[0.02em] text-faint">Engagement is not endorsement</span>
       </div>
       <div className="relative min-w-0 flex-1 py-3">
         <span className="sr-only">

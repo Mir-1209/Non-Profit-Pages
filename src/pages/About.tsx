@@ -71,7 +71,7 @@ export default function About() {
       <Section id="reach" n="01.3" title="Reach" className="py-[clamp(70px,9vw,130px)]">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div>
-            <h2 className="display crt text-[clamp(40px,5.6vw,96px)]">Beyond the major cities.</h2>
+            <h2 className="display crt text-[clamp(32px,4.1vw,60px)]">Beyond the major cities.</h2>
             <p className="mt-8 max-w-[520px] text-[18px] leading-relaxed text-dim">
               Distance, cost and missing teachers decide who learns about money. We remove the cost and go to the students. Next: more remote and underserved regions.
             </p>
@@ -94,9 +94,9 @@ export default function About() {
       <Section n="01.4" title="Permanence" className="py-[clamp(70px,9vw,130px)]">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <h2 className="display crt text-[clamp(40px,5.6vw,96px)]">Built to outlast its founders.</h2>
+            <h2 className="display crt text-[clamp(32px,4.1vw,60px)]">Built to outlast its founders.</h2>
             <p className="mt-8 max-w-[560px] text-[18px] leading-relaxed text-dim">
-              Research, curriculum, the Olympiad and the chapter network are designed to run beyond any single event or team.
+              Research, curriculum and the chapter network are designed to run beyond any single event or team.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Pill href="/research" variant="ghost">

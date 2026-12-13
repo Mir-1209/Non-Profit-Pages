@@ -21,14 +21,15 @@ export default function Olympiad() {
   return (
     <>
       <PageHero
-        n="06"
-        label="Economics Olympiad"
+        n="04"
+        label="Olympiad"
+        tabs
         title={
           <>
-            Tajikistan&apos;s <Accent>first</Accent> Economics Olympiad.
+            Economics <Accent>Olympiad.</Accent>
           </>
         }
-        intro="A national academic competition in economics, organized by GCL."
+        intro="A side initiative alongside our main work in financial education: GCL organized Tajikistan's first Economics Olympiad."
       />
 
       <section className="gutter py-16">
@@ -66,7 +67,7 @@ export default function Olympiad() {
       <Section n="06.2" title="Next" className="grid-screen py-[clamp(70px,9vw,130px)]">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <h2 className="display crt text-[clamp(38px,5.6vw,96px)] leading-[1.05]">
+            <h2 className="display crt text-[clamp(32px,4.1vw,60px)] leading-[1.05]">
               The next Olympiad could be <Strike wrong="nowhere." right="in your country." />
             </h2>
             <p className="mt-10 max-w-[540px] text-[18px] leading-relaxed text-dim">

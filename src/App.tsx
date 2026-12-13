@@ -10,7 +10,6 @@ import { Home } from './pages/Home';
 const About = lazy(() => import('./pages/About'));
 const Research = lazy(() => import('./pages/Research'));
 const Olympiad = lazy(() => import('./pages/Olympiad'));
-const Press = lazy(() => import('./pages/Press'));
 const Chapters = lazy(() => import('./pages/Chapters'));
 const Team = lazy(() => import('./pages/Team'));
 const GetInvolved = lazy(() => import('./pages/GetInvolved'));
@@ -34,7 +33,9 @@ const REDIRECTS: Record<string, string> = {
   '/blog': '/',
   '/about/research': '/research',
   '/about/chapters': '/chapters',
-  '/about/press': '/press',
+  '/about/press': '/about',
+  '/press': '/about',
+  '/about/olympiad': '/olympiad',
 };
 
 function Routes() {
@@ -83,7 +84,6 @@ function Routes() {
               <Route path="/research" component={Research} />
               <Route path="/olympiad" component={Olympiad} />
               <Route path="/chapters" component={Chapters} />
-              <Route path="/press" component={Press} />
               <Route path="/team" component={Team} />
               <Route path="/get-involved" component={GetInvolved} />
               <Route path="/privacy" component={Privacy} />

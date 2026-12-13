@@ -62,7 +62,7 @@ export default function Research() {
       <Section n="02.2" title="Method" className="grid-screen py-[clamp(70px,9vw,130px)]">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <h2 className="display crt text-[clamp(38px,5.4vw,92px)] leading-[1.05]">
+            <h2 className="display crt text-[clamp(32px,4.1vw,57px)] leading-[1.05]">
               One curriculum for <Strike wrong="everyone." right="every culture." />
             </h2>
             <p className="mt-10 max-w-[540px] text-[18px] leading-relaxed text-dim">
@@ -81,7 +81,7 @@ export default function Research() {
 
       <Section n="02.3" title="Collaborate" className="py-[clamp(70px,9vw,120px)]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <h2 className="display crt max-w-[900px] text-[clamp(36px,5vw,84px)]">Researchers and institutions: work with us.</h2>
+          <h2 className="display crt max-w-[900px] text-[clamp(32px,4.1vw,52px)]">Researchers and institutions: work with us.</h2>
           <Pill href={mailto('Research collaboration with GCL')} variant="signal">
             Propose a collaboration
           </Pill>

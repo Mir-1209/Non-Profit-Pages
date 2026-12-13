@@ -23,7 +23,7 @@ export function PageHero({
   title: ReactNode;
   intro: ReactNode;
   aside?: ReactNode;
-  /** Show the About tabs (Who we are · Research · Chapters · Press). */
+  /** Show the About tabs (Who we are · Research · Chapters · Olympiad). */
   tabs?: boolean;
   /** Replace the star field with another live background. */
   backdrop?: ReactNode;
@@ -64,7 +64,7 @@ export function PageHero({
           </nav>
         )}
 
-        <h1 className="display crt flicker mt-10 max-w-[1300px] text-[clamp(40px,7vw,120px)]">{title}</h1>
+        <h1 className="display crt flicker mt-10 max-w-[1300px] text-[clamp(36px,5.6vw,80px)]">{title}</h1>
         <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div className="max-w-[640px] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-dim">{intro}</div>
           {aside && <div>{aside}</div>}
