@@ -48,7 +48,7 @@ export function Barriers() {
                     <li key={b.word} className="grid grid-cols-[64px_1fr] gap-3 sm:grid-cols-[80px_200px_1fr]">
                       <span className={off ? 'text-mint' : 'text-faint'}>{off ? '[ OK ]' : '[ .. ]'}</span>
                       <span className="relative inline-block w-fit">
-                        <motion.span className="text-[clamp(16px,1.6vw,20px)] font-[700] uppercase text-fg" animate={{ opacity: off ? 0.35 : 1 }}>
+                        <motion.span className="text-[clamp(16px,1.6vw,20px)] font-display font-[700] uppercase text-fg" animate={{ opacity: off ? 0.35 : 1 }}>
                           {b.word}
                         </motion.span>
                         <motion.span aria-hidden="true" className="strike-line" initial={false} animate={{ scaleX: off ? 1 : 0 }} transition={{ duration: 0.45 }} />

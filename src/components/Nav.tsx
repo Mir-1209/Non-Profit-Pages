@@ -80,7 +80,7 @@ function AboutMenu({ location }: { location: string }) {
                   <Link href={t.href} aria-current={location === t.href ? 'page' : undefined} className="menu-item flex items-baseline gap-3 px-3 py-2.5 text-fg">
                     <span className="mono text-[10.5px] text-mint">0{i + 1}</span>
                     <span>
-                      <span className="block text-[14.5px] font-[700]">{t.label}</span>
+                      <span className="block font-display text-[14.5px] font-[700]">{t.label}</span>
                       <span className="block text-[12.5px] leading-snug text-dim">{t.desc}</span>
                     </span>
                   </Link>
