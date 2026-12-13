@@ -37,7 +37,7 @@ Every push to `main` redeploys the live site; other branches get preview links.
 
 | File | What it controls |
 |------|------------------|
-| `src/config/site.ts` | Name, founder, the single contact email, **donation link**, **application form link**, social links, key facts, press boilerplate |
+| `src/config/site.ts` | Name, founder, the single contact email, **donation link**, **application form link**, social links, key facts, boilerplate |
 | `src/config/content.ts` | Principles, barriers, research areas, team, partners & engagement, achievements, priorities, chapter steps |
 | `src/assets/gallery/` | **Photos — drop new ones here** |
 | `src/config/gallery.ts` | Photo captions and the home-page **photo stories** |
@@ -79,7 +79,7 @@ src/
   config/site.ts      organisation facts and links
   config/content.ts   long-form content
   components/         shared UI and showcase components
-  pages/              /, /about, /research, /olympiad, /chapters, /team, /press, /get-involved, /privacy, /terms
+  pages/              /, /about, /research, /olympiad, /chapters, /team, /get-involved, /privacy, /terms
   assets/gallery/     photos (auto-loaded)
   assets/media/       logo, videos
 public/               favicons, manifest, robots.txt, sitemap.xml, og.jpg
