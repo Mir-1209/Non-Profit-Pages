@@ -75,6 +75,14 @@
   from { transform: translate3d(-50%, 0, 0); }
   to { transform: translate3d(0, 0, 0); }
 }
+@keyframes marquee-y {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes marquee-y-rev {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
 @keyframes jitter {
   0%, 100% { transform: translate(0, 0); }
   20% { transform: translate(-2px, 1px); }
